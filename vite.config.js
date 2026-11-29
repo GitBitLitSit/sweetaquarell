@@ -6,7 +6,7 @@ const coverAtRoot = {
   name: 'cover-at-root',
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {
-      if (req.url === '/' || req.url === '/index.html') req.url = '/cover.html';
+      if (/^\/((fr|it|en)\/?)?(index\.html)?$/.test(req.url)) req.url = '/cover.html';
       next();
     });
   },
@@ -45,5 +45,8 @@ export default defineConfig(({ mode, command }) => ({
   base: process.env.BASE_PATH || '/',
   plugins: [react(), mode === 'cover' && coverAtRoot, mode === 'cover' && inlineCss],
   // `npm run build:cover` ships only the coming-soon page plus its legal pages.
-  build: mode === 'cover' ? { rollupOptions: { input: ['cover.html', 'danke.html', '404.html', 'datenschutz.html', 'impressum.html'] } } : {},
+  build: mode === 'cover' ? { rollupOptions: { input: ['cover.html', '404.html', 'danke.html', 'datenschutz.html', 'impressum.html',
+    'fr/merci.html', 'fr/confidentialite.html', 'fr/mentions-legales.html',
+    'it/grazie.html', 'it/privacy.html', 'it/note-legali.html',
+    'en/thank-you.html', 'en/privacy.html', 'en/legal-notice.html'] } } : {},
 }));

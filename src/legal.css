@@ -4,14 +4,16 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink-2); font: 16px/1.65 'Source Sans 3', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; }
 .legal { max-width: 720px; margin: 0 auto; padding: 22px 22px 64px; }
-.legal-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
+/* Wraps on narrow phones: the back link moves under the logo instead of running off-screen. */
+.legal-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 40px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
 .brand img { width: 44px; height: auto; }
 .brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.1; display: block; }
 .brand-sub { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); display: block; }
 .back { color: var(--wine); text-decoration: none; font-size: 15px; white-space: nowrap; }
 .back:hover { text-decoration: underline; }
-h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(36px, 6vw, 48px); line-height: 1.1; color: var(--ink); margin: 0 0 8px; }
+/* Long single words ("Datenschutzerklärung") are hyphenated on narrow phones instead of overflowing. */
+h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(36px, 6vw, 48px); line-height: 1.1; color: var(--ink); margin: 0 0 8px; hyphens: auto; overflow-wrap: break-word; }
 h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px; line-height: 1.2; color: var(--ink); margin: 40px 0 8px; }
 h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 22px 0 4px; }
 p, ul { margin: 0 0 12px; }

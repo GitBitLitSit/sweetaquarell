@@ -1,28 +1,22 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Heart } from '../components.jsx';
 import { asset } from '../data.js';
+import { texts, langs, langPath } from '../locales/index.js';
 
-// Only these photos appear on the cover page; files live in public/cover/.
-const photos = [
-  { id: 1, name: 'Happy Birthday mit Blüten' },
-  { id: 8, name: 'Jemand fehlt' },
-  { id: 3, name: 'Alles Gute zum Sechzigsten' },
-  { id: 9, name: 'Goldene Weihnachtskugeln' },
-  { id: 4, name: 'Winterkugel' },
-  { id: 5, name: 'Weihnachtskugeln in Bordeaux' },
-  { id: 10, name: 'Kugeln in Bordeaux und Violett' },
-  { id: 6, name: 'Blaue Kugeln mit Mütze' },
-  { id: 7, name: 'Hirsch zum Dreissigsten' },
-];
-const photo = id => asset(`cover/${id}.jpg`);
+// Only these photos appear on the cover page; files live in public/cover/, names in src/locales/*.json.
+const photos = [1, 8, 3, 9, 4, 5, 10, 6, 7];
+// Cards with lettering painted again per language, in public/cover/<lang>/; all others show the German card.
+const painted = { fr: [1, 3, 8], it: [1, 3, 8], en: [1, 3, 8] };
+const dir = (id, lang) => (painted[lang]?.includes(id) ? `cover/${lang}/` : 'cover/');
+const photo = (id, lang) => asset(`${dir(id, lang)}${id}.jpg`);
 // Small WebP versions for the page; the JPGs stay only as fallback and for the share image.
-const srcSet = id => [160, 220, 260, 320, 390, 460].map(w => `${asset(`cover/${id}-${w}.webp`)} ${w}w`).join(', ');
+const srcSet = (id, lang) => [160, 220, 260, 320, 390, 460].map(w => `${asset(`${dir(id, lang)}${id}-${w}.webp`)} ${w}w`).join(', ');
 
 // Bordeaux Christmas card in the middle, "jemand fehlt" beside it.
 const fan = [1, 8, 5, 9, 7];
 
 // The offer as a note circled by hand: two loose pencil loops, the number in script, a small painted heart.
-function Offer() {
+function Offer({ t }) {
   return (
     <div className="offer" aria-hidden="true">
       <svg className="offer-loops" viewBox="0 0 300 180" fill="none" strokeLinecap="round">
@@ -31,7 +25,7 @@ function Offer() {
         <path d="M138 22C214 16 280 48 280 94 280 136 210 160 140 158 72 156 22 130 24 88 26 52 80 26 150 24" stroke="#8E2A3B" strokeWidth="1.2" opacity=".55" />
       </svg>
       <span className="offer-num">-10%</span>
-      <span className="offer-sub">auf deine erste Bestellung</span>
+      <span className="offer-sub">{t.offerSub}</span>
       <svg className="offer-heart" viewBox="0 0 40 36">
         <path d="M20 34C8 25 2 18 3 10 4 4 10 1 15 3 18 4 19 6 20 8 21 6 23 4 26 3 31 1 37 4 37 11 37 18 31 25 20 34Z" fill="#B44A5C" opacity=".85" />
         <path d="M20 34C8 25 2 18 3 10 4 4 10 1 15 3 18 4 19 6 20 8" fill="none" stroke="#8E2A3B" strokeWidth="1.2" opacity=".5" />
@@ -41,9 +35,15 @@ function Offer() {
 }
 
 // Brevo: Kontakte → Formulare → Teilen → "action"-URL aus dem HTML-Code.
-const BREVO_URL = 'https://9ce1b378.sibforms.com/serve/MUIFAPdWeGwf3CLCvwCVGB6LUhUnVPDqJN_mNO6mAFdKcC1SV-AvsVzJqDcrrcKBkNYxhhZ5aPbLC8nualp3GmkhTD7qCzPRd-oAgWWgRXAkRqTYjKS0Q8pEfcCG7jwOdypc1bs7_7Bm17utcevdlS50bW-IfAaXEGvjC5WdG8xgNhzmPZgkfzprox_NvxerLDNFRlRx_-9qau1uGQ==';
+// One form per language, so the confirmation mail and the thank-you page (/fr/merci, /it/grazie, /en/thank-you) match the visitor's language.
+const BREVO_URL = {
+  de: 'https://9ce1b378.sibforms.com/serve/MUIFAPdWeGwf3CLCvwCVGB6LUhUnVPDqJN_mNO6mAFdKcC1SV-AvsVzJqDcrrcKBkNYxhhZ5aPbLC8nualp3GmkhTD7qCzPRd-oAgWWgRXAkRqTYjKS0Q8pEfcCG7jwOdypc1bs7_7Bm17utcevdlS50bW-IfAaXEGvjC5WdG8xgNhzmPZgkfzprox_NvxerLDNFRlRx_-9qau1uGQ==',
+  fr: 'https://9ce1b378.sibforms.com/serve/MUIFAJA9PH2ybdJbhMe3Lho_eVcfhcTRXUlsMZplf6uZCmuhJEWvoqcAPJxkDzxSbqOgQ7mNilC3ebfUofwkuZMdIHX_5ReHnOirwojTdwCklGs1FkfbDQKq7VwzppyVsvjbB7QwtVgR0P8TpFCn6J0uN5wb3iAg00av_Lg_PHRUi5diu0yNI_lOTq941AAq0VjmBN02NmyJhL_3Vg==',
+  it: 'https://9ce1b378.sibforms.com/serve/MUIFAEE8hOdtZQAf4103a-mkO9_PGG4933GATHX5_ltCiLMXmX4pFMsoyS5Iv4pLiEm36rUPh8ZDcdia12TzSFGMSAvm23WtVIokN336HjmoTNutCTOGWxtpe13zbNBUQmxs95jLGaHAYr1t1hyoyPBo6TEM4SrUpaZd_39V5Y87Q4ddINvbFeW4dcpLGOrIxLa9dhaIk0hvfvMykw==',
+  en: 'https://9ce1b378.sibforms.com/serve/MUIFACrVjJfy0IJuCfK1trSQxwMDdFVI37fhs8YmfTpd9A-nq3gE1jTaJHQQhhVOYQ3CiG4KOFdInCBBl24OJ21ZrvUrltIyFCE7fT5W_15wB7_qKwUgUyH0d9FQbmcPlxk6LlSvmrZ8uZLyz8nbXyhLnPRpwVlbibHKymGExv8X08K2SGeEAC_yjjeDlmRijdEjUiDMn5JUEqIGtg==',
+};
 
-function Signup() {
+function Signup({ t, lang }) {
   const [state, setState] = useState('idle'); // idle | sending | sent | error
   // Own validation messages: iOS Safari blocks an invalid submit but shows no hint at all.
   const [hint, setHint] = useState(null); // null | 'email' | 'consent'
@@ -61,7 +61,7 @@ function Signup() {
     setState('sending');
     try {
       // shortcut: no-cors hides Brevo's answer, so a rejected address still shows "Danke"; Brevo's DOI mail is the real check.
-      await fetch(BREVO_URL, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
+      await fetch(BREVO_URL[lang], { method: 'POST', mode: 'no-cors', body: new FormData(form) });
       setState('sent');
     } catch {
       setState('error');
@@ -70,8 +70,8 @@ function Signup() {
 
   if (state === 'sent') return (
     <div className="signup-done" role="status">
-      <div className="script script-lg">Danke dir! <Heart filled /></div>
-      <p>Bitte bestätige noch kurz deine E-Mail-Adresse. Zum Shop-Start bekommst du deinen 10 %-Code.</p>
+      <div className="script script-lg">{t.thanks} <Heart filled /></div>
+      <p>{t.thanksText}</p>
     </div>
   );
 
@@ -79,26 +79,54 @@ function Signup() {
     <form className="signup" onSubmit={submit} noValidate>
       {/* Brevo's honeypot: bots fill it, Brevo drops those sign-ups. */}
       <input type="text" name="email_address_check" defaultValue="" hidden tabIndex={-1} autoComplete="off" />
-      <input type="hidden" name="locale" value="de" />
-      {state === 'error' && <p className="form-hint" role="alert">Das hat leider nicht geklappt. Bitte versuch es nochmals.</p>}
+      <input type="hidden" name="locale" value={lang} />
+      {state === 'error' && <p className="form-hint" role="alert">{t.error}</p>}
       <div className={hint === 'email' ? 'signup-row is-invalid' : 'signup-row'}>
-        <label className="sr-only" htmlFor="email">E-Mail-Adresse</label>
-        <input id="email" name="EMAIL" type="email" placeholder="deine@email.com" autoComplete="email" required
+        <label className="sr-only" htmlFor="email">{t.emailLabel}</label>
+        <input id="email" name="EMAIL" type="email" placeholder={t.placeholder} autoComplete="email" required
           aria-invalid={hint === 'email'} aria-describedby={hint === 'email' ? 'hint' : undefined} onInput={() => hint === 'email' && setHint(null)} />
-        <button className="btn" type="submit" disabled={state === 'sending'}>10 % sichern</button>
+        <button className="btn" type="submit" disabled={state === 'sending'}>{t.button}</button>
       </div>
-      {hint === 'email' && <p className="form-hint" id="hint" role="alert">Bitte gib eine gültige E-Mail-Adresse ein.</p>}
+      {hint === 'email' && <p className="form-hint" id="hint" role="alert">{t.emailHint}</p>}
       <label className={hint === 'consent' ? 'consent is-invalid' : 'consent'}>
         <input type="checkbox" name="consent" required aria-invalid={hint === 'consent'} aria-describedby={hint === 'consent' ? 'hint' : undefined}
           onChange={() => hint === 'consent' && setHint(null)} />
-        <span>Ja, ich möchte den Newsletter von sweetaquarell erhalten. Abmeldung jederzeit. Mehr in der <a href={asset('datenschutz')}>Datenschutzerklärung</a>.</span>
+        <span>{t.consentA}<a href={asset(langPath(lang) + t.pages.privacy)}>{t.consentLink}</a>{t.consentB}</span>
       </label>
-      {hint === 'consent' && <p className="form-hint" id="hint" role="alert">Bitte bestätige noch kurz, dass du den Newsletter erhalten möchtest.</p>}
+      {hint === 'consent' && <p className="form-hint" id="hint" role="alert">{t.consentHint}</p>}
     </form>
   );
 }
 
-export default function Cover() {
+// Native <details>: opens and links work before the JavaScript has loaded; the effect only adds closing on outside click and Escape.
+function LangSwitch({ lang }) {
+  const menu = useRef(null);
+  useEffect(() => {
+    const close = e => { if (e.key === 'Escape' || (e.type === 'click' && !menu.current.contains(e.target))) menu.current.open = false; };
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', close);
+    return () => { document.removeEventListener('click', close); document.removeEventListener('keydown', close); };
+  }, []);
+  const t = texts[lang];
+  return (
+    <details className="lang-switch" ref={menu}>
+      <summary aria-label={`${t.langLabel}: ${t.langName}`}>
+        {lang.toUpperCase()}
+        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.8 5 6.6 8 3.8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </summary>
+      <ul>
+        {langs.map(l => (
+          <li key={l}>
+            <a href={asset(langPath(l))} hrefLang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{texts[l].langName}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+export default function Cover({ lang = 'de' }) {
+  const t = texts[lang];
   return (
     <>
       <div className="grain" aria-hidden="true" />
@@ -107,9 +135,10 @@ export default function Cover() {
           <img className="logo" src={asset('logo-88.png')} srcSet={`${asset('logo-88.png')} 2x, ${asset('logo-132.png')} 3x, ${asset('logo-176.png')} 4x`} width="44" height="39" alt="" />
           <span className="brand-text">
             <span className="brand-name">sweetaquarell</span>
-            <span className="brand-sub">Aquarellkarten</span>
+            <span className="brand-sub">{t.brandSub}</span>
           </span>
         </div>
+        <LangSwitch lang={lang} />
       </header>
 
       <main>
@@ -118,29 +147,29 @@ export default function Cover() {
           <div className="fan-wrap">
             <div className="fan" aria-hidden="true">
               {fan.map((id, i) => (
-                <img key={id} src={photo(id)} srcSet={srcSet(id)} sizes="(min-width: 1120px) 220px, 150px" width="460" height="690" alt=""
+                <img key={id} src={photo(id, lang)} srcSet={srcSet(id, lang)} sizes="(min-width: 1120px) 220px, 150px" width="460" height="690" alt=""
                   fetchpriority={i === 2 ? 'high' : 'auto'} decoding="async" style={{ '--i': i - 2, '--d': Math.abs(i - 2), zIndex: 5 - Math.abs(i - 2) }} />
               ))}
             </div>
-            <Offer />
+            <Offer t={t} />
             <div className="blot blot-rose blot-rose-low" aria-hidden="true" />
           </div>
           <div className="cover-text">
-            <div className="script">handgemalt von Laura</div>
-            <h1>Für jeden Moment <span className="h1-accent">die richtige Karte.</span></h1>
-            <p>Geburtstag, Weihnachten, Trauer oder dein eigenes Design:<br className="br-desk" /> jede Karte von Hand mit Aquarell gemalt.</p>
-            <p className="offer-note">Zum Shop-Start:<br className="br-mobile" /> <strong>10 % auf deine erste Bestellung.</strong></p>
-            <Signup />
+            <div className="script">{t.byLaura}</div>
+            <h1>{t.h1} <span className="h1-accent">{t.h1Accent}</span></h1>
+            <p>{t.introA}<br className="br-desk" /> {t.introB}</p>
+            <p className="offer-note">{t.offerNoteA}<br className="br-mobile" /> <strong>{t.offerNoteB}</strong></p>
+            <Signup t={t} lang={lang} />
           </div>
         </section>
 
-        <section className="cover-strip" aria-label="Eine Auswahl meiner Karten">
-          <div className="script">jede Karte ein Unikat</div>
+        <section className="cover-strip" aria-label={t.stripLabel}>
+          <div className="script">{t.stripScript}</div>
           <div className="marquee">
             <div className="marquee-track">
               {/* 4 copies: 7 photos alone would leave a gap on wide screens; -50% scroll stays seamless. */}
-              {[...photos, ...photos, ...photos, ...photos].map((c, i) => (
-                <img key={i} src={photo(c.id)} srcSet={srcSet(c.id)} sizes="(min-width: 900px) 150px, 104px" width="320" height="480" alt={i < photos.length ? c.name : ''} aria-hidden={i >= photos.length} loading="lazy" decoding="async" />
+              {[...photos, ...photos, ...photos, ...photos].map((id, i) => (
+                <img key={i} src={photo(id, lang)} srcSet={srcSet(id, lang)} sizes="(min-width: 900px) 150px, 104px" width="320" height="480" alt={i < photos.length ? t.cards[id] : ''} aria-hidden={i >= photos.length} loading="lazy" decoding="async" />
               ))}
             </div>
           </div>
@@ -148,9 +177,9 @@ export default function Cover() {
       </main>
 
       <footer className="cover-legal">
-        <nav aria-label="Rechtliches">
-          <a href={asset('datenschutz')}>Datenschutz</a>
-          <a href={asset('impressum')}>Impressum</a>
+        <nav aria-label={t.legalNav}>
+          <a href={asset(langPath(lang) + t.pages.privacy)}>{t.privacy}</a>
+          <a href={asset(langPath(lang) + t.pages.imprint)}>{t.imprint}</a>
         </nav>
       </footer>
     </>

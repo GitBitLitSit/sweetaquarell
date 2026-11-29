@@ -13,6 +13,29 @@ html, body { overflow-x: clip; }
 #root > main { flex: 1; }
 .cover-top { padding: 16px 22px 0; display: flex; justify-content: center; position: relative; z-index: 20; }
 
+/* Language menu: a small pill with the current code, opening a card with the language names. */
+.lang-switch { position: absolute; top: 18px; right: 16px; }
+/* Narrow phones: a centred logo would run into the menu with longer subtitles ("Watercolour cards"). */
+@media (max-width: 459px) { .cover-top { justify-content: flex-start; } }
+.lang-switch summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 10px 0 13px;
+  border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.6);
+  font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--ink-2); transition: border-color .2s, color .2s;
+}
+.lang-switch summary::-webkit-details-marker { display: none; }
+.lang-switch summary:hover, .lang-switch[open] summary { border-color: var(--wine); color: var(--wine); }
+.lang-switch summary:focus-visible { outline: none; border-color: var(--wine); box-shadow: 0 0 0 3px rgba(142,42,59,.18); }
+.lang-switch summary svg { width: 10px; height: 10px; transition: transform .25s; }
+.lang-switch[open] summary svg { transform: rotate(180deg); }
+.lang-switch ul {
+  position: absolute; right: 0; top: calc(100% + 8px); margin: 0; padding: 5px; list-style: none;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+}
+.lang-switch li a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--ink); font-size: 15px; white-space: nowrap; }
+.lang-switch li a:hover { background: var(--blush); color: var(--ink); }
+.lang-switch li a:focus-visible { outline: none; background: var(--blush); }
+.lang-switch a[aria-current] { color: var(--wine); font-weight: 600; }
+
 .cover-hero { position: relative; isolation: isolate; overflow: hidden; max-width: 1120px; margin: 0 auto; padding: 8px 22px 24px; display: grid; gap: 6px; text-align: center; }
 .cover-hero h1 { font-size: clamp(40px, 6vw, 68px); }
 /* Fixed break so the headline reads as two even lines, the second in wine italic. */
@@ -41,10 +64,11 @@ html, body { overflow-x: clip; }
   .fan-wrap .fan img:hover { z-index: 9 !important; transform: translateX(-50%) rotate(calc(var(--i) * 15deg)) translateY(-26px) scale(1.04); box-shadow: 0 28px 48px rgba(74,63,58,.28), 0 4px 10px rgba(74,63,58,.14); }
 }
 
-.offer { position: absolute; right: -8px; top: auto; bottom: 6px; z-index: 10; width: 190px; height: 114px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--wine); transform: rotate(-4deg); }
+.offer { position: absolute; right: -8px; top: auto; bottom: 6px; z-index: 10; width: 220px; height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--wine); transform: rotate(-4deg); }
 .offer-loops { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
 .offer-num { font-family: var(--script); font-size: 50px; font-weight: 500; line-height: .9; letter-spacing: -.01em; }
-.offer-sub { font-size: 11px; color: var(--ink); margin-top: 2px; white-space: nowrap; }
+/* Longer languages wrap onto a second, balanced line instead of running past the loops. */
+.offer-sub { font-size: 11px; line-height: 1.2; color: var(--ink); margin-top: 3px; max-width: 58%; text-align: center; text-wrap: balance; }
 .offer-heart { position: absolute; right: 2px; bottom: 12px; width: 20px; height: 18px; transform: rotate(14deg); }
 .cover-hero .blot-rose-low { left: auto; top: auto; right: -70px; bottom: -60px; }
 
@@ -96,14 +120,15 @@ html, body { overflow-x: clip; }
   .cover-text > p, .signup, .signup-done { margin-left: 0; }
   .signup-done .script { justify-content: flex-start; }
   .cover-top { justify-content: flex-start; width: 100%; max-width: 1120px; margin: 0 auto; }
+  .lang-switch { right: 22px; top: 20px; }
   .fan { height: 400px; }
   .fan img { width: 220px; }
   .br-desk { display: inline; }
   .br-mobile { display: none; }
   .cover-text > p { text-wrap: pretty; }
-  .offer { right: -50px; top: -70px; bottom: auto; width: 300px; height: 180px; }
+  .offer { right: -50px; top: -70px; bottom: auto; width: 320px; height: 192px; }
   .offer-num { font-size: 76px; }
-  .offer-sub { font-size: 15px; margin-top: 4px; }
+  .offer-sub { font-size: 15px; margin-top: 4px; max-width: 54%; }
   .offer-heart { right: -8px; bottom: 22px; width: 32px; height: 29px; }
   .cover-hero .blot-rose-low { right: -90px; bottom: -70px; width: 260px; height: 220px; }
   .cover-text > p, .signup, .signup-done { max-width: 480px; }
@@ -131,6 +156,7 @@ html, body { overflow-x: clip; }
   .cover-text > :nth-child(4) { animation-delay: .45s; }
   .cover-text > :nth-child(5) { animation-delay: .6s; }
   .signup-done { animation: rise .6s cubic-bezier(.16, 1, .3, 1); }
+  .lang-switch[open] ul { animation: drop .22s cubic-bezier(.16, 1, .3, 1); }
 
   /* Spacing is margin, not gap, so -50% of the doubled track is exactly one set of cards. */
   .marquee { overflow: hidden; }
@@ -142,3 +168,4 @@ html, body { overflow-x: clip; }
 /* The centre card is the largest element on the page: it must not start invisible, or browsers count it as painted only once the fade is over. */
 @keyframes deal-centre { from { transform: translateX(-50%) translateY(30px) rotate(0); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
