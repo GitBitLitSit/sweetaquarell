@@ -77,6 +77,10 @@ html, body { overflow-x: clip; }
 .signup input[type=email] { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 14px 22px; min-height: 54px; font-size: 16px; }
 .signup input[type=email]:focus { border-color: var(--wine); box-shadow: 0 0 0 3px rgba(142,42,59,.12); }
 .signup .btn { min-height: 54px; }
+/* While sending: a small spinner, so a slow mobile connection never looks like the tap did nothing. */
+.signup .btn[aria-busy="true"] { cursor: progress; opacity: .9; }
+.signup .btn[aria-busy="true"]::after { content: ''; flex: none; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13px; line-height: 1.45; color: var(--muted); cursor: pointer; }
 .consent input {
   flex: none; appearance: none; -webkit-appearance: none; width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0;

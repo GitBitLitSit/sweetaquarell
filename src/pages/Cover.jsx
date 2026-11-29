@@ -43,12 +43,30 @@ const BREVO_URL = {
   en: 'https://9ce1b378.sibforms.com/serve/MUIFACrVjJfy0IJuCfK1trSQxwMDdFVI37fhs8YmfTpd9A-nq3gE1jTaJHQQhhVOYQ3CiG4KOFdInCBBl24OJ21ZrvUrltIyFCE7fT5W_15wB7_qKwUgUyH0d9FQbmcPlxk6LlSvmrZ8uZLyz8nbXyhLnPRpwVlbibHKymGExv8X08K2SGeEAC_yjjeDlmRijdEjUiDMn5JUEqIGtg==',
 };
 
+// Opens the connection to Brevo while the visitor fills in the form, so sending skips the DNS and TLS round trips
+// that make a cold request take a second or two on mobile. Re-added on each call: browsers drop unused preconnects after ~10 s.
+function warmUp() {
+  document.head.querySelector('link[data-brevo]')?.remove();
+  const link = Object.assign(document.createElement('link'), { rel: 'preconnect', href: new URL(BREVO_URL.de).origin, crossOrigin: 'anonymous' });
+  link.dataset.brevo = '';
+  document.head.append(link);
+}
+
+// The typed address survives a language switch or reload in this tab only (sessionStorage): never in the URL, never sent anywhere.
+// Storage can be blocked (private mode, strict settings), so every access is guarded and the form works without it.
+const DRAFT = 'signup-email';
+const saveDraft = value => { try { value ? sessionStorage.setItem(DRAFT, value) : sessionStorage.removeItem(DRAFT); } catch {} };
+const loadDraft = () => { try { return sessionStorage.getItem(DRAFT) || ''; } catch { return ''; } };
+
 function Signup({ t, lang }) {
   const [state, setState] = useState('idle'); // idle | sending | sent | error
   // Own validation messages: iOS Safari blocks an invalid submit but shows no hint at all.
   const [hint, setHint] = useState(null); // null | 'email' | 'consent'
   // Time trap: people need a few seconds to type an address, bots submit right after load.
   const shownAt = useRef(Date.now());
+  const email = useRef(null);
+  // After hydration, so the prerendered HTML and the first client render stay identical.
+  useEffect(() => { const draft = loadDraft(); if (draft && !email.current.value) email.current.value = draft; }, []);
 
   async function submit(e) {
     e.preventDefault();
@@ -62,6 +80,7 @@ function Signup({ t, lang }) {
     try {
       // shortcut: no-cors hides Brevo's answer, so a rejected address still shows "Danke"; Brevo's DOI mail is the real check.
       await fetch(BREVO_URL[lang], { method: 'POST', mode: 'no-cors', body: new FormData(form) });
+      saveDraft('');
       setState('sent');
     } catch {
       setState('error');
@@ -83,14 +102,15 @@ function Signup({ t, lang }) {
       {state === 'error' && <p className="form-hint" role="alert">{t.error}</p>}
       <div className={hint === 'email' ? 'signup-row is-invalid' : 'signup-row'}>
         <label className="sr-only" htmlFor="email">{t.emailLabel}</label>
-        <input id="email" name="EMAIL" type="email" placeholder={t.placeholder} autoComplete="email" required
-          aria-invalid={hint === 'email'} aria-describedby={hint === 'email' ? 'hint' : undefined} onInput={() => hint === 'email' && setHint(null)} />
-        <button className="btn" type="submit" disabled={state === 'sending'}>{t.button}</button>
+        <input id="email" name="EMAIL" type="email" placeholder={t.placeholder} autoComplete="email" required ref={email}
+          aria-invalid={hint === 'email'} aria-describedby={hint === 'email' ? 'hint' : undefined} onFocus={warmUp}
+          onInput={e => { saveDraft(e.target.value); if (hint === 'email') setHint(null); }} />
+        <button className="btn" type="submit" disabled={state === 'sending'} aria-busy={state === 'sending'}>{t.button}</button>
       </div>
       {hint === 'email' && <p className="form-hint" id="hint" role="alert">{t.emailHint}</p>}
       <label className={hint === 'consent' ? 'consent is-invalid' : 'consent'}>
         <input type="checkbox" name="consent" required aria-invalid={hint === 'consent'} aria-describedby={hint === 'consent' ? 'hint' : undefined}
-          onChange={() => hint === 'consent' && setHint(null)} />
+          onChange={() => { warmUp(); if (hint === 'consent') setHint(null); }} />
         <span>{t.consentA}<a href={asset(langPath(lang) + t.pages.privacy)}>{t.consentLink}</a>{t.consentB}</span>
       </label>
       {hint === 'consent' && <p className="form-hint" id="hint" role="alert">{t.consentHint}</p>}
