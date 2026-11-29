@@ -2,11 +2,14 @@
   "meta": {
     "htmlLang": "de-CH",
     "ogLocale": "de_CH",
-    "title": "Handgemalte Aquarellkarten | sweetaquarell",
-    "description": "Handgemalte Aquarellkarten für Geburtstag, Weihnachten und Trauer, auf Wunsch mit eigenem Design. Der Shop öffnet bald: jetzt eintragen und 10\u00a0% sichern.",
-    "ogTitle": "sweetaquarell – handgemalte Aquarellkarten",
-    "ogDescription": "Jede Karte von Hand gemalt: Geburtstag, Weihnachten, Trauer oder dein eigenes Design. Zum Shop-Start gibt es 10\u00a0% auf deine erste Bestellung.",
-    "ogImageAlt": "Fünf handgemalte Aquarellkarten von sweetaquarell"
+    "title": "Handgemalte Aquarellkarten aus der Schweiz | sweetaquarell",
+    "description": "Handgemalte Aquarellkarten für Geburtstag, Weihnachten und Trauer, auf Wunsch mit eigenem Design. Der Online-Shop öffnet bald: jetzt eintragen, 10\u00a0% sichern.",
+    "ogTitle": "Handgemalte Aquarellkarten aus der Schweiz | sweetaquarell",
+    "ogDescription": "Jede Karte von Hand gemalt: Geburtstag, Weihnachten, Trauer oder dein eigenes Design. Der Online-Shop öffnet bald: Zum Start gibt es 10\u00a0% auf deine erste Bestellung.",
+    "twitterDescription": "Jede Karte von Hand gemalt. Der Online-Shop öffnet bald: jetzt eintragen und 10\u00a0% auf die erste Bestellung sichern.",
+    "ogImageAlt": "Fünf handgemalte Aquarellkarten von sweetaquarell",
+    "orgDescription": "Handgemalte Aquarellkarten für Geburtstag, Weihnachten, Trauer und individuelle Designs. Online-Shop in Vorbereitung.",
+    "country": "Schweiz"
   },
   "langName": "Deutsch",
   "pages": { "thanks": "danke", "privacy": "datenschutz", "imprint": "impressum" },
@@ -45,6 +48,7 @@
     "5": "Weihnachtskugeln in Bordeaux",
     "10": "Kugeln in Bordeaux und Violett",
     "6": "Blaue Kugeln mit Mütze",
-    "7": "Hirsch zum Dreissigsten"
+    "7": "Hirsch zum Dreissigsten",
+    "11": "Vier Kugeln in Rot und Kupfer"
   }
 }

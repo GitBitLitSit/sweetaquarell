@@ -4,7 +4,7 @@ import { asset } from '../data.js';
 import { texts, langs, langPath } from '../locales/index.js';
 
 // Only these photos appear on the cover page; files live in public/cover/, names in src/locales/*.json.
-const photos = [1, 8, 3, 9, 4, 5, 10, 6, 7];
+const photos = [1, 8, 3, 9, 4, 5, 10, 6, 7, 11];
 // Cards with lettering painted again per language, in public/cover/<lang>/; all others show the German card.
 const painted = { fr: [1, 3, 8], it: [1, 3, 8], en: [1, 3, 8] };
 const dir = (id, lang) => (painted[lang]?.includes(id) ? `cover/${lang}/` : 'cover/');

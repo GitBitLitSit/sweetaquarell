@@ -2,11 +2,14 @@
   "meta": {
     "htmlLang": "it-CH",
     "ogLocale": "it_CH",
-    "title": "Biglietti ad acquerello dipinti a mano | sweetaquarell",
-    "description": "Biglietti ad acquerello dipinti a mano per compleanni, Natale e lutto, anche con il tuo design. Il negozio apre presto: iscriviti e assicurati il 10\u00a0%.",
-    "ogTitle": "sweetaquarell – biglietti ad acquerello dipinti a mano",
-    "ogDescription": "Ogni biglietto è dipinto a mano: compleanno, Natale, lutto o il tuo design personale. All’apertura del negozio, 10\u00a0% sul tuo primo ordine.",
-    "ogImageAlt": "Cinque biglietti ad acquerello dipinti a mano da sweetaquarell"
+    "title": "Biglietti ad acquerello dipinti a mano in Svizzera | sweetaquarell",
+    "description": "Biglietti ad acquerello dipinti a mano per compleanni, Natale e lutto, anche con il tuo design. Il negozio online apre presto: iscriviti e assicurati il 10\u00a0%.",
+    "ogTitle": "Biglietti ad acquerello dipinti a mano in Svizzera | sweetaquarell",
+    "ogDescription": "Ogni biglietto è dipinto a mano: compleanno, Natale, lutto o il tuo design personale. Il negozio online apre presto: all’apertura, 10\u00a0% sul tuo primo ordine.",
+    "twitterDescription": "Ogni biglietto è dipinto a mano. Il negozio online apre presto: iscriviti e assicurati il 10\u00a0% sul tuo primo ordine.",
+    "ogImageAlt": "Cinque biglietti ad acquerello dipinti a mano da sweetaquarell",
+    "orgDescription": "Biglietti ad acquerello dipinti a mano per compleanni, Natale, lutto e design personalizzati. Negozio online in preparazione.",
+    "country": "Svizzera"
   },
   "langName": "Italiano",
   "pages": { "thanks": "grazie", "privacy": "privacy", "imprint": "note-legali" },
@@ -45,6 +48,7 @@
     "5": "Palline di Natale bordeaux",
     "10": "Palline bordeaux e viola",
     "6": "Palline blu con berretto",
-    "7": "Cervo per i trent’anni"
+    "7": "Cervo per i trent’anni",
+    "11": "Quattro palline rosse e ramate"
   }
 }

@@ -2,11 +2,14 @@
   "meta": {
     "htmlLang": "fr-CH",
     "ogLocale": "fr_CH",
-    "title": "Cartes aquarelle peintes à la main | sweetaquarell",
-    "description": "Cartes aquarelle peintes à la main pour anniversaires, Noël et deuil, ou selon votre propre design. La boutique ouvre bientôt\u00a0: inscrivez-vous et profitez de 10\u00a0%.",
-    "ogTitle": "sweetaquarell – cartes aquarelle peintes à la main",
-    "ogDescription": "Chaque carte est peinte à la main\u00a0: anniversaire, Noël, deuil ou votre propre design. À l’ouverture de la boutique, 10\u00a0% sur votre première commande.",
-    "ogImageAlt": "Cinq cartes aquarelle peintes à la main par sweetaquarell"
+    "title": "Cartes aquarelle peintes à la main en Suisse | sweetaquarell",
+    "description": "Cartes aquarelle peintes à la main pour anniversaires, Noël et deuil, ou selon votre propre design. La boutique en ligne ouvre bientôt\u00a0: inscrivez-vous et profitez de 10\u00a0%.",
+    "ogTitle": "Cartes aquarelle peintes à la main en Suisse | sweetaquarell",
+    "ogDescription": "Chaque carte est peinte à la main\u00a0: anniversaire, Noël, deuil ou votre propre design. La boutique en ligne ouvre bientôt\u00a0: à son ouverture, 10\u00a0% sur votre première commande.",
+    "twitterDescription": "Chaque carte est peinte à la main. La boutique en ligne ouvre bientôt\u00a0: inscrivez-vous et profitez de 10\u00a0% sur votre première commande.",
+    "ogImageAlt": "Cinq cartes aquarelle peintes à la main par sweetaquarell",
+    "orgDescription": "Cartes aquarelle peintes à la main pour anniversaires, Noël, deuil et designs personnalisés. Boutique en ligne en préparation.",
+    "country": "Suisse"
   },
   "langName": "Français",
   "pages": { "thanks": "merci", "privacy": "confidentialite", "imprint": "mentions-legales" },
@@ -45,6 +48,7 @@
     "5": "Boules de Noël bordeaux",
     "10": "Boules bordeaux et violettes",
     "6": "Boules bleues avec bonnet",
-    "7": "Cerf pour les 30 ans"
+    "7": "Cerf pour les 30 ans",
+    "11": "Quatre boules rouges et cuivrées"
   }
 }
