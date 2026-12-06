@@ -1,0 +1,32 @@
+{
+  "hero": [
+    {
+      "card": "alles-gute-blueten",
+      "color": ""
+    },
+    {
+      "card": "jemand-fehlt",
+      "color": ""
+    },
+    {
+      "card": "weihnachtskugeln",
+      "color": "rot"
+    },
+    {
+      "card": "weihnachtskugeln",
+      "color": "gelb"
+    },
+    {
+      "card": "hirsch-dreissig",
+      "color": ""
+    }
+  ],
+  "laura": "/uploads/laura.webp",
+  "studio": [
+    "/uploads/maltisch.webp",
+    "/uploads/markttisch.webp",
+    "/uploads/pinnwand.webp"
+  ],
+  "inside": "",
+  "envelope": ""
+}

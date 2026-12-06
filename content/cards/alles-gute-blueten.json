@@ -1,0 +1,28 @@
+{
+  "category": "geburtstag",
+  "order": 1,
+  "name": {
+    "de": "Alles Gute mit Blüten",
+    "fr": "Joyeux anniversaire avec des fleurs",
+    "it": "Tanti auguri con fiori",
+    "en": "Happy Birthday with blossoms"
+  },
+  "text": {
+    "de": "Ein von Hand geschriebener Geburtstagsgruss, umgeben von grossen Blüten in Violett, Rot und Orange. Fröhlich und passend für jedes Alter.",
+    "fr": "Un vœu d’anniversaire écrit à la main, entouré de grandes fleurs violettes, rouges et orange. Joyeuse et adaptée à tous les âges.",
+    "it": "Un augurio di compleanno scritto a mano, circondato da grandi fiori viola, rossi e arancioni. Allegro e adatto a ogni età.",
+    "en": "A hand-lettered birthday greeting surrounded by large flowers in violet, red and orange. Cheerful and right for any age."
+  },
+  "colors": [
+    {
+      "color": "violett",
+      "available": true,
+      "image": {
+        "de": "/uploads/blueten.jpg",
+        "fr": "/uploads/blueten-fr.jpg",
+        "it": "/uploads/blueten-it.jpg",
+        "en": "/uploads/blueten-en.jpg"
+      }
+    }
+  ]
+}

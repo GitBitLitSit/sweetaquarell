@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp dist/index.html dist/404.html",
-    "preview": "vite preview",
+    "build": "vite build && node scripts/prerender.mjs",
+    "preview": "npm run build && wrangler dev",
     "test": "playwright test",
     "cover-sheet": "vite --mode cover --open",
     "build:cover": "vite build --mode cover && mv dist/cover.html dist/index.html && node scripts/prerender-cover.mjs"

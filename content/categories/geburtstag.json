@@ -1,0 +1,22 @@
+{
+  "order": 2,
+  "season": false,
+  "name": {
+    "de": "Geburtstag",
+    "fr": "Anniversaire",
+    "it": "Compleanno",
+    "en": "Birthday"
+  },
+  "sub": {
+    "de": "Blüten und runde Zahlen",
+    "fr": "Fleurs et chiffres ronds",
+    "it": "Fiori e cifre tonde",
+    "en": "Flowers and milestone numbers"
+  },
+  "intro": {
+    "de": "Blüten, Farbe und runde Zahlen: ein kleines Kunstwerk zum Aufstellen, das länger bleibt als der Kuchen.",
+    "fr": "Des fleurs, de la couleur et des chiffres ronds : une petite œuvre d’art à exposer, qui reste plus longtemps que le gâteau.",
+    "it": "Fiori, colore e cifre tonde: una piccola opera d’arte da esporre, che dura più a lungo della torta.",
+    "en": "Flowers, colour and milestone numbers: a little work of art to put on display that lasts longer than the cake."
+  }
+}

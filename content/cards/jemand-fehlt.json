@@ -1,0 +1,28 @@
+{
+  "category": "trauer",
+  "order": 1,
+  "name": {
+    "de": "Jemand fehlt",
+    "fr": "Un être cher manque",
+    "it": "Manca qualcuno",
+    "en": "Someone is gone"
+  },
+  "text": {
+    "de": "Ein Kreis aus Gräsern in warmem Ocker, dazu tröstende Worte, von Hand geschrieben. Um Anteilnahme zu zeigen, wenn die eigenen Worte fehlen.",
+    "fr": "Un cercle d’herbes dans un ocre chaleureux, accompagné de mots de réconfort écrits à la main. Pour témoigner votre sympathie quand les mots vous manquent.",
+    "it": "Un cerchio di erbe in un caldo color ocra, con parole di conforto scritte a mano. Per esprimere vicinanza quando mancano le parole.",
+    "en": "A circle of grasses in warm ochre with words of comfort, lettered by hand. To show you care when your own words fall short."
+  },
+  "colors": [
+    {
+      "color": "gold",
+      "available": true,
+      "image": {
+        "de": "/uploads/jemand-fehlt.jpg",
+        "fr": "/uploads/jemand-fehlt-fr.jpg",
+        "it": "/uploads/jemand-fehlt-it.jpg",
+        "en": "/uploads/jemand-fehlt-en.jpg"
+      }
+    }
+  ]
+}

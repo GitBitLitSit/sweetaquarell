@@ -30,8 +30,7 @@ const inlineCss = {
   },
 };
 
-// BASE_PATH is set by the GitHub Pages workflow, e.g. '/sweetaquarell/'.
-// Coming-soon build ships Preact instead of React: same components, ~40 KB less JavaScript.
+// Builds ship Preact instead of React: same components, ~40 KB less JavaScript.
 // Only for the production build; the dev server keeps React for fast refresh.
 const preactAlias = [
   { find: 'react-dom/client', replacement: 'preact/compat/client' },
@@ -41,12 +40,16 @@ const preactAlias = [
 ];
 
 export default defineConfig(({ mode, command }) => ({
-  resolve: mode === 'cover' && command === 'build' ? { alias: preactAlias } : {},
-  base: process.env.BASE_PATH || '/',
+  resolve: command === 'build' ? { alias: preactAlias } : {},
   plugins: [react(), mode === 'cover' && coverAtRoot, mode === 'cover' && inlineCss],
   // `npm run build:cover` ships only the coming-soon page plus its legal pages.
   build: mode === 'cover' ? { rollupOptions: { input: ['cover.html', '404.html', 'danke.html', 'datenschutz.html', 'impressum.html',
     'fr/merci.html', 'fr/confidentialite.html', 'fr/mentions-legales.html',
     'it/grazie.html', 'it/privacy.html', 'it/note-legali.html',
-    'en/thank-you.html', 'en/privacy.html', 'en/legal-notice.html'] } } : {},
+    'en/thank-you.html', 'en/privacy.html', 'en/legal-notice.html'] } }
+    // The shop: index.html is the template for every page (scripts/prerender.mjs), plus the static legal and thank-you pages.
+    : { rollupOptions: { input: ['index.html', '404.html', 'danke.html', 'datenschutz.html', 'impressum.html', 'agb.html',
+      'fr/merci.html', 'fr/confidentialite.html', 'fr/mentions-legales.html', 'fr/cgv.html',
+      'it/grazie.html', 'it/privacy.html', 'it/note-legali.html', 'it/condizioni.html',
+      'en/thank-you.html', 'en/privacy.html', 'en/legal-notice.html', 'en/terms.html'] } },
 }));

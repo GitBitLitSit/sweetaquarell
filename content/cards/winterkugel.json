@@ -1,0 +1,28 @@
+{
+  "category": "weihnachten",
+  "order": 3,
+  "name": {
+    "de": "Winterkugel",
+    "fr": "Boule d’hiver",
+    "it": "Pallina invernale",
+    "en": "Winter bauble"
+  },
+  "text": {
+    "de": "Eine Kugel als kleine Winterwelt: Sternenhimmel, verschneite Hügel und dunkle Tannen. Still und ein bisschen magisch.",
+    "fr": "Une boule qui renferme un petit monde d’hiver : ciel étoilé, collines enneigées et sapins sombres. Paisible et un peu magique.",
+    "it": "Una pallina che racchiude un piccolo mondo invernale: cielo stellato, colline innevate e abeti scuri. Silenzioso e un po’ magico.",
+    "en": "A bauble holding a small winter world: starry sky, snowy hills and dark fir trees. Quiet and a little magical."
+  },
+  "colors": [
+    {
+      "color": "blau",
+      "available": true,
+      "image": {
+        "de": "/uploads/winterkugel.jpg",
+        "fr": "",
+        "it": "",
+        "en": ""
+      }
+    }
+  ]
+}

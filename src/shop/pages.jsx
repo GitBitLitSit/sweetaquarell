@@ -1,0 +1,368 @@
+import { useEffect, useRef, useState } from 'react';
+import { categories, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
+import { cart, useCart, countOf } from './cart.js';
+import { PRICE, chf } from './price.js';
+import { usePage, fill, countLabel, Header, Footer, Wash, Grid, Divider, Dot, Arrow, Chevron, Bag, Close } from './ui.jsx';
+
+const Shell = ({ n, children }) => (
+  <div className="page">
+    <Wash n={n} />
+    <Header />
+    {children}
+    <Footer />
+  </div>
+);
+
+export function Home() {
+  const { lang, t } = usePage();
+  const s = t.shop;
+  const fan = site.hero.map(h => cardById(h.card)).map((c, i) => c && imageOf(colorOf(c, site.hero[i].color), lang)).filter(Boolean).slice(0, 5);
+  const rot = { 1: [0], 2: [-8, 8], 3: [-12, 0, 12], 4: [-18, -6, 6, 18], 5: [-24, -12, 0, 12, 24] }[fan.length] || [];
+  return (
+    <Shell n={1}>
+      <section className="hero">
+        <div className="hero-art">
+          <div className="fan" aria-hidden="true">
+            {fan.map((src, i) => (
+              <img key={i} src={src} alt="" width="603" height="900" fetchpriority={i === Math.floor(fan.length / 2) ? 'high' : undefined}
+                style={{ transform: `translateX(-50%) rotate(${rot[i]}deg)`, zIndex: 5 - Math.abs(rot[i]) / 12 }} />
+            ))}
+          </div>
+        </div>
+        <div className="hero-text">
+          <div className="script rose">{t.byLaura}</div>
+          <h1>{t.h1} <span>{t.h1Accent}</span></h1>
+          <p>{s.heroText}</p>
+          <a href={url.catalog(lang)} className="btn">{s.heroCta} <Arrow dir="down" /></a>
+        </div>
+        <a href="#anlass" className="hint" aria-label={s.heroMoreLabel}><span>{s.heroMore}</span><Chevron dir="down" /></a>
+      </section>
+
+      <section id="anlass" aria-labelledby="cat-title" className="wrap occasions">
+        <div className="center">
+          <div className="script rose">{s.occasionScript}</div>
+          <h2 id="cat-title">{s.occasionTitle}</h2>
+        </div>
+        <div className="cats">
+          {categories.filter(c => cardsOf(c.id).length).map(c => (
+            <a key={c.id} href={url.category(lang, c)} className={c.season ? 'cat-tile season' : 'cat-tile'}>
+              <span className="cat-text">
+                {c.season && <span className="cat-season">{s.season}</span>}
+                <span className="cat-name">{c.name[lang]}</span>
+                <span className="cat-link">{s.viewCards} <Arrow /></span>
+              </span>
+              <img src={firstImage(cardsOf(c.id)[0], lang)} alt="" loading="lazy" width="603" height="900" />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="laura" aria-labelledby="laura-title" className="laura-band">
+        <div className="laura-blot" aria-hidden="true" />
+        <div className="wrap laura">
+          <div className="laura-intro">
+            <img src={site.laura} alt={s.lauraAlt} className="laura-photo" loading="lazy" />
+            <h2 id="laura-title">{s.lauraTitle}</h2>
+            <p>{s.lauraText}</p>
+          </div>
+          <div>
+            <h3>{s.studioTitle}</h3>
+            <div className="studio">
+              {site.studio.slice(0, 3).map((src, i) => (
+                <figure key={i} className={i === 0 ? 'studio-wide' : ''}>
+                  <img src={src} alt={s.studio[i].alt} loading="lazy" />
+                  <figcaption>{s.studio[i].caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </Shell>
+  );
+}
+
+// All cards (grouped by occasion) or the cards of one occasion.
+export function Catalog({ cat }) {
+  const { lang, t } = usePage();
+  const s = t.shop;
+  const per = 6;
+  if (cat) {
+    const list = cardsOf(cat.id);
+    const fan = list.slice(0, 3).map(c => firstImage(c, lang));
+    const rot = { 1: [4], 2: [-9, 9], 3: [-14, 0, 14] }[fan.length] || [];
+    return (
+      <Shell n={3}>
+        <div className="wrap head center">
+          <div className="mini-fan" aria-hidden="true">
+            {fan.map((src, i) => <img key={i} src={src} alt="" width="603" height="900" style={{ transform: `translateX(-50%) rotate(${rot[i]}deg)`, zIndex: rot[i] === 0 || fan.length === 1 ? 3 : 2 }} />)}
+          </div>
+          {cat.season && <div><span className="pill">{s.season}</span></div>}
+          <h1>{cat.name[lang]}</h1>
+          <p>{cat.intro[lang]}</p>
+        </div>
+        <section className="wrap section" aria-label={cat.name[lang]}><Grid cards={list} /></section>
+        <div className="wrap center more"><a href={url.catalog(lang)} className="btn ghost">{s.showAll}</a></div>
+        <div className="spacer" />
+      </Shell>
+    );
+  }
+  return (
+    <Shell n={2}>
+      <div className="wrap head center">
+        <div className="script rose">{s.catalogScript}</div>
+        <h1>{s.allCards}</h1>
+        <p>{s.catalogText}</p>
+      </div>
+      {categories.filter(c => cardsOf(c.id).length).map((c, i) => {
+        const list = cardsOf(c.id);
+        return (
+          <section key={c.id} id={c.id} aria-labelledby={`${c.id}-titel`} className="wrap section">
+            {i > 0 && <Divider />}
+            <div className="section-head">
+              <h2 id={`${c.id}-titel`}>{c.name[lang]}</h2>
+              {c.season && <span className="pill">{s.season}</span>}
+            </div>
+            <div className="section-sub">{c.sub[lang]}</div>
+            <Grid cards={list.slice(0, per)} />
+            {list.length > per && <div className="see-all"><a href={url.category(lang, c)}>{fill(s.seeAll, { n: list.length })} <Arrow /></a></div>}
+          </section>
+        );
+      })}
+      <div className="spacer" />
+    </Shell>
+  );
+}
+
+export function CardPage({ card }) {
+  const { lang, t } = usePage();
+  const s = t.shop;
+  const cat = categories.find(c => c.id === card.category);
+  const [i, setI] = useState(Math.max(0, card.colors.findIndex(v => v.available)));
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+  const [slide, setSlide] = useState(0);
+  const [viewer, setViewer] = useState(-1);
+  const gal = useRef(null);
+  const v = card.colors[i];
+  const name = card.name[lang];
+  const colorName = s.colors[v.color];
+  const slides = [
+    { src: imageOf(v, lang), alt: fill(s.imgAlt, { name, color: colorName }) },
+    site.inside && { src: site.inside, alt: s.insideAlt },
+    site.envelope && { src: site.envelope, alt: s.envelopeAlt },
+  ].filter(Boolean);
+  const pickColor = j => { setI(j); setAdded(false); setSlide(0); gal.current?.scrollTo({ left: 0 }); };
+  const add = () => { cart.add({ card: card.id, color: v.color, lang: cardLang(v, lang) }, qty); setAdded(true); };
+  const related = cardsOf(card.category).filter(c => c.id !== card.id).slice(0, 4);
+  return (
+    <Shell n={6}>
+      <div className="wrap back"><a href={url.category(lang, cat)}><Chevron dir="left" size={16} />{cat.name[lang]}</a></div>
+      <main className="wrap detail">
+        <div className="gallery">
+          <div className="gal" ref={gal} onScroll={e => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
+            {slides.map((sl, k) => (
+              <button key={k} type="button" aria-label={fill(s.slideLabel, { i: k + 1, n: slides.length })} onClick={() => setViewer(k)}>
+                <img src={sl.src} alt={sl.alt} width="603" height="900" />
+              </button>
+            ))}
+          </div>
+          <span className="zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+          {slides.length > 1 && <div className="slide-dots" aria-hidden="true">{slides.map((_, k) => <span key={k} className={k === slide ? 'on' : ''} />)}</div>}
+        </div>
+
+        <div className="buy">
+          <h1>{name}</h1>
+          <div className="price">{chf(PRICE)}</div>
+          <p className="desc">{card.text[lang]}</p>
+          {card.colors.length > 1 && (
+            <fieldset className="colors">
+              <legend>{s.color}: <span>{colorName}</span></legend>
+              <div role="radiogroup" aria-label={s.color}>
+                {card.colors.map((c, j) => (
+                  <button key={c.color} type="button" role="radio" aria-checked={j === i} aria-label={s.colors[c.color]} title={s.colors[c.color]} onClick={() => pickColor(j)}>
+                    <Dot color={c.color} size={24} />
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          <div className="buy-row">
+            <div className="qty" role="group" aria-label={s.qty}>
+              <button type="button" aria-label={s.less} onClick={() => setQty(Math.max(1, qty - 1))} disabled={qty <= 1}>−</button>
+              <output aria-live="polite">{qty}</output>
+              <button type="button" aria-label={s.more} onClick={() => setQty(Math.min(20, qty + 1))} disabled={qty >= 20}>+</button>
+            </div>
+            <button type="button" className="btn cta" onClick={add} disabled={!v.available}>
+              <Bag size={20} width={1.6} /><span>{!v.available ? s.soldOut : added ? s.added : s.add}</span>
+            </button>
+          </div>
+          <p className="note">{s.original}</p>
+          <ul className="facts">
+            {s.facts.map((f, k) => <li key={k}><span aria-hidden="true">{FACT_ICONS[k]}</span><span>{f}</span></li>)}
+          </ul>
+        </div>
+      </main>
+
+      {related.length > 0 && (
+        <section aria-labelledby="dazu-titel" className="wrap section related">
+          <Divider />
+          <h2 id="dazu-titel">{s.related}</h2>
+          <div className="section-sub">{cat.sub[lang]}</div>
+          <Grid cards={related} />
+        </section>
+      )}
+      {viewer >= 0 && <Viewer slides={slides} start={viewer} onClose={() => setViewer(-1)} />}
+    </Shell>
+  );
+}
+
+const icon = d => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8E2A3B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{d}</svg>;
+const FACT_ICONS = [
+  icon(<><rect x="6" y="3.5" width="12" height="17" rx="1.5" /><path d="M9 7.5h6M9 11h6" /></>),
+  icon(<><path d="M12 5v15" /><path d="M12 5 4 7v13l8-2" /><path d="M12 5l8 2v13l-8-2" /></>),
+  icon(<><path d="M14.5 4.5l5 5-8 8H6.5v-5z" /><path d="M4 20c1.5 0 2.5-1 2.5-2.5" /></>),
+  icon(<><path d="M3 7h11v9H3z" /><path d="M14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.6" /><circle cx="17" cy="17.5" r="1.6" /></>),
+];
+
+function Viewer({ slides, start, onClose }) {
+  const { t } = usePage();
+  const s = t.shop;
+  const [k, setK] = useState(start);
+  const n = slides.length;
+  const closeRef = useRef(null);
+  useEffect(() => {
+    const back = document.activeElement;
+    closeRef.current?.focus();
+    const onKey = e => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') setK(x => (x - 1 + n) % n);
+      if (e.key === 'ArrowRight') setK(x => (x + 1) % n);
+    };
+    addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { removeEventListener('keydown', onKey); document.body.style.overflow = ''; back?.focus(); };
+  }, [n, onClose]);
+  return (
+    <div role="dialog" aria-modal="true" aria-label={s.viewer} className="viewer">
+      <div className="viewer-top">
+        <span>{k + 1} / {n}</span>
+        <button type="button" ref={closeRef} onClick={onClose} aria-label={s.viewerClose}><Close /></button>
+      </div>
+      <div className="viewer-img"><img src={slides[k].src} alt={slides[k].alt} /></div>
+      {n > 1 && (
+        <div className="viewer-nav">
+          <button type="button" onClick={() => setK((k - 1 + n) % n)} aria-label={s.prev}><Chevron dir="left" size={20} /></button>
+          <button type="button" onClick={() => setK((k + 1) % n)} aria-label={s.next}><Chevron size={20} /></button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Cart lines whose card or colour no longer exists (or is sold out) are dropped.
+const valid = i => {
+  const c = cardById(i.card);
+  const v = c?.colors.find(x => x.color === i.color);
+  return v?.available && langs.includes(i.lang) && Number.isInteger(i.qty) && i.qty > 0;
+};
+
+export function CartPage() {
+  const { lang, t } = usePage();
+  const s = t.shop;
+  const all = useCart();
+  const items = all.filter(valid);
+  const [state, setState] = useState('idle');
+  useEffect(() => { if (items.length !== all.length) cart.keep(valid); }, [items.length, all.length]);
+  const n = countOf(items);
+  const checkout = async () => {
+    setState('busy');
+    try {
+      const r = await fetch('/api/checkout', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lang, items: items.map(({ card, color, lang: l, qty }) => ({ card, color, lang: l, qty })) }),
+      });
+      const { url: to } = await r.json();
+      if (!r.ok || !to) throw new Error();
+      location.href = to;
+    } catch {
+      setState('error');
+    }
+  };
+  return (
+    <Shell n={7}>
+      <main className="cart">
+        <div className="script rose">{s.cartScript}</div>
+        <h1>{s.cartTitle}</h1>
+        <div className="cart-count">{countLabel(s, n)}</div>
+        {n === 0 ? (
+          <div className="empty">
+            <div className="script wine">{s.empty}</div>
+            <p>{s.emptyText}</p>
+            <a href={url.catalog(lang)} className="btn">{s.heroCta}</a>
+          </div>
+        ) : (
+          <>
+            <ul className="lines">
+              {items.map(i => {
+                const c = cardById(i.card);
+                const v = colorOf(c, i.color);
+                const href = url.card(lang, c);
+                return (
+                  <li key={`${i.card}-${i.color}-${i.lang}`} className="box line">
+                    <a href={href} tabIndex={-1}><img src={v.image[i.lang] || v.image.de} alt={`${c.name[lang]}, ${s.colors[i.color]}`} width="86" height="128" /></a>
+                    <div className="line-body">
+                      <div className="line-top">
+                        <a href={href} className="line-name">{c.name[lang]}</a>
+                        <button type="button" className="del" aria-label={fill(s.remove, { name: c.name[lang] })} title={s.removeTitle} onClick={() => cart.setQty(i, 0)}>
+                          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16" /><path d="M9.5 7V4.5h5V7" /><path d="M6.5 7l1 13h9l1-13" /><path d="M10.5 11v5.5M13.5 11v5.5" /></svg>
+                        </button>
+                      </div>
+                      <div className="line-color"><Dot color={i.color} size={11} />{s.colors[i.color]}{i.lang !== lang && ` · ${i.lang.toUpperCase()}`}</div>
+                      <div className="line-bottom">
+                        <div className="qty small" role="group" aria-label={s.qty}>
+                          <button type="button" aria-label={s.less} onClick={() => cart.setQty(i, i.qty - 1)}>−</button>
+                          <output>{i.qty}</output>
+                          <button type="button" aria-label={s.more} onClick={() => cart.setQty(i, Math.min(20, i.qty + 1))} disabled={i.qty >= 20}>+</button>
+                        </div>
+                        <div className="line-total">{chf(i.qty * PRICE)}</div>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            <dl className="box sum">
+              <div><dt>{s.subtotal}</dt><dd>{chf(n * PRICE)}</dd></div>
+              <div><dt>{s.shipping}</dt><dd>{s.included}</dd></div>
+              <div className="sum-total"><dt>{s.total}</dt><dd>{chf(n * PRICE)}</dd></div>
+            </dl>
+            <button type="button" className="btn cta wide" onClick={checkout} disabled={state === 'busy'}>
+              {state === 'busy' ? s.busy : <>{s.checkout} <Arrow /></>}
+            </button>
+            {state === 'error' && <p className="error" role="alert">{s.error}</p>}
+            <p className="note">{s.codeNote}</p>
+            <div className="center"><a href={url.catalog(lang)} className="text-link">{s.continueShopping}</a></div>
+          </>
+        )}
+      </main>
+    </Shell>
+  );
+}
+
+export function Ordered() {
+  const { lang, t } = usePage();
+  const s = t.shop;
+  useEffect(() => { if (new URLSearchParams(location.search).has('session_id')) cart.clear(); }, []);
+  return (
+    <Shell n={5}>
+      <main className="cart center">
+        <div className="script rose">{s.orderedScript}</div>
+        <h1>{s.orderedTitle}</h1>
+        <p className="ordered-text">{s.orderedText}</p>
+        <a href={url.home(lang)} className="btn">{s.toHome}</a>
+      </main>
+    </Shell>
+  );
+}
+

@@ -1,0 +1,22 @@
+{
+  "order": 1,
+  "season": true,
+  "name": {
+    "de": "Weihnachten",
+    "fr": "Noël",
+    "it": "Natale",
+    "en": "Christmas"
+  },
+  "sub": {
+    "de": "Kugeln, Winter, Tannen",
+    "fr": "Boules, hiver, sapins",
+    "it": "Palline, inverno, abeti",
+    "en": "Baubles, winter, fir trees"
+  },
+  "intro": {
+    "de": "Kugeln, Winterlicht und Tannengrün, jede Karte von Hand gemalt für die schönste Zeit im Jahr.",
+    "fr": "Boules, lumière d’hiver et vert sapin : chaque carte est peinte à la main pour la plus belle période de l’année.",
+    "it": "Palline, luce d’inverno e verde abete: ogni biglietto è dipinto a mano per il periodo più bello dell’anno.",
+    "en": "Baubles, winter light and fir green, every card painted by hand for the most wonderful time of the year."
+  }
+}
