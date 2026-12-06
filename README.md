@@ -1,4 +1,4 @@
-# sweetAquarellDemo
+# sweetaquarell
 
 Shop site for sweetaquarell, Laura's hand-painted watercolour cards.
 

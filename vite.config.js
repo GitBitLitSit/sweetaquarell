@@ -30,7 +30,7 @@ const inlineCss = {
   },
 };
 
-// BASE_PATH is set by the GitHub Pages workflow, e.g. '/sweetAquarellDemo/'.
+// BASE_PATH is set by the GitHub Pages workflow, e.g. '/sweetaquarell/'.
 // Coming-soon build ships Preact instead of React: same components, ~40 KB less JavaScript.
 // Only for the production build; the dev server keeps React for fast refresh.
 const preactAlias = [
