@@ -79,7 +79,7 @@ function Logo({ sub }) {
 }
 
 export function Header() {
-  const { lang, t, active, alt } = usePage();
+  const { lang, t, active } = usePage();
   const s = t.shop;
   const n = countOf(useCart());
   const [open, setOpen] = useState(false);
@@ -87,23 +87,19 @@ export function Header() {
   return (
     <header className="header">
       <div className="header-start">
-        <button type="button" className="icon-btn menu-btn" aria-label={s.menuOpen} aria-expanded={open} onClick={() => setOpen(true)}>
+        <button type="button" className="icon-btn" aria-label={s.menuOpen} aria-expanded={open} onClick={() => setOpen(true)}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h16" /></svg>
         </button>
-        {/* Desktop only: the same links as the menu, always visible. */}
-        <nav className="desk-nav" aria-label={s.menuLabel}>
-          {categories.map(c => <a key={c.id} href={url.category(lang, c)} aria-current={cur(c.id)}>{c.name[lang]}</a>)}
-          <a href={url.catalog(lang)} aria-current={cur('all')}>{s.allCards}</a>
-        </nav>
       </div>
       <Logo sub />
+      {/* Wide screens only: the menu's links in one row; phones use the menu. */}
+      <nav className="desk-nav" aria-label={s.menuLabel}>
+        {categories.map(c => <a key={c.id} href={url.category(lang, c)} aria-current={cur(c.id)}>{c.name[lang]}</a>)}
+        <a href={url.catalog(lang)} aria-current={cur('all')}>{s.allCards}</a>
+        <a href={`${url.home(lang)}#laura`}>{s.aboutLaura}</a>
+      </nav>
       <div className="header-end">
-        <a href={`${url.home(lang)}#laura`} className="desk-link">{s.aboutLaura}</a>
-        <div role="group" aria-label={t.langLabel} className="desk-langs">
-          {Object.keys(LANG_NAMES).map(code => (
-            <a key={code} href={alt[code]} lang={code} hrefLang={code} aria-label={LANG_NAMES[code]} aria-current={code === lang ? 'true' : undefined}>{code.toUpperCase()}</a>
-          ))}
-        </div>
+        <LangSwitch />
         <a href={url.cart(lang)} className="icon-btn cart-link" aria-label={fill(s.cartLabel, { n: countLabel(s, n) })} aria-current={cur('cart')}>
           <Bag />
           {n > 0 && <span className="badge">{n}</span>}
@@ -111,6 +107,32 @@ export function Header() {
       </div>
       {open && <Menu count={n} onClose={() => setOpen(false)} />}
     </header>
+  );
+}
+
+// Same dropdown as the coming-soon page. Native <details>: opens and links work before the JavaScript has loaded;
+// the effect only adds closing on outside click and Escape.
+function LangSwitch() {
+  const { lang, t, alt } = usePage();
+  const menu = useRef(null);
+  useEffect(() => {
+    const close = e => { if (e.key === 'Escape' || (e.type === 'click' && !menu.current.contains(e.target))) menu.current.open = false; };
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', close);
+    return () => { document.removeEventListener('click', close); document.removeEventListener('keydown', close); };
+  }, []);
+  return (
+    <details className="lang-switch" ref={menu}>
+      <summary aria-label={`${t.langLabel}: ${LANG_NAMES[lang]}`}>
+        {lang.toUpperCase()}
+        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.8 5 6.6 8 3.8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </summary>
+      <ul>
+        {Object.entries(LANG_NAMES).map(([code, name]) => (
+          <li key={code}><a href={alt[code]} hrefLang={code} lang={code} aria-current={code === lang ? 'page' : undefined}>{name}</a></li>
+        ))}
+      </ul>
+    </details>
   );
 }
 

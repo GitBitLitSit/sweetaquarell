@@ -36,9 +36,10 @@ test('every page in every language loads, with its images and without overflow',
 
 test('language menu leads to the same card in French', async ({ page }) => {
   await page.goto('/karten/weihnachten/weihnachtskugeln');
-  // Phones switch language in the menu, wide screens in the header.
+  // Phones switch language in the menu, wide screens in the header dropdown.
   const menu = page.getByRole('button', { name: 'Menü öffnen' });
   if (await menu.isVisible()) await menu.click();
+  else await page.locator('.lang-switch summary').click();
   await page.getByRole('link', { name: 'Français' }).click();
   await expect(page).toHaveURL(/\/fr\/cartes\/noel\/boules-de-noel$/);
   await expect(page.locator('h1')).toHaveText('Boules de Noël');

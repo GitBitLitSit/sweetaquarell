@@ -237,11 +237,25 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .error { margin: 14px 0 0; color: #B3261E; text-align: center; }
 .ordered-text { max-width: 460px; margin: 16px auto 26px; color: var(--ink-2); font-size: 16.5px; line-height: 1.65; }
 
-/* Desktop-only header links; phones use the menu. */
-.desk-nav, .desk-link, .desk-langs { display: none; }
+/* Language dropdown, as on the coming-soon page. Wide screens only; phones choose the language in the menu. */
+.desk-nav, .lang-switch { display: none; }
+.lang-switch { position: relative; }
+.lang-switch summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 10px 0 13px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .6); font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--ink-2); transition: border-color .2s, color .2s; }
+.lang-switch summary::-webkit-details-marker { display: none; }
+.lang-switch summary:hover, .lang-switch[open] summary { border-color: var(--wine); color: var(--wine); }
+.lang-switch summary:focus-visible { outline: none; border-color: var(--wine); box-shadow: 0 0 0 3px rgba(142, 42, 59, .18); }
+.lang-switch summary svg { width: 10px; height: 10px; transition: transform .25s; }
+.lang-switch[open] summary svg { transform: rotate(180deg); }
+.lang-switch ul { position: absolute; z-index: 50; right: 0; top: calc(100% + 8px); margin: 0; padding: 5px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 14px 34px rgba(74, 63, 58, .14); }
+.lang-switch li a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--ink); font-size: 15px; white-space: nowrap; }
+.lang-switch li a:hover, .lang-switch li a:focus-visible { outline: none; background: var(--blush); color: var(--ink); }
+.lang-switch a[aria-current] { color: var(--wine); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) { .lang-switch[open] ul { animation: drop .22s var(--ease); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
 
 @media (min-width: 900px) {
-  .hero { flex-direction: row-reverse; text-align: left; align-items: center; min-height: min(calc(100svh - 90px), 720px); }
+  /* The first screen shows only the hero; the occasions start below the fold. */
+  .hero { flex-direction: row-reverse; text-align: left; align-items: center; min-height: calc(100svh - 64px); }
   .hero > * { flex: 1 1 0; }
   .hero-text { align-items: flex-start; }
   .fan { height: 400px; }
@@ -268,7 +282,18 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
   .head p { max-width: 480px; font-size: 18px; }
   .section { padding-top: 44px; }
   .section h2 { font-size: 36px; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px 24px; padding-top: 22px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; padding-top: 22px; }
+  /* All cards: occasion title in a narrow column on the left, its cards beside it, so each row stays low. */
+  .section:has(> .section-head) { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 48px; grid-template-areas: "div div" "h2 grid" "sub grid" "pill grid" ". grid" ". all"; grid-template-rows: auto auto auto auto 1fr auto; }
+  .section > .divider { grid-area: div; }
+  .section > .section-head { display: contents; }
+  .section-head h2 { grid-area: h2; padding-top: 6px; }
+  .section > .section-sub { grid-area: sub; margin-top: 8px; font-size: 15px; }
+  .section-head .pill { grid-area: pill; justify-self: start; margin-top: 16px; }
+  .section:has(> .section-head) .grid { grid-area: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 0; }
+  .section > .see-all { grid-area: all; }
+  /* One occasion: its few cards centred under the centred title. */
+  .solo .grid { grid-template-columns: repeat(auto-fit, minmax(220px, 250px)); justify-content: center; }
   .tile { padding: 12px 12px 16px; }
   .tile-name { font-size: 22px; }
   .tile-price { font-size: 14px; }
@@ -286,18 +311,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 }
 /* The header needs more room for all links than the rest of the layout. */
 @media (min-width: 1100px) {
-  .menu-btn { display: none; }
-  .header { padding: 20px 22px 0; }
-  .header-start { display: flex; align-items: center; }
-  .desk-nav { display: flex; gap: 22px; }
-  .header-end { align-items: center; gap: 18px; }
-  .desk-link { display: block; }
-  .desk-nav a, .desk-link { padding: 6px 0; border-bottom: 1px solid transparent; color: var(--ink); font-size: 15px; font-weight: 500; white-space: nowrap; }
-  .desk-nav a:hover, .desk-link:hover, .desk-nav a[aria-current] { color: var(--wine); border-bottom-color: var(--wine); }
-  .desk-langs { display: flex; gap: 2px; font-size: 12px; font-weight: 600; letter-spacing: .12em; }
-  .desk-langs a { padding: 6px 5px; color: var(--muted); }
-  .desk-langs a:hover { color: var(--wine); }
-  .desk-langs a[aria-current] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 32px; padding: 18px 22px 0; }
+  .header-start { display: none; }
+  .desk-nav { display: flex; justify-content: center; gap: 28px; }
+  .desk-nav a { padding: 6px 0; border-bottom: 1px solid transparent; color: var(--ink); font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .desk-nav a:hover, .desk-nav a[aria-current] { color: var(--wine); border-bottom-color: var(--wine); }
+  .header-end { align-items: center; gap: 10px; }
+  .lang-switch { display: block; }
 }
 @media (max-width: 899px) and (max-height: 740px) {
   .fan { height: 180px; margin: 0 0 18px; }

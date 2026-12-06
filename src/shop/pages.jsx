@@ -103,7 +103,7 @@ export function Catalog({ cat }) {
           <h1>{cat.name[lang]}</h1>
           <p>{cat.intro[lang]}</p>
         </div>
-        <section className="wrap section" aria-label={cat.name[lang]}><Grid cards={list} /></section>
+        <section className="wrap section solo" aria-label={cat.name[lang]}><Grid cards={list} /></section>
         <div className="wrap center more"><a href={url.catalog(lang)} className="btn ghost">{s.showAll}</a></div>
         <div className="spacer" />
       </Shell>
