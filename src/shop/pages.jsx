@@ -62,8 +62,10 @@ export function Home() {
         <div className="wrap laura">
           <div className="laura-intro">
             <img src={site.laura} alt={s.lauraAlt} className="laura-photo" loading="lazy" />
-            <h2 id="laura-title">{s.lauraTitle}</h2>
-            <p>{s.lauraText}</p>
+            <div>
+              <h2 id="laura-title">{s.lauraTitle}</h2>
+              <p>{s.lauraText}</p>
+            </div>
           </div>
           <div>
             <h3>{s.studioTitle}</h3>
@@ -302,7 +304,7 @@ export function CartPage() {
             <a href={url.catalog(lang)} className="btn">{s.heroCta}</a>
           </div>
         ) : (
-          <>
+          <div className="cart-grid">
             <ul className="lines">
               {items.map(i => {
                 const c = cardById(i.card);
@@ -332,18 +334,20 @@ export function CartPage() {
                 );
               })}
             </ul>
-            <dl className="box sum">
-              <div><dt>{s.subtotal}</dt><dd>{chf(n * PRICE)}</dd></div>
-              <div><dt>{s.shipping}</dt><dd>{s.included}</dd></div>
-              <div className="sum-total"><dt>{s.total}</dt><dd>{chf(n * PRICE)}</dd></div>
-            </dl>
-            <button type="button" className="btn cta wide" onClick={checkout} disabled={state === 'busy'}>
-              {state === 'busy' ? s.busy : <>{s.checkout} <Arrow /></>}
-            </button>
-            {state === 'error' && <p className="error" role="alert">{s.error}</p>}
-            <p className="note">{s.codeNote}</p>
-            <div className="center"><a href={url.catalog(lang)} className="text-link">{s.continueShopping}</a></div>
-          </>
+            <div className="cart-side">
+              <dl className="box sum">
+                <div><dt>{s.subtotal}</dt><dd>{chf(n * PRICE)}</dd></div>
+                <div><dt>{s.shipping}</dt><dd>{s.included}</dd></div>
+                <div className="sum-total"><dt>{s.total}</dt><dd>{chf(n * PRICE)}</dd></div>
+              </dl>
+              <button type="button" className="btn cta wide" onClick={checkout} disabled={state === 'busy'}>
+                {state === 'busy' ? s.busy : <>{s.checkout} <Arrow /></>}
+              </button>
+              {state === 'error' && <p className="error" role="alert">{s.error}</p>}
+              <p className="note">{s.codeNote}</p>
+              <div className="center"><a href={url.catalog(lang)} className="text-link">{s.continueShopping}</a></div>
+            </div>
+          </div>
         )}
       </main>
     </Shell>

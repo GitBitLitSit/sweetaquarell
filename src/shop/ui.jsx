@@ -79,19 +79,32 @@ function Logo({ sub }) {
 }
 
 export function Header() {
-  const { lang, t } = usePage();
+  const { lang, t, active, alt } = usePage();
+  const s = t.shop;
   const n = countOf(useCart());
   const [open, setOpen] = useState(false);
+  const cur = k => (active === k ? 'page' : undefined);
   return (
     <header className="header">
-      <div>
-        <button type="button" className="icon-btn" aria-label={t.shop.menuOpen} aria-expanded={open} onClick={() => setOpen(true)}>
+      <div className="header-start">
+        <button type="button" className="icon-btn menu-btn" aria-label={s.menuOpen} aria-expanded={open} onClick={() => setOpen(true)}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h16" /></svg>
         </button>
+        {/* Desktop only: the same links as the menu, always visible. */}
+        <nav className="desk-nav" aria-label={s.menuLabel}>
+          {categories.map(c => <a key={c.id} href={url.category(lang, c)} aria-current={cur(c.id)}>{c.name[lang]}</a>)}
+          <a href={url.catalog(lang)} aria-current={cur('all')}>{s.allCards}</a>
+        </nav>
       </div>
       <Logo sub />
       <div className="header-end">
-        <a href={url.cart(lang)} className="icon-btn cart-link" aria-label={fill(t.shop.cartLabel, { n: countLabel(t.shop, n) })}>
+        <a href={`${url.home(lang)}#laura`} className="desk-link">{s.aboutLaura}</a>
+        <div role="group" aria-label={t.langLabel} className="desk-langs">
+          {Object.keys(LANG_NAMES).map(code => (
+            <a key={code} href={alt[code]} lang={code} hrefLang={code} aria-label={LANG_NAMES[code]} aria-current={code === lang ? 'true' : undefined}>{code.toUpperCase()}</a>
+          ))}
+        </div>
+        <a href={url.cart(lang)} className="icon-btn cart-link" aria-label={fill(s.cartLabel, { n: countLabel(s, n) })} aria-current={cur('cart')}>
           <Bag />
           {n > 0 && <span className="badge">{n}</span>}
         </a>

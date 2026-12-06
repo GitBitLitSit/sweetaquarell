@@ -36,7 +36,9 @@ test('every page in every language loads, with its images and without overflow',
 
 test('language menu leads to the same card in French', async ({ page }) => {
   await page.goto('/karten/weihnachten/weihnachtskugeln');
-  await page.getByRole('button', { name: 'Menü öffnen' }).click();
+  // Phones switch language in the menu, wide screens in the header.
+  const menu = page.getByRole('button', { name: 'Menü öffnen' });
+  if (await menu.isVisible()) await menu.click();
   await page.getByRole('link', { name: 'Français' }).click();
   await expect(page).toHaveURL(/\/fr\/cartes\/noel\/boules-de-noel$/);
   await expect(page.locator('h1')).toHaveText('Boules de Noël');
@@ -89,9 +91,11 @@ test('thank-you page empties the cart only after a payment', async ({ page }) =>
   await page.goto('/');
   await page.evaluate(() => localStorage.setItem('sweetaquarell-cart', JSON.stringify([{ card: 'winterkugel', color: 'blau', lang: 'de', qty: 1 }])));
   await page.goto('/bestellt');
+  await page.waitForLoadState('networkidle');
   await page.goto('/warenkorb');
   await expect(page.locator('.lines li')).toHaveCount(1);
   await page.goto('/bestellt?session_id=cs_test_x');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('sweetaquarell-cart'))).toBe('[]');
   await page.goto('/warenkorb');
   await expect(page.locator('.empty')).toBeVisible();
 });
