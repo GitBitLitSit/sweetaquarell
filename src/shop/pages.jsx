@@ -16,7 +16,7 @@ const Shell = ({ n, children }) => (
 export function Home() {
   const { lang, t } = usePage();
   const s = t.shop;
-  const fan = site.hero.map(h => cardById(h.card)).map((c, i) => c && imageOf(colorOf(c, site.hero[i].color), lang)).filter(Boolean).slice(0, 5);
+  const fan = (site.hero || []).map(h => [cardById(h.card), h.color]).map(([c, color]) => c && imageOf(colorOf(c, color), lang)).filter(Boolean).slice(0, 5);
   const rot = { 1: [0], 2: [-8, 8], 3: [-12, 0, 12], 4: [-18, -6, 6, 18], 5: [-24, -12, 0, 12, 24] }[fan.length] || [];
   return (
     <Shell n={1}>
@@ -70,7 +70,7 @@ export function Home() {
           <div>
             <h3>{s.studioTitle}</h3>
             <div className="studio">
-              {site.studio.slice(0, 3).map((src, i) => (
+              {(site.studio || []).slice(0, 3).map((src, i) => (
                 <figure key={i} className={i === 0 ? 'studio-wide' : ''}>
                   <img src={src} alt={s.studio[i].alt} loading="lazy" />
                   <figcaption>{s.studio[i].caption}</figcaption>
