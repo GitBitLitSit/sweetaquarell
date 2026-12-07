@@ -9,11 +9,11 @@ npm test           # Playwright smoke tests (desktop + phone); first run: npx pl
 npm run build      # static site in dist/
 ```
 
-Two Cloudflare Workers, both built from this repo on every push:
+Two Cloudflare projects, both built from this repo on every push:
 
-- **sweetaquarell** (sweetaquarell.ch): coming-soon page from `master`, build `npm run build:cover`.
-- **sweetaquarell-shop** (shop.sweetaquarell.ch): the shop from `shop`, build `npm run build`, `worker.js` opens Stripe Checkout. Secret `STRIPE_SECRET_KEY` is set in the Cloudflare dashboard; locally in `.dev.vars` (never committed). `npm run preview` builds and runs it at http://localhost:8787.
+- **sweetaquarell** (sweetaquarell.ch, Cloudflare Pages): coming-soon page from `master`, build `npm run build:cover`.
+- **sweetaquarell-shop** (shop.sweetaquarell.ch, Cloudflare Worker): the shop from `shop`, build `npm run build`, `worker.js` opens Stripe Checkout. Secret `STRIPE_SECRET_KEY` is set in the Cloudflare dashboard; locally in `.dev.vars` (never committed). `npm run preview` builds and runs it at http://localhost:8787.
 
 Content (cards, categories, photos) lives in `content/` and `public/uploads/` and is edited in Sveltia CMS at `/admin` (sign in with a fine-grained GitHub token: this repo only, Contents read and write). Every save is a commit, Cloudflare rebuilds the shop. Orders are in the Stripe dashboard.
 
-Coming-soon page: `npm run cover-sheet` (dev), `npm run build:cover` (build). Newsletter sign-ups go to Brevo (form URL in `src/pages/Cover.jsx`).
+The coming-soon page and its Brevo newsletter form live on `master` only.

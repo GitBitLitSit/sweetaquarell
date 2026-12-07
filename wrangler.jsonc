@@ -1,10 +1,12 @@
 // Cloudflare Worker for shop.sweetaquarell.ch: `npm run build` writes the pages to dist/, worker.js adds /api/checkout (Stripe).
 // sweetaquarell.ch (coming-soon page) is a separate Worker built from master.
-// The Stripe key is a secret: locally in .dev.vars, on Cloudflare via `wrangler secret put STRIPE_SECRET_KEY`.
+// The Stripe key is a secret: locally in .dev.vars, on Cloudflare in the dashboard (Settings → Variables and Secrets).
 {
   "name": "sweetaquarell-shop",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  // Keep what was set in the dashboard when a build deploys.
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
