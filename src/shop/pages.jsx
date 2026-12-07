@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { categories, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
+import { categories, cards, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
 import { cart, useCart, countOf } from './cart.js';
 import { PRICE, chf } from './price.js';
 import { usePage, fill, countLabel, Header, Footer, Wash, Grid, Divider, Dot, Arrow, Chevron, Bag, Close } from './ui.jsx';
@@ -22,6 +22,8 @@ export function Home() {
     <Shell n={1}>
       <section className="hero">
         <div className="hero-art">
+          <div className="hero-blot" aria-hidden="true" />
+          <div className="hero-blot low" aria-hidden="true" />
           <div className="fan" aria-hidden="true">
             {fan.map((src, i) => (
               <img key={i} src={src} alt="" width="603" height="900" fetchpriority={i === Math.floor(fan.length / 2) ? 'high' : undefined}
@@ -36,6 +38,23 @@ export function Home() {
           <a href={url.catalog(lang)} className="btn">{s.heroCta} <Arrow dir="down" /></a>
         </div>
         <a href="#anlass" className="hint" aria-label={s.heroMoreLabel}><span>{s.heroMore}</span><Chevron dir="down" /></a>
+      </section>
+
+      {/* Wide screens only, as on the coming-soon page: every card once, repeated so the endless scroll has no gap. */}
+      <section className="strip" aria-label={s.allCards}>
+        <div className="script rose">{s.catalogScript}</div>
+        <div className="marquee">
+          <div className="marquee-track">
+            {[...cards, ...cards, ...cards, ...cards].map((c, i) => {
+              const copy = i >= cards.length;
+              return (
+                <a key={i} href={url.card(lang, c)} tabIndex={copy ? -1 : undefined} aria-hidden={copy || undefined}>
+                  <img src={firstImage(c, lang)} alt={copy ? '' : c.name[lang]} width="603" height="900" loading="lazy" decoding="async" />
+                </a>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       <section id="anlass" aria-labelledby="cat-title" className="wrap occasions">
