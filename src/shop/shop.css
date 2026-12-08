@@ -178,6 +178,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .laura-intro { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .laura-photo { display: block; width: min(100%, 300px); aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: 18px; box-shadow: 0 14px 34px rgba(74, 63, 58, .18); }
 .laura-intro .script { margin-top: 30px; }
+/* Hand-drawn look to match the Caveat script: open stroke that overshoots, slightly tilted. */
+.script .heart { width: 1.3em; height: 1.3em; margin-left: .2em; vertical-align: -.3em; transform: rotate(-12deg); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .laura h2 { margin: 8px 0 0; font-size: 36px; line-height: 1.08; }
 .laura-intro p { margin: 16px 0 0; max-width: 440px; font-size: 16.5px; line-height: 1.7; color: var(--ink-2); }
 .laura h3 { margin: 0 0 14px; font-size: 24px; line-height: 1.1; }

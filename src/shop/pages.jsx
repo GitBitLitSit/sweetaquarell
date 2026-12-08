@@ -89,7 +89,7 @@ export function Home() {
           <div className="laura-intro">
             <img src={site.laura} alt={s.lauraAlt} className="laura-photo" loading="lazy" />
             <div>
-              <div className="script rose">{s.lauraScript}</div>
+              <div className="script rose">{s.lauraScript}<svg className="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 20.4C9 17.9 3.4 14.3 3.7 9.2 3.9 5.7 8 4.5 10.3 6.7c.9.9 1.5 1.9 1.7 2.7.5-1.8 2-4.2 4.9-4.4 3.4-.2 4.5 3.4 3.3 6.4-1.4 3.5-5.6 6.8-8.8 9.9" /></svg></div>
               <h2 id="laura-title">{s.lauraTitle}</h2>
               <p>{s.lauraText}</p>
             </div>
