@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { categories, soon, soonCards, cards, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
+import { categories, soon, cards, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
 import { cart, useCart, countOf } from './cart.js';
 import { PRICE, chf } from './price.js';
 import { usePage, fill, countLabel, Header, Footer, Wash, Grid, Divider, Dot, Arrow, Chevron, Bag, Close, Leine } from './ui.jsx';
@@ -55,8 +55,9 @@ export function Home() {
         <div className="cats">
           {[...categories.filter(c => cardsOf(c.id).length), ...soon].map((c, k) => {
             // Up to three cards fanned out, the occasion's first card on top in the middle.
-            const fan = (c.soon ? soonCards(c.id) : cardsOf(c.id)).slice(0, 3).map(x => firstImage(x, lang));
-            if (fan.length) fan.push(fan.shift());
+            // Coming soon: blank cards, so nothing of the unreleased cards is shown.
+            const fan = c.soon ? [null, null, null] : cardsOf(c.id).slice(0, 3).map(x => firstImage(x, lang));
+            fan.push(fan.shift());
             const Tile = c.soon ? 'div' : 'a';
             return (
               <Tile key={c.id} href={c.soon ? undefined : url.category(lang, c)} className={c.soon ? 'cat-tile soon' : c.season ? 'cat-tile season' : 'cat-tile'}>
@@ -70,7 +71,8 @@ export function Home() {
                 <span className="tfan" aria-hidden="true">
                   {fan.map((src, i) => {
                     const [x, r] = POSE[fan.length][i];
-                    return <img key={i} src={src} alt="" loading="lazy" width="603" height="900" style={{ transform: `translateX(calc(-50% + ${x}px)) rotate(${r}deg)` }} />;
+                    const style = { transform: `translateX(calc(-50% + ${x}px)) rotate(${r}deg)` };
+                    return src ? <img key={i} src={src} alt="" loading="lazy" width="603" height="900" style={style} /> : <i key={i} style={style} />;
                   })}
                 </span>
               </Tile>

@@ -1,6 +1,6 @@
 // Renders every shop page to static HTML after `vite build`, one file per page and language,
 // and writes dist/catalog.json (what worker.js may sell) and dist/sitemap.xml.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { createServer } from 'vite';
 
@@ -61,6 +61,10 @@ try {
     paths: Object.fromEntries(langs.map(l => [l, { cart: url.cart(l), ordered: url.ordered(l) }])),
   };
   writeFileSync('dist/catalog.json', JSON.stringify(catalog));
+
+  // Uploads no page points to (e.g. the cards of a coming-soon category) are not published.
+  const used = readdirSync('dist', { recursive: true }).filter(f => /\.(html|js|css|json)$/.test(f)).map(f => readFileSync(`dist/${f}`, 'utf8')).join('\n');
+  for (const f of readdirSync('dist/uploads')) if (!used.includes(`/uploads/${f}`)) rmSync(`dist/uploads/${f}`);
 
   const urls = routes.filter(r => !r.noindex).map(r => `  <url><loc>${SITE}${r.path}</loc></url>`);
   writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);

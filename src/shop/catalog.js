@@ -20,7 +20,6 @@ const allCards = Object.entries(cardFiles)
   .filter(c => c.colors.length && allCats.some(k => k.id === c.category))
   .sort((a, b) => allCats.findIndex(k => k.id === a.category) - allCats.findIndex(k => k.id === b.category) || byOrder(a, b));
 export const cards = allCards.filter(c => categories.some(k => k.id === c.category));
-export const soonCards = catId => allCards.filter(c => c.category === catId);
 
 export const cardsOf = catId => cards.filter(c => c.category === catId);
 export const cardById = id => cards.find(c => c.id === id);

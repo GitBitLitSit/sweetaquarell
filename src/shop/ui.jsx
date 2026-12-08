@@ -154,7 +154,7 @@ function LangSwitch() {
   return (
     <details className="lang-switch" ref={menu}>
       <summary aria-label={`${t.langLabel}: ${LANG_NAMES[lang]}`}>
-        {lang.toUpperCase()}
+        {LANG_NAMES[lang]}
         <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.8 5 6.6 8 3.8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </summary>
       <ul>
