@@ -1,7 +1,7 @@
 // Scroll reveal: what comes into view fades in, one after the other (the CSS for .reveal / .in is in shop.css).
 // What is already on screen when the page loads is left alone, so nothing flickers.
 const TARGETS = [
-  '.occasions .center > *', '.cat-tile', '.laura-intro > *', '.laura h3', '.studio > *', '.leine',
+  '.occasions .center > *', '.cat-tile', '.news', '.laura-intro > *', '.laura h3', '.studio > *', '.leine',
   '.section-head', '.divider', '.grid > *', '.see-all', '.more', '.related h2', '.related .section-sub', '.footer-main > *',
 ].join(',');
 

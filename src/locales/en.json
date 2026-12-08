@@ -132,6 +132,18 @@
       "kupfer": "Copper",
       "braun": "Brown",
       "gold": "Gold"
-    }
+    },
+    "newsScript": "more occasions soon",
+    "newsTitle": "New occasions coming soon",
+    "newsText": "Sign up for the newsletter and we’ll let you know as soon as new cards and occasions arrive.",
+    "newsButton": "Notify me",
+    "newsThanks": "Thank you! Please confirm your email address, and we’ll be in touch as soon as there’s something new.",
+    "emailLabel": "Email address",
+    "placeholder": "your@email.com",
+    "emailHint": "Please enter a valid email address.",
+    "consentA": "Yes, I’d like to receive the sweetaquarell newsletter. Unsubscribe at any time. More in the ",
+    "consentLink": "privacy policy",
+    "consentB": ".",
+    "consentHint": "Please confirm that you’d like to receive the newsletter."
   }
 }

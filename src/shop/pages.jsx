@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { categories, soon, cards, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
 import { cart, useCart, countOf } from './cart.js';
+import { Signup } from './signup.jsx';
 import { PRICE, chf } from './price.js';
 import { usePage, fill, countLabel, Header, Footer, Wash, Grid, Divider, Dot, Arrow, Chevron, Bag, Close, Leine } from './ui.jsx';
 
@@ -79,6 +80,7 @@ export function Home() {
             );
           })}
         </div>
+        <Signup />
       </section>
 
       <section id="laura" aria-labelledby="laura-title" className="laura-band">

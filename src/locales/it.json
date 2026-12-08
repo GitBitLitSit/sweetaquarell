@@ -132,6 +132,18 @@
       "kupfer": "Rame",
       "braun": "Marrone",
       "gold": "Oro"
-    }
+    },
+    "newsScript": "presto altre occasioni",
+    "newsTitle": "Nuove occasioni in arrivo",
+    "newsText": "Iscriviti alla newsletter e ti avviseremo appena arrivano nuovi biglietti e nuove occasioni.",
+    "newsButton": "Iscrivimi",
+    "newsThanks": "Grazie! Conferma ancora il tuo indirizzo e-mail, ti scriveremo appena ci sono novità.",
+    "emailLabel": "Indirizzo e-mail",
+    "placeholder": "tua@email.com",
+    "emailHint": "Inserisci un indirizzo e-mail valido.",
+    "consentA": "Sì, desidero ricevere la newsletter di sweetaquarell. Disiscrizione possibile in qualsiasi momento. Maggiori informazioni nell’",
+    "consentLink": "informativa sulla privacy",
+    "consentB": ".",
+    "consentHint": "Conferma ancora che desideri ricevere la newsletter."
   }
 }

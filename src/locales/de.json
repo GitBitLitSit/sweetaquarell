@@ -132,6 +132,18 @@
       "kupfer": "Kupfer",
       "braun": "Braun",
       "gold": "Gold"
-    }
+    },
+    "newsScript": "bald mehr Anlässe",
+    "newsTitle": "Neue Anlässe kommen bald",
+    "newsText": "Trag dich in den Newsletter ein, dann sagen wir dir Bescheid, sobald neue Karten und Anlässe dazukommen.",
+    "newsButton": "Eintragen",
+    "newsThanks": "Danke dir! Bitte bestätige noch kurz deine E-Mail-Adresse, dann melden wir uns, sobald es Neues gibt.",
+    "emailLabel": "E-Mail-Adresse",
+    "placeholder": "deine@email.com",
+    "emailHint": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "consentA": "Ja, ich möchte den Newsletter von sweetaquarell erhalten. Abmeldung jederzeit. Mehr in der ",
+    "consentLink": "Datenschutzerklärung",
+    "consentB": ".",
+    "consentHint": "Bitte bestätige noch kurz, dass du den Newsletter erhalten möchtest."
   }
 }

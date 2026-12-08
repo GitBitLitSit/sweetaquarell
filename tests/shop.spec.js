@@ -101,3 +101,24 @@ test('thank-you page empties the cart only after a payment', async ({ page }) =>
   await page.goto('/warenkorb');
   await expect(page.locator('.empty')).toBeVisible();
 });
+
+test('newsletter: asks for address and consent, then posts to Brevo in the page language', async ({ page }) => {
+  const sent = [];
+  // Never reaches Brevo: the request is answered here.
+  await page.route('**/*.sibforms.com/**', route => { sent.push(route.request()); route.fulfill({ status: 200, body: '' }); });
+  await page.goto('/fr/');
+  const form = page.locator('.signup');
+  await form.getByRole('button', { name: 'M’inscrire' }).click();
+  await expect(form.getByRole('alert')).toHaveText('Veuillez saisir une adresse e-mail valide.');
+  await form.getByLabel('Adresse e-mail').fill('test@example.com');
+  await form.getByRole('button', { name: 'M’inscrire' }).click();
+  await expect(form.getByRole('alert')).toHaveText('Veuillez confirmer que vous souhaitez recevoir la newsletter.');
+  await form.getByRole('checkbox').check();
+  await page.waitForTimeout(3000); // past the bot time trap
+  await form.getByRole('button', { name: 'M’inscrire' }).click();
+  await expect(page.locator('.news-done')).toBeVisible();
+  expect(sent).toHaveLength(1);
+  expect(sent[0].url()).toContain('MUIFAJA9PH2y'); // the French form
+  expect(sent[0].postData()).toContain('test@example.com');
+  await noOverflow(page);
+});

@@ -132,6 +132,18 @@
       "kupfer": "Cuivre",
       "braun": "Brun",
       "gold": "Or"
-    }
+    },
+    "newsScript": "bientôt d’autres occasions",
+    "newsTitle": "De nouvelles occasions arrivent bientôt",
+    "newsText": "Inscrivez-vous à la newsletter et nous vous préviendrons dès que de nouvelles cartes et occasions arrivent.",
+    "newsButton": "M’inscrire",
+    "newsThanks": "Merci ! Merci de confirmer encore votre adresse e-mail, nous vous écrirons dès qu’il y aura du nouveau.",
+    "emailLabel": "Adresse e-mail",
+    "placeholder": "votre@email.com",
+    "emailHint": "Veuillez saisir une adresse e-mail valide.",
+    "consentA": "Oui, je souhaite recevoir la newsletter de sweetaquarell. Désinscription possible à tout moment. Plus d’informations dans la ",
+    "consentLink": "déclaration de confidentialité",
+    "consentB": ".",
+    "consentHint": "Veuillez confirmer que vous souhaitez recevoir la newsletter."
   }
 }
