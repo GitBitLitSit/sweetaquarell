@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { categories, cards, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
 import { cart, useCart, countOf } from './cart.js';
 import { PRICE, chf } from './price.js';
-import { usePage, fill, countLabel, Header, Footer, Wash, Grid, Divider, Dot, Arrow, Chevron, Bag, Close } from './ui.jsx';
+import { usePage, fill, countLabel, Header, Footer, Wash, Grid, Divider, Dot, Arrow, Chevron, Bag, Close, Leine } from './ui.jsx';
+
+const POSE = { 1: [[0, 3]], 2: [[-12, -6], [10, 5]], 3: [[-17, -9], [17, 8], [0, 1]] };
+const TINTS = ['232,176,128', '196,178,160', '217,165,160'];
 
 const Shell = ({ n, children }) => (
   <div className="page">
@@ -18,12 +21,13 @@ export function Home() {
   const s = t.shop;
   const fan = (site.hero || []).map(h => [cardById(h.card), h.color]).map(([c, color]) => c && imageOf(colorOf(c, color), lang)).filter(Boolean).slice(0, 5);
   const rot = { 1: [0], 2: [-8, 8], 3: [-12, 0, 12], 4: [-18, -6, 6, 18], 5: [-24, -12, 0, 12, 24] }[fan.length] || [];
+  // The clothesline: every card's first colour, then the second colours and so on, nine at most.
+  const most = Math.max(...cards.map(c => c.colors.length));
+  const line = Array.from({ length: most }, (_, k) => cards.map(c => c.colors[k]).filter(Boolean)).flat().map(v => imageOf(v, lang)).slice(0, 9);
   return (
     <Shell n={1}>
       <section className="hero">
         <div className="hero-art">
-          <div className="hero-blot" aria-hidden="true" />
-          <div className="hero-blot low" aria-hidden="true" />
           <div className="fan" aria-hidden="true">
             {fan.map((src, i) => (
               <img key={i} src={src} alt="" width="603" height="900" fetchpriority={i === Math.floor(fan.length / 2) ? 'high' : undefined}
@@ -40,39 +44,37 @@ export function Home() {
         <a href="#anlass" className="hint" aria-label={s.heroMoreLabel}><span>{s.heroMore}</span><Chevron dir="down" /></a>
       </section>
 
-      {/* Wide screens only, as on the coming-soon page: every card once, repeated so the endless scroll has no gap. */}
-      <section className="strip" aria-label={s.allCards}>
-        <div className="script rose">{s.catalogScript}</div>
-        <div className="marquee">
-          <div className="marquee-track">
-            {[...cards, ...cards, ...cards, ...cards].map((c, i) => {
-              const copy = i >= cards.length;
-              return (
-                <a key={i} href={url.card(lang, c)} tabIndex={copy ? -1 : undefined} aria-hidden={copy || undefined}>
-                  <img src={firstImage(c, lang)} alt={copy ? '' : c.name[lang]} width="603" height="900" loading="lazy" decoding="async" />
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <section className="leine-band" aria-hidden="true"><Leine imgs={line} className="leine" spread /></section>
 
       <section id="anlass" aria-labelledby="cat-title" className="wrap occasions">
         <div className="center">
           <div className="script rose">{s.occasionScript}</div>
           <h2 id="cat-title">{s.occasionTitle}</h2>
+          <p>{s.occasionText}</p>
         </div>
         <div className="cats">
-          {categories.filter(c => cardsOf(c.id).length).map(c => (
-            <a key={c.id} href={url.category(lang, c)} className={c.season ? 'cat-tile season' : 'cat-tile'}>
-              <span className="cat-text">
-                {c.season && <span className="cat-season">{s.season}</span>}
-                <span className="cat-name">{c.name[lang]}</span>
-                <span className="cat-link">{s.viewCards} <Arrow /></span>
-              </span>
-              <img src={firstImage(cardsOf(c.id)[0], lang)} alt="" loading="lazy" width="603" height="900" />
-            </a>
-          ))}
+          {categories.filter(c => cardsOf(c.id).length).map((c, k) => {
+            // Up to three cards fanned out, the occasion's first card on top in the middle.
+            const fan = cardsOf(c.id).slice(0, 3).map(x => firstImage(x, lang));
+            fan.push(fan.shift());
+            return (
+              <a key={c.id} href={url.category(lang, c)} className={c.season ? 'cat-tile season' : 'cat-tile'}>
+                <span className="cat-blot" aria-hidden="true" style={c.season ? undefined : { '--tint': TINTS[k % TINTS.length] }} />
+                <span className="cat-text">
+                  {c.season && <span className="cat-season">{s.season}</span>}
+                  <span className="cat-name">{c.name[lang]}</span>
+                  <span className="cat-sub">{c.sub[lang]}</span>
+                  <span className="cat-link">{s.viewCards} <Arrow /></span>
+                </span>
+                <span className="tfan" aria-hidden="true">
+                  {fan.map((src, i) => {
+                    const [x, r] = POSE[fan.length][i];
+                    return <img key={i} src={src} alt="" loading="lazy" width="603" height="900" style={{ transform: `translateX(calc(-50% + ${x}px)) rotate(${r}deg)` }} />;
+                  })}
+                </span>
+              </a>
+            );
+          })}
         </div>
       </section>
 
@@ -118,9 +120,12 @@ export function Catalog({ cat }) {
           <div className="mini-fan" aria-hidden="true">
             {fan.map((src, i) => <img key={i} src={src} alt="" width="603" height="900" style={{ transform: `translateX(-50%) rotate(${rot[i]}deg)`, zIndex: rot[i] === 0 || fan.length === 1 ? 3 : 2 }} />)}
           </div>
-          {cat.season && <div><span className="pill">{s.season}</span></div>}
-          <h1>{cat.name[lang]}</h1>
-          <p>{cat.intro[lang]}</p>
+          <div className="head-text">
+            {cat.season && <div><span className="pill">{s.season}</span></div>}
+            <h1>{cat.name[lang]}</h1>
+            <p>{cat.intro[lang]}</p>
+          </div>
+          <Leine imgs={list.flatMap(c => c.colors.map(v => imageOf(v, lang))).slice(0, 6)} className="kleine" />
         </div>
         <section className="wrap section solo" aria-label={cat.name[lang]}><Grid cards={list} /></section>
         <div className="wrap center more"><a href={url.catalog(lang)} className="btn ghost">{s.showAll}</a></div>
@@ -131,9 +136,12 @@ export function Catalog({ cat }) {
   return (
     <Shell n={2}>
       <div className="wrap head center">
-        <div className="script rose">{s.catalogScript}</div>
-        <h1>{s.allCards}</h1>
-        <p>{s.catalogText}</p>
+        <div className="head-text">
+          <div className="script rose">{s.catalogScript}</div>
+          <h1>{s.allCards}</h1>
+          <p>{s.catalogText}</p>
+        </div>
+        <Leine imgs={cards.map(c => firstImage(c, lang)).slice(0, 7)} className="kleine" />
       </div>
       {categories.filter(c => cardsOf(c.id).length).map((c, i) => {
         const list = cardsOf(c.id);
@@ -141,10 +149,12 @@ export function Catalog({ cat }) {
           <section key={c.id} id={c.id} aria-labelledby={`${c.id}-titel`} className="wrap section">
             {i > 0 && <Divider />}
             <div className="section-head">
-              <h2 id={`${c.id}-titel`}>{c.name[lang]}</h2>
-              {c.season && <span className="pill">{s.season}</span>}
+              <div className="section-title">
+                <h2 id={`${c.id}-titel`}>{c.name[lang]}</h2>
+                {c.season && <span className="pill">{s.season}</span>}
+              </div>
+              <div className="section-sub">{c.sub[lang]}</div>
             </div>
-            <div className="section-sub">{c.sub[lang]}</div>
             <Grid cards={list.slice(0, per)} />
             {list.length > per && <div className="see-all"><a href={url.category(lang, c)}>{fill(s.seeAll, { n: list.length })} <Arrow /></a></div>}
           </section>

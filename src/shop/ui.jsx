@@ -65,6 +65,27 @@ export function Wash({ n }) {
   return <div className="wash" aria-hidden="true">{blots}</div>;
 }
 
+// Cards pegged to a sagging string. Card i hangs at x = t on the curve y = 30 + 240·t·(1−t), the same curve the string draws.
+const TILT = [-4, 3, -2, 4, -3, 2, -4, 3, -2];
+// spread: the cards fill the whole string (home page); otherwise they keep to its middle 80 %.
+export function Leine({ imgs, className, spread }) {
+  const n = imgs.length;
+  const w = spread ? 7.8 : n === 1 ? 22 : Math.min(19, 84 / n);
+  return (
+    <div className={className} aria-hidden="true">
+      <svg viewBox="0 0 100 120" preserveAspectRatio="none"><path className="string" pathLength="1" d="M0 30 Q 50 150 100 30" /></svg>
+      {imgs.map((src, i) => {
+        const t = spread ? (i + 0.5) / n : n === 1 ? 0.5 : 0.1 + 0.8 * i / (n - 1);
+        return (
+          <span key={i} className="peg" style={{ left: `${(t * 100 - w / 2).toFixed(2)}%`, top: `${(26 + 240 * t * (1 - t)).toFixed(1)}px`, width: `${w.toFixed(2)}%`, '--r': `${TILT[i % 9]}deg`, '--d': `${(-i * 0.9).toFixed(1)}s`, '--sw': `${6 + (i % 3)}s` }}>
+            <img src={src} alt="" width="603" height="900" loading="lazy" decoding="async" />
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 function Logo({ sub }) {
   const { lang, t } = usePage();
   return (
@@ -94,6 +115,7 @@ export function Header() {
       <Logo sub />
       {/* Wide screens only: the menu's links in one row; phones use the menu. */}
       <nav className="desk-nav" aria-label={s.menuLabel}>
+        <a href={url.home(lang)} aria-current={cur('home')}>{s.home}</a>
         {categories.map(c => <a key={c.id} href={url.category(lang, c)} aria-current={cur(c.id)}>{c.name[lang]}</a>)}
         <a href={url.catalog(lang)} aria-current={cur('all')}>{s.allCards}</a>
         <a href={`${url.home(lang)}#laura`}>{s.aboutLaura}</a>
@@ -102,6 +124,7 @@ export function Header() {
         <LangSwitch />
         <a href={url.cart(lang)} className="icon-btn cart-link" aria-label={fill(s.cartLabel, { n: countLabel(s, n) })} aria-current={cur('cart')}>
           <Bag />
+          <span className="cart-label" aria-hidden="true">{s.cartTitle}</span>
           {n > 0 && <span className="badge">{n}</span>}
         </a>
       </div>

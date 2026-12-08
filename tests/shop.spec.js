@@ -15,7 +15,8 @@ test.afterEach(() => expect(errors, 'browser console errors').toEqual([]));
 // Rule of the project: no text may run over its box, in any language or width.
 async function noOverflow(page) {
   const bad = await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3, p, a, button, span, li, dt, dd, figcaption, legend, output')]
-    .filter(el => el.offsetParent && getComputedStyle(el).overflow === 'visible' && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0)
+    // Decorative pictures (aria-hidden) may stick out on purpose, e.g. the fanned cards of an occasion tile.
+    .filter(el => el.offsetParent && !el.closest('[aria-hidden="true"]') && getComputedStyle(el).overflow === 'visible' && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0)
     .map(el => `${el.tagName} "${el.textContent.trim().slice(0, 40)}" ${el.scrollWidth}>${el.clientWidth}`));
   expect(bad, 'text wider than its box').toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'page scrolls sideways').toBe(true);
