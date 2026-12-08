@@ -89,6 +89,7 @@ export function Home() {
           <div className="laura-intro">
             <img src={site.laura} alt={s.lauraAlt} className="laura-photo" loading="lazy" />
             <div>
+              <div className="script rose">{s.lauraScript}</div>
               <h2 id="laura-title">{s.lauraTitle}</h2>
               <p>{s.lauraText}</p>
             </div>
