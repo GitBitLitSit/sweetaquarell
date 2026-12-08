@@ -133,7 +133,8 @@ export function Catalog({ cat }) {
           <Leine imgs={list.flatMap(c => c.colors.map(v => imageOf(v, lang))).slice(0, 6)} className="kleine" />
         </div>
         <section className="wrap section solo" aria-label={cat.name[lang]}><Grid cards={list} /></section>
-        <div className="wrap center more"><a href={url.catalog(lang)} className="btn ghost">{s.showAll}</a></div>
+        {/* Only one occasion with cards: "all cards" would show the same cards again. */}
+        {categories.filter(c => cardsOf(c.id).length).length > 1 && <div className="wrap center more"><a href={url.catalog(lang)} className="btn ghost">{s.showAll}</a></div>}
         <div className="spacer" />
       </Shell>
     );
