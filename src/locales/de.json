@@ -54,20 +54,20 @@
     "viewCards": "Karten ansehen",
     "lauraTitle": "Hallo, ich bin Laura.",
     "lauraText": "Jede Karte beginnt bei mir mit etwas, das ich draussen entdecke: einer Blüte am Wegrand, dem Licht im Winterwald, einer Farbe, die mir im Alltag begegnet. Dann denke ich an den Menschen, der sie bekommt, und male sie für ihn, einzeln von Hand. Darum gleicht keine der anderen.",
-    "lauraAlt": "Laura an ihrem Marktstand, vor ihr auf dem Tisch ihre handgemalten Karten",
+    "lauraAlt": "Laura in Schwarz-Weiss, auf dem Bauch liegend, das Kinn in die Hand gestützt",
     "studioTitle": "Ein Blick an meinen Maltisch",
     "studio": [
       {
-        "alt": "Laura malt mit dem Pinsel, daneben Farbkasten, Wasserglas und frisch gemalte Karten",
-        "caption": "an meinem Maltisch"
+        "alt": "Zwei Karten mit roten und blauen Weihnachtskugeln auf dem Holztisch, daneben ein Pinsel",
+        "caption": "frisch gemalt"
       },
       {
-        "alt": "Viele handgemalte Karten, ausgelegt auf einem Markttisch",
-        "caption": "jede ein Original"
+        "alt": "Aquarellfarbkasten voller Farbspritzer, darauf ein Pinsel",
+        "caption": "mein Farbkasten"
       },
       {
-        "alt": "Karten, mit Holzklammern an einer Pinnwand aufgehängt",
-        "caption": "frisch aufgehängt"
+        "alt": "Mischpalette mit Gelb, Blau und Beerenrot",
+        "caption": "Farben für Weihnachten"
       }
     ],
     "catalogScript": "jede Karte ein Unikat",

@@ -54,20 +54,20 @@
     "viewCards": "Voir les cartes",
     "lauraTitle": "Bonjour, je suis Laura.",
     "lauraText": "Chaque carte commence par quelque chose que je découvre dehors : une fleur au bord du chemin, la lumière d’une forêt en hiver, une couleur croisée au quotidien. Puis je pense à la personne qui la recevra et je la peins pour elle, une à une, à la main. C’est pourquoi aucune ne ressemble à une autre.",
-    "lauraAlt": "Laura à son stand de marché, ses cartes peintes à la main posées sur la table devant elle",
+    "lauraAlt": "Laura en noir et blanc, allongée sur le ventre, le menton dans la main",
     "studioTitle": "Un regard sur ma table de travail",
     "studio": [
       {
-        "alt": "Laura peint au pinceau, à côté d’une boîte de couleurs, d’un verre d’eau et de cartes fraîchement peintes",
-        "caption": "à ma table de travail"
+        "alt": "Deux cartes avec des boules de Noël rouges et bleues sur une table en bois, à côté un pinceau",
+        "caption": "tout juste peintes"
       },
       {
-        "alt": "De nombreuses cartes peintes à la main étalées sur une table de marché",
-        "caption": "chacune est un original"
+        "alt": "Boîte d’aquarelle pleine d’éclaboussures, un pinceau posé dessus",
+        "caption": "ma boîte de couleurs"
       },
       {
-        "alt": "Des cartes suspendues à un panneau avec des pinces en bois",
-        "caption": "fraîchement accrochées"
+        "alt": "Palette de mélange avec du jaune, du bleu et du rouge baie",
+        "caption": "les couleurs de Noël"
       }
     ],
     "catalogScript": "chaque carte est unique",

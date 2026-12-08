@@ -54,20 +54,20 @@
     "viewCards": "Vedi i biglietti",
     "lauraTitle": "Ciao, sono Laura.",
     "lauraText": "Ogni biglietto nasce da qualcosa che scopro all’aperto: un fiore sul ciglio della strada, la luce di un bosco d’inverno, un colore che incontro nella vita di tutti i giorni. Poi penso alla persona che lo riceverà e lo dipingo per lei, uno per uno, a mano. Per questo nessuno è uguale a un altro.",
-    "lauraAlt": "Laura al suo banco del mercato, davanti a lei sul tavolo i suoi biglietti dipinti a mano",
+    "lauraAlt": "Laura in bianco e nero, sdraiata a pancia in giù, il mento appoggiato sulla mano",
     "studioTitle": "Uno sguardo al mio tavolo da pittura",
     "studio": [
       {
-        "alt": "Laura dipinge con il pennello, accanto la scatola dei colori, un bicchiere d’acqua e biglietti appena dipinti",
-        "caption": "al mio tavolo da pittura"
+        "alt": "Due biglietti con palline di Natale rosse e blu sul tavolo di legno, accanto un pennello",
+        "caption": "appena dipinti"
       },
       {
-        "alt": "Tanti biglietti dipinti a mano disposti su un tavolo del mercato",
-        "caption": "ognuno un originale"
+        "alt": "Scatola di acquerelli piena di schizzi di colore, sopra un pennello",
+        "caption": "la mia scatola di colori"
       },
       {
-        "alt": "Biglietti appesi a una bacheca con mollette di legno",
-        "caption": "appena appesi"
+        "alt": "Tavolozza con giallo, blu e rosso bacca",
+        "caption": "i colori del Natale"
       }
     ],
     "catalogScript": "ogni biglietto è un pezzo unico",

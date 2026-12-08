@@ -176,7 +176,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .laura-blot { position: absolute; right: -170px; top: 10px; width: 460px; height: 400px; pointer-events: none; background: radial-gradient(closest-side, rgba(217, 165, 160, .7) 0%, rgba(217, 165, 160, .48) 35%, rgba(217, 165, 160, .18) 70%, rgba(217, 165, 160, 0) 100%); filter: blur(14px); z-index: -1; }
 .laura { padding-top: 96px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 34px; }
 .laura-intro { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.laura-photo { display: block; width: min(100%, 300px); aspect-ratio: 4/5; object-fit: cover; border-radius: 18px; box-shadow: 0 14px 34px rgba(74, 63, 58, .18); }
+.laura-photo { display: block; width: min(100%, 300px); aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: 18px; box-shadow: 0 14px 34px rgba(74, 63, 58, .18); }
 .laura h2 { margin: 30px 0 0; font-size: 36px; line-height: 1.08; }
 .laura-intro p { margin: 16px 0 0; max-width: 440px; font-size: 16.5px; line-height: 1.7; color: var(--ink-2); }
 .laura h3 { margin: 0 0 14px; font-size: 24px; line-height: 1.1; }
@@ -185,7 +185,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .studio img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 18px; box-shadow: 0 10px 24px rgba(74, 63, 58, .14); }
 .studio figcaption { margin-top: 6px; font-family: Caveat, cursive; font-size: 18px; color: var(--ink-2); }
 .studio-wide { grid-column: 1 / -1; position: relative; }
-.studio-wide img { object-position: 50% 55%; box-shadow: 0 14px 34px rgba(74, 63, 58, .16); }
+.studio-wide img { aspect-ratio: 3/2; object-position: 50% 60%; box-shadow: 0 14px 34px rgba(74, 63, 58, .16); }
 .studio-wide figcaption { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 4px 12px; border-radius: 999px; background: rgba(250, 246, 240, .94); font-size: 19px; line-height: 1.2; color: var(--ink); }
 
 /* Catalog */
