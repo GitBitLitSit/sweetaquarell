@@ -25,7 +25,7 @@ const preactAlias = [
 export default defineConfig(({ command }) => ({
   resolve: command === 'build' ? { alias: preactAlias } : {},
   plugins: [hideSoonCards, react()],
-  build: { rollupOptions: { input: ['index.html', '404.html', 'datenschutz.html', 'impressum.html', 'agb.html',
+  build: { rollupOptions: { input: ['index.html', '404.html', 'danke.html', 'fr/merci.html', 'it/grazie.html', 'en/thank-you.html', 'datenschutz.html', 'impressum.html', 'agb.html',
     'fr/confidentialite.html', 'fr/mentions-legales.html', 'fr/cgv.html',
     'it/privacy.html', 'it/note-legali.html', 'it/condizioni.html',
     'en/privacy.html', 'en/legal-notice.html', 'en/terms.html'] } },

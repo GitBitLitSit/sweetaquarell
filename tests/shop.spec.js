@@ -122,3 +122,14 @@ test('newsletter: asks for address and consent, then posts to Brevo in the page 
   expect(sent[0].postData()).toContain('test@example.com');
   await noOverflow(page);
 });
+
+test('newsletter thank-you pages (Brevo redirects here after confirming) load in every language', async ({ page }) => {
+  for (const [path, h1, cards] of [['/danke', 'Danke, du bist dabei!', '/karten'], ['/fr/merci', 'Merci, c’est confirmé !', '/fr/cartes'],
+    ['/it/grazie', 'Grazie, sei dei nostri!', '/it/biglietti'], ['/en/thank-you', 'Thank you, you’re in!', '/en/cards']]) {
+    await page.goto(path);
+    await expect(page.locator('h1')).toHaveText(h1);
+    for (const img of await page.locator('.thanks-fan img').all()) await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
+    await expect(page.locator('.thanks-btn')).toHaveAttribute('href', cards);
+    await noOverflow(page);
+  }
+});
