@@ -67,6 +67,13 @@ export function Wash({ n }) {
 
 // Cards pegged to a sagging string. Card i hangs at x = t on the curve y = 30 + 240·t·(1−t), the same curve the string draws.
 const TILT = [-4, 3, -2, 4, -3, 2, -4, 3, -2];
+// A card touched by the pointer swings on its peg; the class goes again when the swing is over.
+const nudge = e => {
+  const img = e.currentTarget.lastChild;
+  if (img.classList.contains('nudge')) return;
+  img.classList.add('nudge');
+  img.addEventListener('animationend', () => img.classList.remove('nudge'), { once: true });
+};
 // spread: the cards fill the whole string (home page); otherwise they keep to its middle 80 %.
 export function Leine({ imgs, className, spread }) {
   const n = imgs.length;
@@ -77,7 +84,7 @@ export function Leine({ imgs, className, spread }) {
       {imgs.map((src, i) => {
         const t = spread ? (i + 0.5) / n : n === 1 ? 0.5 : 0.1 + 0.8 * i / (n - 1);
         return (
-          <span key={i} className="peg" style={{ left: `${(t * 100 - w / 2).toFixed(2)}%`, top: `${(26 + 240 * t * (1 - t)).toFixed(1)}px`, width: `${w.toFixed(2)}%`, '--r': `${TILT[i % 9]}deg`, '--d': `${(-i * 0.9).toFixed(1)}s`, '--sw': `${6 + (i % 3)}s`, '--k': String(i) }}>
+          <span key={i} className="peg" onMouseEnter={nudge} style={{ '--p': (4 * t * (1 - t)).toFixed(3), left: `${(t * 100 - w / 2).toFixed(2)}%`, top: `${(26 + 240 * t * (1 - t)).toFixed(1)}px`, width: `${w.toFixed(2)}%`, '--r': `${TILT[i % 9]}deg`, '--d': `${(-i * 0.9).toFixed(1)}s`, '--sw': `${6 + (i % 3)}s`, '--k': String(i) }}>
             <img src={src} alt="" width="603" height="900" loading="lazy" decoding="async" />
           </span>
         );
