@@ -90,6 +90,7 @@ collections:
               - { name: fr, label: Französisch, widget: image, required: false }
               - { name: it, label: Italienisch, widget: image, required: false }
               - { name: en, label: Englisch, widget: image, required: false }
+      - { name: photos, label: 'Fotos der Karte (optional)', label_singular: Foto, widget: list, required: false, hint: 'Zum Beispiel die aufgeklappte Karte oder mit Couvert. Hochformat 4:5, erscheinen auf der Kartenseite nach dem Bild der Karte.', field: { name: src, label: Foto, widget: image } }
 
   - name: categories
     label: Kategorien
@@ -105,6 +106,7 @@ collections:
     fields:
       - { name: order, label: Reihenfolge, widget: number, value_type: int, default: 10 }
       - { name: season, label: Jetzt in Saison, widget: boolean, default: false, hint: 'Zeigt das Abzeichen „Jetzt in Saison“ und hebt die Kategorie auf der Startseite hervor.' }
+      - { name: soon, label: Bald erhältlich, widget: boolean, default: false, required: false, hint: 'Ein = auf der Startseite ausgegraut mit „Bald erhältlich“. Die Karten dieser Kategorie werden nicht gezeigt und nicht verkauft.' }
       - name: name
         label: Name
         widget: object

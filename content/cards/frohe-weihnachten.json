@@ -1,0 +1,33 @@
+{
+  "category": "weihnachten",
+  "order": 2,
+  "name": {
+    "de": "Kugeln mit Tannenzweig",
+    "fr": "Boules et branche de sapin",
+    "it": "Palline con rametto d’abete",
+    "en": "Baubles with a fir sprig"
+  },
+  "text": {
+    "de": "Zwei Christbaumkugeln in Bordeaux und Rot, daneben ein Tannenzweig mit einer kleinen Schleife. Darunter von Hand geschrieben: «Frohe Weihnachten».",
+    "fr": "Deux boules de Noël bordeaux et rouge, à côté d’une branche de sapin nouée d’un petit ruban. En dessous, écrit à la main : « Frohe Weihnachten » (Joyeux Noël en allemand).",
+    "it": "Due palline di Natale bordeaux e rosse, accanto a un rametto d’abete con un piccolo fiocco. Sotto, scritto a mano: «Frohe Weihnachten» (Buon Natale in tedesco).",
+    "en": "Two Christmas baubles in burgundy and red beside a fir sprig tied with a small bow. Below, lettered by hand: “Frohe Weihnachten” (German for Merry Christmas)."
+  },
+  "colors": [
+    {
+      "color": "rot",
+      "available": true,
+      "image": {
+        "de": "/uploads/frohe-weihnachten.jpg",
+        "fr": "",
+        "it": "",
+        "en": ""
+      }
+    }
+  ],
+  "photos": [
+    "/uploads/frohe-weihnachten-foto-1.jpg",
+    "/uploads/frohe-weihnachten-foto-2.jpg",
+    "/uploads/frohe-weihnachten-foto-3.jpg"
+  ]
+}

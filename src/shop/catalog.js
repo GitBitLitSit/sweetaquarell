@@ -10,12 +10,17 @@ const byOrder = (a, b) => (a.order ?? 99) - (b.order ?? 99) || a.id.localeCompar
 export { site, texts, langs };
 export const COLORS = { rot: '#9B2335', violett: '#6B3A7D', blau: '#35588C', gruen: '#3E6B47', gelb: '#D6A23E', kupfer: '#C0602F', braun: '#8A5A3B', gold: '#C99A4A' };
 
-export const categories = Object.entries(catFiles).map(([p, c]) => ({ ...c, id: fileId(p) })).sort(byOrder);
+const allCats = Object.entries(catFiles).map(([p, c]) => ({ ...c, id: fileId(p) })).sort(byOrder);
+// "Coming soon" categories appear greyed out on the home page only: no page of their own, their cards are not shown or sold.
+export const categories = allCats.filter(c => !c.soon);
+export const soon = allCats.filter(c => c.soon);
 // A colour without a German picture cannot be shown or sold, so it is left out.
-export const cards = Object.entries(cardFiles)
-  .map(([p, c]) => ({ ...c, id: fileId(p), colors: (c.colors || []).filter(v => COLORS[v.color] && v.image?.de) }))
-  .filter(c => c.colors.length && categories.some(k => k.id === c.category))
-  .sort((a, b) => categories.findIndex(k => k.id === a.category) - categories.findIndex(k => k.id === b.category) || byOrder(a, b));
+const allCards = Object.entries(cardFiles)
+  .map(([p, c]) => ({ ...c, id: fileId(p), colors: (c.colors || []).filter(v => COLORS[v.color] && v.image?.de), photos: (c.photos || []).filter(Boolean) }))
+  .filter(c => c.colors.length && allCats.some(k => k.id === c.category))
+  .sort((a, b) => allCats.findIndex(k => k.id === a.category) - allCats.findIndex(k => k.id === b.category) || byOrder(a, b));
+export const cards = allCards.filter(c => categories.some(k => k.id === c.category));
+export const soonCards = catId => allCards.filter(c => c.category === catId);
 
 export const cardsOf = catId => cards.filter(c => c.category === catId);
 export const cardById = id => cards.find(c => c.id === id);

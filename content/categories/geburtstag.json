@@ -1,6 +1,7 @@
 {
   "order": 2,
   "season": false,
+  "soon": true,
   "name": {
     "de": "Geburtstag",
     "fr": "Anniversaire",

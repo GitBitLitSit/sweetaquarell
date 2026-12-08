@@ -1,6 +1,7 @@
 {
   "order": 3,
   "season": false,
+  "soon": true,
   "name": {
     "de": "Trauer",
     "fr": "Deuil",

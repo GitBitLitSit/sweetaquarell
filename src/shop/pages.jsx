@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { categories, cards, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
+import { categories, soon, soonCards, cards, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
 import { cart, useCart, countOf } from './cart.js';
 import { PRICE, chf } from './price.js';
 import { usePage, fill, countLabel, Header, Footer, Wash, Grid, Divider, Dot, Arrow, Chevron, Bag, Close, Leine } from './ui.jsx';
@@ -53,18 +53,19 @@ export function Home() {
           <p>{s.occasionText}</p>
         </div>
         <div className="cats">
-          {categories.filter(c => cardsOf(c.id).length).map((c, k) => {
+          {[...categories.filter(c => cardsOf(c.id).length), ...soon].map((c, k) => {
             // Up to three cards fanned out, the occasion's first card on top in the middle.
-            const fan = cardsOf(c.id).slice(0, 3).map(x => firstImage(x, lang));
-            fan.push(fan.shift());
+            const fan = (c.soon ? soonCards(c.id) : cardsOf(c.id)).slice(0, 3).map(x => firstImage(x, lang));
+            if (fan.length) fan.push(fan.shift());
+            const Tile = c.soon ? 'div' : 'a';
             return (
-              <a key={c.id} href={url.category(lang, c)} className={c.season ? 'cat-tile season' : 'cat-tile'}>
+              <Tile key={c.id} href={c.soon ? undefined : url.category(lang, c)} className={c.soon ? 'cat-tile soon' : c.season ? 'cat-tile season' : 'cat-tile'}>
                 <span className="cat-blot" aria-hidden="true" style={c.season ? undefined : { '--tint': TINTS[k % TINTS.length] }} />
                 <span className="cat-text">
-                  {c.season && <span className="cat-season">{s.season}</span>}
+                  {c.soon ? <span className="cat-season">{s.soon}</span> : c.season && <span className="cat-season">{s.season}</span>}
                   <span className="cat-name">{c.name[lang]}</span>
                   <span className="cat-sub">{c.sub[lang]}</span>
-                  <span className="cat-link">{s.viewCards} <Arrow /></span>
+                  {!c.soon && <span className="cat-link">{s.viewCards} <Arrow /></span>}
                 </span>
                 <span className="tfan" aria-hidden="true">
                   {fan.map((src, i) => {
@@ -72,7 +73,7 @@ export function Home() {
                     return <img key={i} src={src} alt="" loading="lazy" width="603" height="900" style={{ transform: `translateX(calc(-50% + ${x}px)) rotate(${r}deg)` }} />;
                   })}
                 </span>
-              </a>
+              </Tile>
             );
           })}
         </div>
@@ -180,6 +181,7 @@ export function CardPage({ card }) {
   const colorName = s.colors[v.color];
   const slides = [
     { src: imageOf(v, lang), alt: fill(s.imgAlt, { name, color: colorName }) },
+    ...card.photos.map(src => ({ src, alt: fill(s.photoAlt, { name }), photo: true })),
     site.inside && { src: site.inside, alt: s.insideAlt },
     site.envelope && { src: site.envelope, alt: s.envelopeAlt },
   ].filter(Boolean);
@@ -193,8 +195,8 @@ export function CardPage({ card }) {
         <div className="gallery">
           <div className="gal" ref={gal} onScroll={e => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
             {slides.map((sl, k) => (
-              <button key={k} type="button" aria-label={fill(s.slideLabel, { i: k + 1, n: slides.length })} onClick={() => setViewer(k)}>
-                <img src={sl.src} alt={sl.alt} width="603" height="900" />
+              <button key={k} type="button" className={sl.photo ? 'photo' : undefined} aria-label={fill(s.slideLabel, { i: k + 1, n: slides.length })} onClick={() => setViewer(k)}>
+                <img src={sl.src} alt={sl.alt} width={sl.photo ? 720 : 603} height="900" loading={k ? 'lazy' : undefined} />
               </button>
             ))}
           </div>

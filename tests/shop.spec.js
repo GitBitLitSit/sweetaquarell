@@ -81,7 +81,7 @@ test('cart drops cards that no longer exist', async ({ page }) => {
 
 test('checkout opens Stripe in the language of the page', async ({ page }) => {
   test.skip(!hasStripeKey, 'needs a Stripe test key in .dev.vars');
-  await page.goto('/it/biglietti/compleanno/tanti-auguri-con-fiori');
+  await page.goto('/it/biglietti/natale/palline-di-natale');
   await page.getByRole('button', { name: 'Aggiungi al carrello' }).click();
   await page.goto('/it/carrello');
   await page.getByRole('button', { name: 'Vai alla cassa' }).click();

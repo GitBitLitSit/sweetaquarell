@@ -1,11 +1,11 @@
 {
   "hero": [
     {
-      "card": "alles-gute-blueten",
-      "color": ""
+      "card": "weihnachtskugeln",
+      "color": "blau"
     },
     {
-      "card": "jemand-fehlt",
+      "card": "frohe-weihnachten",
       "color": ""
     },
     {
@@ -13,12 +13,12 @@
       "color": "rot"
     },
     {
-      "card": "weihnachtskugeln",
-      "color": "gelb"
+      "card": "winterkugel",
+      "color": ""
     },
     {
-      "card": "hirsch-dreissig",
-      "color": ""
+      "card": "weihnachtskugeln",
+      "color": "gelb"
     }
   ],
   "laura": "/uploads/laura.webp",
