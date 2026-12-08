@@ -55,33 +55,33 @@ export function Home() {
         </div>
         <div className="cats">
           {[...categories.filter(c => cardsOf(c.id).length), ...soon].map((c, k) => {
-            // Up to three cards fanned out, the occasion's first card on top in the middle.
-            // Coming soon: blank cards, so nothing of the unreleased cards is shown.
-            const fan = c.soon ? [null, null, null] : cardsOf(c.id).slice(0, 3).map(x => firstImage(x, lang));
+            // Up to three cards fanned out, the occasion's first card on top in the middle. Coming soon: no cards, the tile leads to the newsletter.
+            const fan = c.soon ? [] : cardsOf(c.id).slice(0, 3).map(x => firstImage(x, lang));
             fan.push(fan.shift());
-            const Tile = c.soon ? 'div' : 'a';
             return (
-              <Tile key={c.id} href={c.soon ? undefined : url.category(lang, c)} className={c.soon ? 'cat-tile soon' : c.season ? 'cat-tile season' : 'cat-tile'}>
+              <a key={c.id} href={c.soon ? '#newsletter' : url.category(lang, c)} className={c.soon ? 'cat-tile soon' : c.season ? 'cat-tile season' : 'cat-tile'}>
                 <span className="cat-blot" aria-hidden="true" style={c.season ? undefined : { '--tint': TINTS[k % TINTS.length] }} />
                 <span className="cat-text">
                   {c.soon ? <span className="cat-season">{s.soon}</span> : c.season && <span className="cat-season">{s.season}</span>}
                   <span className="cat-name">{c.name[lang]}</span>
                   <span className="cat-sub">{c.sub[lang]}</span>
-                  {!c.soon && <span className="cat-link">{s.viewCards} <Arrow /></span>}
+                  <span className="cat-link">{c.soon ? s.soonLink : s.viewCards} <Arrow /></span>
                 </span>
-                <span className="tfan" aria-hidden="true">
-                  {fan.map((src, i) => {
-                    const [x, r] = POSE[fan.length][i];
-                    const style = { transform: `translateX(calc(-50% + ${x}px)) rotate(${r}deg)` };
-                    return src ? <img key={i} src={src} alt="" loading="lazy" width="603" height="900" style={style} /> : <i key={i} style={style} />;
-                  })}
-                </span>
-              </Tile>
+                {!c.soon && (
+                  <span className="tfan" aria-hidden="true">
+                    {fan.map((src, i) => {
+                      const [x, r] = POSE[fan.length][i];
+                      return <img key={i} src={src} alt="" loading="lazy" width="603" height="900" style={{ transform: `translateX(calc(-50% + ${x}px)) rotate(${r}deg)` }} />;
+                    })}
+                  </span>
+                )}
+              </a>
             );
           })}
         </div>
-        <Signup />
       </section>
+
+      <Signup />
 
       <section id="laura" aria-labelledby="laura-title" className="laura-band">
         <div className="laura-blot" aria-hidden="true" />

@@ -73,7 +73,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .menu-langs a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
 
 /* Footer */
-.footer { background: var(--sand); }
+.footer { background: var(--sand); border-top: 1px solid var(--line); }
 .footer-main { max-width: 1120px; margin: 0 auto; padding: 38px 22px 26px; display: flex; flex-wrap: wrap; gap: 30px 60px; justify-content: space-between; }
 .footer-brand { display: flex; flex-direction: column; gap: 10px; max-width: 300px; }
 .footer-logo { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 21px; font-weight: 500; }
@@ -112,22 +112,35 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .cat-name { max-width: 100%; font-family: var(--serif); font-size: clamp(24px, 7.4vw, 34px); font-weight: 500; line-height: 1.02; overflow-wrap: anywhere; hyphens: auto; }
 .cat-sub { margin-top: 8px; max-width: 15em; font-size: 14px; line-height: 1.45; text-wrap: balance; color: var(--ink-2); }
 .season .cat-sub { color: rgba(250, 246, 240, .85); }
-.soon .cat-season { background: rgba(74, 63, 58, .08); color: var(--ink-2); }
-.soon .cat-name, .soon .cat-sub, .soon .tfan { opacity: .5; filter: grayscale(1); }
-.cat-tile.soon:hover .tfan { transform: none; }
+/* Coming soon: no cards, a dashed outline and a clear pill; the tile leads to the newsletter. */
+.cat-tile.soon { min-height: 0; background: rgba(255, 253, 249, .6); border: 1.5px dashed #D9C6B6; box-shadow: none; }
+.soon .cat-season { background: var(--wine); color: var(--paper); }
+.soon .cat-name, .soon .cat-sub { opacity: .6; }
+.soon .cat-blot { display: none; }
 .cat-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 15px; font-weight: 600; color: var(--wine); }
 .season .cat-link { color: var(--paper); }
 .tfan { position: relative; display: block; width: 124px; height: 146px; transition: transform .5s var(--ease); }
-.tfan img, .tfan i { position: absolute; left: 50%; bottom: 4px; width: 78px; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 4px; transform-origin: 50% 100%; box-shadow: 0 14px 26px rgba(74, 63, 58, .2), 0 2px 6px rgba(74, 63, 58, .1); }
-.tfan i { background: #fff; }
+.tfan img { position: absolute; left: 50%; bottom: 4px; width: 78px; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 4px; transform-origin: 50% 100%; box-shadow: 0 14px 26px rgba(74, 63, 58, .2), 0 2px 6px rgba(74, 63, 58, .1); }
 .season .tfan img { box-shadow: 0 14px 26px rgba(40, 10, 18, .32), 0 2px 6px rgba(40, 10, 18, .16); }
 .cat-tile:hover .tfan { transform: translateY(-6px); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.news { max-width: 640px; margin: 44px auto 0; padding: 34px 22px 30px; border-radius: 22px; background: var(--blush); text-align: center; }
-.news h3 { margin: 6px 0 0; font-family: var(--serif); font-size: 30px; font-weight: 500; line-height: 1.1; }
-.news > p { max-width: 30em; margin: 10px auto 22px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
-.news .news-done { margin-bottom: 0; color: var(--ink); }
+/* Newsletter: its own wine band across the whole width, so it also separates the occasions from Laura. */
+.news-band { background: radial-gradient(ellipse at 85% 30%, #9C3446, var(--wine) 65%); color: var(--paper); }
+.news { padding-top: 56px; padding-bottom: 60px; text-align: center; }
+.news .script { color: #E9BDB6; }
+.news h2 { margin: 6px 0 0; font-size: 32px; line-height: 1.1; color: var(--paper); }
+.news-text p { max-width: 30em; margin: 12px auto 24px; font-size: 16px; line-height: 1.6; color: rgba(250, 246, 240, .85); }
+.news .news-done { max-width: 30em; margin: 0 auto; font-size: 18px; line-height: 1.5; }
+.news .btn { background: var(--paper); color: var(--wine); box-shadow: none; }
+.news .btn:hover { background: #fff; color: var(--wine-dark); }
+.news .consent { color: rgba(250, 246, 240, .8); }
+.news .consent input { border-color: rgba(250, 246, 240, .7); background: transparent; }
+.news .consent input:hover, .news .consent input:checked, .news .consent input:focus-visible { border-color: var(--paper); }
+.news .consent input:checked { background: var(--wine-dark); }
+.news .consent input:focus-visible { box-shadow: 0 0 0 3px rgba(250, 246, 240, .35); }
+.news .form-hint { color: #FFE1DC; }
+.news .signup-row.is-invalid input[type=email], .news .consent.is-invalid input { border-color: #FFE1DC; box-shadow: 0 0 0 2px #FFE1DC; }
 .signup { max-width: 460px; margin: 0 auto; text-align: left; }
 .signup-row { display: flex; flex-direction: column; gap: 10px; }
 .signup input[type=email] { width: 100%; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 14px 22px; min-height: 54px; font: inherit; font-size: 16px; color: var(--ink); outline: none; }
@@ -152,8 +165,14 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
   .signup input[type=email], .signup input[type=email]:focus { border: 0; box-shadow: none; min-height: 48px; padding: 0 18px; }
   .signup .btn { min-height: 48px; box-shadow: none; }
 }
-@media (min-width: 900px) { .news { margin-top: 56px; padding: 44px 40px 38px; } .news h3 { font-size: 36px; } }
-.laura-band { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, rgba(244, 226, 221, 0) 0, #F4E2DD 140px, #F6E9E4 55%, #F4E2DD calc(100% - 160px), rgba(244, 226, 221, 0) 100%); }
+@media (min-width: 560px) { .news .btn { background: var(--wine); color: var(--paper); } .news .btn:hover { background: var(--wine-dark); color: var(--paper); } .news .signup-row.is-invalid { box-shadow: 0 0 0 2px #FFE1DC; } }
+@media (min-width: 900px) {
+  .news { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; padding-top: 80px; padding-bottom: 84px; text-align: left; }
+  .news h2 { font-size: 42px; }
+  .news-text p { margin: 14px 0 0; }
+  .news .signup, .news .news-done { max-width: none; margin: 0; }
+}
+.laura-band { position: relative; isolation: isolate; overflow: hidden; background: var(--blush); }
 .laura-blot { position: absolute; right: -170px; top: 10px; width: 460px; height: 400px; pointer-events: none; background: radial-gradient(closest-side, rgba(217, 165, 160, .7) 0%, rgba(217, 165, 160, .48) 35%, rgba(217, 165, 160, .18) 70%, rgba(217, 165, 160, 0) 100%); filter: blur(14px); z-index: -1; }
 .laura { padding-top: 96px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 34px; }
 .laura-intro { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -321,14 +340,15 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
   .fan img { width: 220px; }
 
   /* Rose band with the clothesline under the hero. */
-  .leine-band { display: block; margin: 40px 0 56px; padding: 110px 22px 100px; background: linear-gradient(180deg, rgba(244, 226, 221, 0) 0, #F4E2DD 100px, #F4E2DD calc(100% - 100px), rgba(244, 226, 221, 0) 100%); }
+  .leine-band { display: block; margin: 40px 0 0; padding: 72px 22px 64px; background: var(--blush); }
   .leine { max-width: 1076px; height: 250px; margin: 0 auto; }
 
   .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   /* Fan on top, text below: long names get the whole width. */
   .cat-tile { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: 0; min-height: 0; padding: 30px 28px 32px; }
   .cat-tile .tfan { order: -1; justify-self: center; width: 220px; height: 236px; margin: 4px 0 24px; }
-  .cat-tile .tfan img, .cat-tile .tfan i { width: 128px; }
+  .cat-tile .tfan img { width: 128px; }
+  .cat-tile.soon { align-content: center; }
   .cat-blot { top: 34%; right: auto; left: 50%; transform: translate(-50%, -50%); }
 
   .laura { gap: 88px; padding-top: 120px; }
@@ -437,7 +457,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
   .divider span:last-child { transform-origin: 0 50%; }
   .divider.in i { animation: dot-in .6s var(--ease) .6s backwards; }
   /* The cards of an occasion tile fan out once the tile is in. */
-  .cat-tile.in .tfan img, .cat-tile.in .tfan i { animation: fan-spread 1s var(--ease) calc(.3s + var(--i, 0) * 110ms) backwards; }
+  .cat-tile.in .tfan img { animation: fan-spread 1s var(--ease) calc(.3s + var(--i, 0) * 110ms) backwards; }
   .tile { animation: rise .7s var(--ease) backwards; }
   .gallery { animation: soft-in 1s var(--ease) backwards; }
   .buy > * { animation: rise .8s var(--ease) backwards; }

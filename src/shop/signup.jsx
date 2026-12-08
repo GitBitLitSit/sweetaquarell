@@ -39,14 +39,16 @@ export function Signup() {
   }
 
   return (
-    <div className="news">
-      <div className="script rose">{s.newsScript}</div>
-      <h3 id="news-title">{s.newsTitle}</h3>
-      {state === 'sent' ? (
-        <p role="status" className="news-done">{s.newsThanks}</p>
-      ) : (
-        <>
+    <section id="newsletter" className="news-band" aria-labelledby="news-title">
+      <div className="wrap news">
+        <div className="news-text">
+          <div className="script">{s.newsScript}</div>
+          <h2 id="news-title">{s.newsTitle}</h2>
           <p>{s.newsText}</p>
+        </div>
+        {state === 'sent' ? (
+          <p role="status" className="news-done">{s.newsThanks}</p>
+        ) : (
           <form className="signup" onSubmit={submit} noValidate>
             {/* Brevo's honeypot: bots fill it, Brevo drops those sign-ups. */}
             <input type="text" name="email_address_check" defaultValue="" hidden tabIndex={-1} autoComplete="off" />
@@ -67,8 +69,8 @@ export function Signup() {
             </label>
             {hint === 'consent' && <p className="form-hint" id="news-hint" role="alert">{s.consentHint}</p>}
           </form>
-        </>
-      )}
-    </div>
+        )}
+      </div>
+    </section>
   );
 }
