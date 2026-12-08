@@ -73,11 +73,11 @@ export function Leine({ imgs, className, spread }) {
   const w = spread ? 7.8 : n === 1 ? 22 : Math.min(19, 84 / n);
   return (
     <div className={className} aria-hidden="true">
-      <svg viewBox="0 0 100 120" preserveAspectRatio="none"><path className="string" pathLength="1" d="M0 30 Q 50 150 100 30" /></svg>
+      <svg viewBox="0 0 100 120" preserveAspectRatio="none"><path className="string" d="M0 30 Q 50 150 100 30" /></svg>
       {imgs.map((src, i) => {
         const t = spread ? (i + 0.5) / n : n === 1 ? 0.5 : 0.1 + 0.8 * i / (n - 1);
         return (
-          <span key={i} className="peg" style={{ left: `${(t * 100 - w / 2).toFixed(2)}%`, top: `${(26 + 240 * t * (1 - t)).toFixed(1)}px`, width: `${w.toFixed(2)}%`, '--r': `${TILT[i % 9]}deg`, '--d': `${(-i * 0.9).toFixed(1)}s`, '--sw': `${6 + (i % 3)}s` }}>
+          <span key={i} className="peg" style={{ left: `${(t * 100 - w / 2).toFixed(2)}%`, top: `${(26 + 240 * t * (1 - t)).toFixed(1)}px`, width: `${w.toFixed(2)}%`, '--r': `${TILT[i % 9]}deg`, '--d': `${(-i * 0.9).toFixed(1)}s`, '--sw': `${6 + (i % 3)}s`, '--k': String(i) }}>
             <img src={src} alt="" width="603" height="900" loading="lazy" decoding="async" />
           </span>
         );

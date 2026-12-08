@@ -2,6 +2,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
 import { match, routes } from './catalog.js';
 import { head } from './head.js';
+import { reveal } from './reveal.js';
 import '../fonts.css';
 import './shop.css';
 
@@ -15,3 +16,4 @@ else {
   document.title = h.title;
   createRoot(root).render(<App route={route} />);
 }
+requestAnimationFrame(reveal);
