@@ -380,15 +380,14 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
   .head-text > * { animation: rise .8s var(--ease) backwards; }
   .head-text > :nth-child(2) { animation-delay: .1s; }
   .head-text > :nth-child(3) { animation-delay: .2s; }
-  /* Clotheslines: first the string is drawn from left to right, then the cards drop onto it one after the other,
-     then they sway. Catalog heads play this on load, the home page when the line scrolls into view. */
+  /* Clotheslines: the string is there from the start, the cards drop onto it one after the other, then they sway.
+     Catalog heads play this on load, the home page when the line scrolls into view. */
   .peg { animation: sway var(--sw, 7s) ease-in-out var(--d, 0s) infinite; }
   /* While the cards land the string gives way and springs back, then it rises and sinks gently in the wind.
      String and cards run the same --sag animation, so they move together. */
-  .kleine svg, .leine.in svg { animation: draw 1.3s cubic-bezier(.45, 0, .2, 1) .15s backwards, sag 1.9s ease-out 1.2s both, breathe 6.5s ease-in-out 3.1s infinite; }
-  .kleine .peg, .leine.in .peg { animation: hang 1s cubic-bezier(.2, .9, .3, 1.15) calc(1.05s + var(--k) * .13s) backwards, sway var(--sw, 7s) ease-in-out calc(2.1s + var(--k) * .13s) infinite, sag 1.9s ease-out 1.2s both, breathe 6.5s ease-in-out 3.1s infinite; }
+  .kleine svg, .leine.in svg { animation: sag 1.9s ease-out .35s both, breathe 6.5s ease-in-out 2.25s infinite; }
+  .kleine .peg, .leine.in .peg { animation: hang 1s cubic-bezier(.2, .9, .3, 1.15) calc(.2s + var(--k) * .13s) backwards, sway var(--sw, 7s) ease-in-out calc(1.25s + var(--k) * .13s) infinite, sag 1.9s ease-out .35s both, breathe 6.5s ease-in-out 2.25s infinite; }
   .peg img.nudge { animation: nudge 1.6s ease-out; }
-  .reveal-on .leine.reveal:not(.in) svg { clip-path: inset(0 100% 0 0); }
   .reveal-on .leine.reveal:not(.in) .peg { opacity: 0; }
   /* Scroll reveal (reveal.js): fade up, staggered when several come into view together. */
   .reveal-on .reveal:not(.in):not(.leine) { opacity: 0; }
@@ -443,7 +442,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 @keyframes sag { 0% { --sag: 0; } 45% { --sag: 14; } 70% { --sag: 8; } 85% { --sag: 11; } 100% { --sag: 10; } }
 @keyframes breathe { 0%, 100% { --sag: 10; } 50% { --sag: 15; } }
 @keyframes nudge { 15% { transform: rotate(7deg); } 35% { transform: rotate(-5deg); } 55% { transform: rotate(3deg); } 75% { transform: rotate(-1.5deg); } }
-@keyframes draw { from { clip-path: inset(0 100% 0 0); } }
 @keyframes line-in { from { transform: scaleX(0); } }
 @keyframes dot-in { from { transform: scale(0); } }
 @keyframes slide-in { from { opacity: 0; transform: translateX(-24px); } }
