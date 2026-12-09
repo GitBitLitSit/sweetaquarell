@@ -3,8 +3,8 @@
 backend:
   name: github
   repo: GitBitLitSit/sweetaquarell
-  # The branch the shop worker deploys; switch to master once the shop replaces the coming-soon page.
-  branch: shop
+  # The branch the shop worker deploys.
+  branch: master
   commit_messages:
     create: 'CMS: {{collection}} „{{slug}}“ angelegt'
     update: 'CMS: {{collection}} „{{slug}}“ geändert'
