@@ -7,6 +7,8 @@
   "compatibility_date": "2026-11-01",
   // Keep what was set in the dashboard when a build deploys.
   "keep_vars": true,
+  // Cloudflare also builds a preview version on every push ("Previews Base"); without this block that build fails.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
