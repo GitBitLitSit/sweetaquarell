@@ -1,5 +1,5 @@
 // Renders every shop page to static HTML after `vite build`, one file per page and language,
-// and writes dist/catalog.json (what worker.js may sell), dist/sitemap.xml and dist/llms.txt.
+// and writes dist/catalog.json (what worker.js may sell), dist/sitemap.xml, dist/llms.txt and dist/products.xml.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { createServer } from 'vite';
@@ -13,7 +13,7 @@ try {
   const { renderToString } = await import('react-dom/server');
   const { createElement } = await import('react');
   const { default: App } = await vite.ssrLoadModule('/src/shop/App.jsx');
-  const { routes, alternates, cards, cardsOf, categories, soon, langs, texts, url } = await vite.ssrLoadModule('/src/shop/catalog.js');
+  const { routes, alternates, cards, cardsOf, categories, catTitle, soon, langs, texts, url } = await vite.ssrLoadModule('/src/shop/catalog.js');
   const { head, jsonld } = await vite.ssrLoadModule('/src/shop/head.js');
   const { PRICE } = await vite.ssrLoadModule('/src/shop/price.js');
   const template = readFileSync('dist/index.html', 'utf8');
@@ -99,6 +99,31 @@ try {
     `- [${de.imprint}](${SITE}${url.imprint('de')})`,
   ];
   writeFileSync('dist/llms.txt', `${llms.join('\n')}\n`);
+
+  // Product feed for Google Merchant Center, which fetches it every day: one item per card and colour.
+  const items = cards.flatMap(c => c.colors.map(v => {
+    const color = de.shop.colors[v.color];
+    const photos = c.photos.slice(0, 10).map(src => `<g:additional_image_link>${SITE}${esc(src)}</g:additional_image_link>`);
+    return [
+      '<item>',
+      `<g:id>${c.id}-${v.color}</g:id>`,
+      `<g:item_group_id>${c.id}</g:item_group_id>`,
+      `<g:title>${esc(`${catTitle(categories.find(k => k.id === c.category), 'de')}: ${c.name.de}, ${color}`)}</g:title>`,
+      `<g:description>${esc(c.text.de)}</g:description>`,
+      `<g:link>${SITE}${url.card('de', c)}?color=${v.color}</g:link>`,
+      `<g:image_link>${SITE}${esc(v.image.de)}</g:image_link>`,
+      ...photos,
+      `<g:availability>${v.available ? 'in_stock' : 'out_of_stock'}</g:availability>`,
+      `<g:price>${PRICE.toFixed(2)} CHF</g:price>`,
+      '<g:condition>new</g:condition>',
+      '<g:brand>sweetaquarell</g:brand>',
+      '<g:identifier_exists>no</g:identifier_exists>',
+      `<g:color>${esc(color)}</g:color>`,
+      '<g:shipping><g:country>CH</g:country><g:price>0.00 CHF</g:price></g:shipping>',
+      '</item>',
+    ].join('');
+  }));
+  writeFileSync('dist/products.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>\n<title>sweetaquarell</title><link>${SITE}/</link><description>Handgemalte Karten</description>\n${items.join('\n')}\n</channel></rss>\n`);
 
   writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 } finally {

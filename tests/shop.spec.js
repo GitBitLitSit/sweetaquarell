@@ -153,3 +153,10 @@ test('card pages carry product data for Google, llms.txt lists the cards', async
   expect(llms.ok()).toBe(true);
   expect(await llms.text()).toContain('(https://sweetaquarell.ch/karten/weihnachten/weihnachtskugeln)');
 });
+
+test('product feed for Google Merchant Center has one item per card and colour', async ({ request }) => {
+  const xml = await (await request.get('/products.xml')).text();
+  expect(xml).toContain('<g:id>weihnachtskugeln-blau</g:id>');
+  expect(xml).toContain('<g:link>https://sweetaquarell.ch/karten/weihnachten/weihnachtskugeln?color=blau</g:link>');
+  expect(xml.match(/<item>/g).length).toBe(xml.match(/<g:price>20\.00 CHF<\/g:price>/g).length);
+});
