@@ -6,11 +6,19 @@ import { PRICE, chf } from './price.js';
 import { usePage, fill, countLabel, Header, Footer, Wash, Grid, Divider, Dot, Arrow, Chevron, Bag, Close, Leine } from './ui.jsx';
 
 const POSE = { 1: [[0, 3]], 2: [[-12, -6], [10, 5]], 3: [[-17, -9], [17, 8], [0, 1]] };
+const Fan = ({ imgs }) => (
+  <span className="tfan" aria-hidden="true">
+    {imgs.map((src, i) => {
+      const [x, r] = POSE[imgs.length][i];
+      return <img key={i} src={src} alt="" loading="lazy" width="603" height="900" style={{ transform: `translateX(calc(-50% + ${x}px)) rotate(${r}deg)` }} />;
+    })}
+  </span>
+);
 const TINTS = ['232,176,128', '196,178,160', '217,165,160'];
 
-const Shell = ({ n, children }) => (
+const Shell = ({ n, blots, children }) => (
   <div className="page">
-    <Wash n={n} />
+    <Wash n={n} count={blots} />
     <Header />
     {children}
     <Footer />
@@ -25,8 +33,9 @@ export function Home() {
   // The clothesline: every card's first colour, then the second colours and so on, nine at most.
   const most = Math.max(...cards.map(c => c.colors.length));
   const line = Array.from({ length: most }, (_, k) => cards.map(c => c.colors[k]).filter(Boolean)).flat().map(v => imageOf(v, lang)).slice(0, 9);
+  // only the hero blot: the others would sit under the coloured bands and get cut off
   return (
-    <Shell n={1}>
+    <Shell n={1} blots={1}>
       <section className="hero">
         <div className="hero-art">
           <div className="fan" aria-hidden="true">
@@ -48,6 +57,7 @@ export function Home() {
       <section className="leine-band" aria-hidden="true"><Leine imgs={line} className="leine" spread /></section>
 
       <section id="anlass" aria-labelledby="cat-title" className="wrap occasions">
+        <div className="occ-blot" aria-hidden="true" />
         <div className="center">
           <div className="script rose">{s.occasionScript}</div>
           <h2 id="cat-title">{s.occasionTitle}</h2>
@@ -67,14 +77,7 @@ export function Home() {
                   <span className="cat-sub">{c.sub[lang]}</span>
                   <span className="cat-link">{c.soon ? s.soonLink : s.viewCards} <Arrow /></span>
                 </span>
-                {!c.soon && (
-                  <span className="tfan" aria-hidden="true">
-                    {fan.map((src, i) => {
-                      const [x, r] = POSE[fan.length][i];
-                      return <img key={i} src={src} alt="" loading="lazy" width="603" height="900" style={{ transform: `translateX(calc(-50% + ${x}px)) rotate(${r}deg)` }} />;
-                    })}
-                  </span>
-                )}
+                {!c.soon && <Fan imgs={fan} />}
               </a>
             );
           })}
@@ -330,34 +333,37 @@ export function CartPage() {
   };
   return (
     <Shell n={7}>
-      <main className="cart">
-        <div className="script rose">{s.cartScript}</div>
-        <h1>{s.cartTitle}</h1>
-        <div className="cart-count">{countLabel(s, n)}</div>
+      <main className={n === 0 ? 'cart is-empty' : 'cart'}>
+        <div className="cart-head">
+          <h1>{s.cartTitle}</h1>
+          {n > 0 && <div className="cart-count">{countLabel(s, n)}</div>}
+        </div>
         {n === 0 ? (
           <div className="empty">
+            <Fan imgs={cards.slice(0, 3).map(c => firstImage(c, lang))} />
             <div className="script wine">{s.empty}</div>
             <p>{s.emptyText}</p>
             <a href={url.catalog(lang)} className="btn">{s.heroCta}</a>
           </div>
         ) : (
           <div className="cart-grid">
-            <ul className="lines">
+            <ul className="box lines">
               {items.map(i => {
                 const c = cardById(i.card);
                 const v = colorOf(c, i.color);
                 const href = url.card(lang, c);
                 return (
-                  <li key={`${i.card}-${i.color}-${i.lang}`} className="box line">
-                    <a href={href} tabIndex={-1}><img src={v.image[i.lang] || v.image.de} alt={`${c.name[lang]}, ${s.colors[i.color]}`} width="86" height="128" /></a>
+                  <li key={`${i.card}-${i.color}-${i.lang}`} className="line">
+                    <a href={href} tabIndex={-1} className="line-img"><img src={v.image[i.lang] || v.image.de} alt={`${c.name[lang]}, ${s.colors[i.color]}`} width="86" height="128" /></a>
                     <div className="line-body">
                       <div className="line-top">
                         <a href={href} className="line-name">{c.name[lang]}</a>
-                        <button type="button" className="del" aria-label={fill(s.remove, { name: c.name[lang] })} title={s.removeTitle} onClick={() => cart.setQty(i, 0)}>
-                          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16" /><path d="M9.5 7V4.5h5V7" /><path d="M6.5 7l1 13h9l1-13" /><path d="M10.5 11v5.5M13.5 11v5.5" /></svg>
+                        <button type="button" className="del" aria-label={fill(s.remove, { name: c.name[lang] })} onClick={() => cart.setQty(i, 0)}>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16" /><path d="M9.5 7V4.5h5V7" /><path d="M6.5 7l1 13h9l1-13" /><path d="M10.5 11v5.5M13.5 11v5.5" /></svg>
+                          <span className="del-text">{s.removeTitle}</span>
                         </button>
                       </div>
-                      <div className="line-color"><Dot color={i.color} size={11} />{s.colors[i.color]}{i.lang !== lang && ` · ${i.lang.toUpperCase()}`}</div>
+                      <div className="line-meta"><Dot color={i.color} size={10} />{s.colors[i.color]}{i.lang !== lang && ` · ${i.lang.toUpperCase()}`}<span>· {fill(s.perCard, { price: chf(PRICE) })}</span></div>
                       <div className="line-bottom">
                         <div className="qty small" role="group" aria-label={s.qty}>
                           <button type="button" aria-label={s.less} onClick={() => cart.setQty(i, i.qty - 1)}>−</button>
@@ -397,8 +403,7 @@ export function Ordered() {
   useEffect(() => { if (new URLSearchParams(location.search).has('session_id')) cart.clear(); }, []);
   return (
     <Shell n={5}>
-      <main className="cart center">
-        <div className="script rose">{s.orderedScript}</div>
+      <main className="cart center ordered">
         <h1>{s.orderedTitle}</h1>
         <p className="ordered-text">{s.orderedText}</p>
         <a href={url.home(lang)} className="btn">{s.toHome}</a>

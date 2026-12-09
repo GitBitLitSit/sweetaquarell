@@ -42,7 +42,6 @@ export function Signup() {
     <section id="newsletter" className="news-band" aria-labelledby="news-title">
       <div className="wrap news">
         <div className="news-text">
-          <div className="script">{s.newsScript}</div>
           <h2 id="news-title">{s.newsTitle}</h2>
           <p>{s.newsText}</p>
         </div>

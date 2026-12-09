@@ -43,20 +43,21 @@ function rng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-export function Wash({ n }) {
+export function Wash({ n, count = 9 }) {
   const r = rng(n * 977 + 31);
   const third = n % 3 === 0;
   let side = third ? 'left' : 'right';
   let y = third ? 40 : n % 2 === 0 ? 560 + Math.round(r() * 160) : 88;
   const blots = [];
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < count; i++) {
     const first = i === 0 && n % 2 === 1 && !third;
     const w = first ? 460 : Math.round(380 + r() * 160);
     const h = first ? 400 : Math.round(w * (0.8 + r() * 0.14));
-    const bleed = first ? 170 : Math.round(140 + r() * 110);
+    if (!first) r(); // the old edge-bleed draw: kept so sizes and heights stay as they were
     const a = first ? 0.7 : 0.52 + r() * 0.18;
     blots.push(<div key={i} className={i === 0 ? 'blot blot-hero' : 'blot'} style={{
-      top: y, [side]: -bleed, width: w, height: h,
+      // centre on the content edge (.wrap: 1120px wide, 22px padding), shifted inwards by --blot-in on desktop
+      top: y, [side]: `calc(max(0px, (100% - 1120px) / 2) + var(--blot-in) + ${22 - w / 2}px)`, width: w, height: h,
       background: `radial-gradient(closest-side,rgba(217,165,160,${a.toFixed(2)}) 0%,rgba(217,165,160,${(a * 0.68).toFixed(2)}) 35%,rgba(217,165,160,${(a * 0.26).toFixed(2)}) 70%,rgba(217,165,160,0) 100%)`,
     }} />);
     y += (third ? 1000 : 780) + Math.round(r() * 420);
