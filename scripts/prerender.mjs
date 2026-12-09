@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 import { dirname } from 'node:path';
 import { createServer } from 'vite';
 
-const SITE = (process.env.SITE_URL || 'https://shop.sweetaquarell.ch').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://sweetaquarell.ch').replace(/\/$/, '');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const fileOf = path => `dist${path.endsWith('/') ? `${path}index.html` : `${path}.html`}`;
 
