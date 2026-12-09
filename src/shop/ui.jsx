@@ -76,18 +76,18 @@ const nudge = e => {
   img.addEventListener('animationend', () => img.classList.remove('nudge'), { once: true });
 };
 // spread: the cards fill the whole string (home page); otherwise they keep to its middle 80 %.
-export function Leine({ imgs, className, spread }) {
-  const n = imgs.length;
+export function Leine({ items, className, spread }) {
+  const n = items.length;
   const w = spread ? 7.8 : n === 1 ? 22 : Math.min(19, 84 / n);
   return (
     <div className={className} aria-hidden="true">
       <svg viewBox="0 0 100 120" preserveAspectRatio="none"><path className="string" d="M0 30 Q 50 150 100 30" /></svg>
-      {imgs.map((src, i) => {
+      {items.map(({ src, href }, i) => {
         const t = spread ? (i + 0.5) / n : n === 1 ? 0.5 : 0.1 + 0.8 * i / (n - 1);
         return (
-          <span key={i} className="peg" onMouseEnter={nudge} style={{ '--p': (4 * t * (1 - t)).toFixed(3), left: `${(t * 100 - w / 2).toFixed(2)}%`, top: `${(26 + 240 * t * (1 - t)).toFixed(1)}px`, width: `${w.toFixed(2)}%`, '--r': `${TILT[i % 9]}deg`, '--d': `${(-i * 0.9).toFixed(1)}s`, '--sw': `${6 + (i % 3)}s`, '--k': String(i) }}>
+          <a key={i} href={href} tabIndex={-1} className="peg" onMouseEnter={nudge} style={{ '--p': (4 * t * (1 - t)).toFixed(3), left: `${(t * 100 - w / 2).toFixed(2)}%`, top: `${(26 + 240 * t * (1 - t)).toFixed(1)}px`, width: `${w.toFixed(2)}%`, '--r': `${TILT[i % 9]}deg`, '--d': `${(-i * 0.9).toFixed(1)}s`, '--sw': `${6 + (i % 3)}s`, '--k': String(i) }}>
             <img src={src} alt="" width="603" height="900" loading="lazy" decoding="async" />
-          </span>
+          </a>
         );
       })}
     </div>

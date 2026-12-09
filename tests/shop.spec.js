@@ -46,6 +46,14 @@ test('language menu leads to the same card in French', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Boules de Noël');
 });
 
+test('a card on the clothesline opens its page with that colour picked', async ({ page }) => {
+  await page.goto('/');
+  const href = '/karten/weihnachten/weihnachtskugeln?color=blau';
+  await expect(page.locator(`.leine-band a[href="${href}"]:visible`)).toHaveCount(1);
+  await page.goto(href);
+  await expect(page.getByRole('radio', { name: 'Blau' })).toHaveAttribute('aria-checked', 'true');
+});
+
 test('cart: add two colours, change amounts, survive a reload, remove', async ({ page }) => {
   await page.goto('/karten/weihnachten/weihnachtskugeln');
   await page.getByRole('radio', { name: 'Blau' }).click();

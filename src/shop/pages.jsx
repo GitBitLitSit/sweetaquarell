@@ -25,23 +25,27 @@ const Shell = ({ n, blots, children }) => (
   </div>
 );
 
+// A card on the clothesline or in the hero fan: its picture, linking to its page with that colour picked.
+const hang = (lang, c, v) => ({ src: imageOf(v, lang), href: `${url.card(lang, c)}?color=${v.color}` });
+
 export function Home() {
   const { lang, t } = usePage();
   const s = t.shop;
-  const fan = (site.hero || []).map(h => [cardById(h.card), h.color]).map(([c, color]) => c && imageOf(colorOf(c, color), lang)).filter(Boolean).slice(0, 5);
+  const fan = (site.hero || []).map(h => [cardById(h.card), h.color]).map(([c, color]) => c && hang(lang, c, colorOf(c, color))).filter(Boolean).slice(0, 5);
   const rot = { 1: [0], 2: [-8, 8], 3: [-12, 0, 12], 4: [-18, -6, 6, 18], 5: [-24, -12, 0, 12, 24] }[fan.length] || [];
   // The clothesline: every card's first colour, then the second colours and so on, nine at most.
   const most = Math.max(...cards.map(c => c.colors.length));
-  const line = Array.from({ length: most }, (_, k) => cards.map(c => c.colors[k]).filter(Boolean)).flat().map(v => imageOf(v, lang)).slice(0, 9);
+  const line = Array.from({ length: most }, (_, k) => cards.filter(c => c.colors[k]).map(c => hang(lang, c, c.colors[k]))).flat().slice(0, 9);
   // only the hero blot: the others would sit under the coloured bands and get cut off
   return (
     <Shell n={1} blots={1}>
       <section className="hero">
         <div className="hero-art">
           <div className="fan" aria-hidden="true">
-            {fan.map((src, i) => (
-              <img key={i} src={src} alt="" width="603" height="900" fetchpriority={i === Math.floor(fan.length / 2) ? 'high' : undefined}
-                style={{ transform: `translateX(-50%) rotate(${rot[i]}deg)`, zIndex: 5 - Math.abs(rot[i]) / 12 }} />
+            {fan.map(({ src, href }, i) => (
+              <a key={i} href={href} tabIndex={-1} style={{ transform: `translateX(-50%) rotate(${rot[i]}deg)`, zIndex: 5 - Math.abs(rot[i]) / 12 }}>
+                <img src={src} alt="" width="603" height="900" fetchpriority={i === Math.floor(fan.length / 2) ? 'high' : undefined} />
+              </a>
             ))}
           </div>
         </div>
@@ -54,7 +58,11 @@ export function Home() {
         <a href="#anlass" className="hint" aria-label={s.heroMoreLabel}><span>{s.heroMore}</span><Chevron dir="down" /></a>
       </section>
 
-      <section className="leine-band" aria-hidden="true"><Leine imgs={line} className="leine" spread /></section>
+      <section className="leine-band" aria-hidden="true">
+        <Leine items={line} className="leine leine-d" spread />
+        {/* Phones: five cards, so they stay big enough to see. */}
+        <Leine items={line.slice(0, 5)} className="leine leine-m" />
+      </section>
 
       <section id="anlass" aria-labelledby="cat-title" className="wrap occasions">
         <div className="occ-blot" aria-hidden="true" />
@@ -134,7 +142,7 @@ export function Catalog({ cat }) {
             <h1>{cat.name[lang]}</h1>
             <p>{cat.intro[lang]}</p>
           </div>
-          <Leine imgs={list.flatMap(c => c.colors.map(v => imageOf(v, lang))).slice(0, 6)} className="kleine" />
+          <Leine items={list.flatMap(c => c.colors.map(v => hang(lang, c, v))).slice(0, 6)} className="kleine" />
         </div>
         <section className="wrap section solo" aria-label={cat.name[lang]}><Grid cards={list} /></section>
         {/* Only one occasion with cards: "all cards" would show the same cards again. */}
@@ -151,7 +159,7 @@ export function Catalog({ cat }) {
           <h1>{s.allCards}</h1>
           <p>{s.catalogText}</p>
         </div>
-        <Leine imgs={cards.map(c => firstImage(c, lang)).slice(0, 7)} className="kleine" />
+        <Leine items={cards.map(c => hang(lang, c, c.colors.find(v => v.available) || c.colors[0])).slice(0, 7)} className="kleine" />
       </div>
       {categories.filter(c => cardsOf(c.id).length).map((c, i) => {
         const list = cardsOf(c.id);
@@ -180,6 +188,11 @@ export function CardPage({ card }) {
   const s = t.shop;
   const cat = categories.find(c => c.id === card.category);
   const [i, setI] = useState(Math.max(0, card.colors.findIndex(v => v.available)));
+  // ?color= from the hero or the clothesline: pick that colour (after hydration, the prerendered page shows the default).
+  useEffect(() => {
+    const j = card.colors.findIndex(v => v.color === new URLSearchParams(location.search).get('color'));
+    if (j >= 0) setI(j);
+  }, [card]);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [slide, setSlide] = useState(0);
