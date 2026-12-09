@@ -21,6 +21,8 @@ const allCards = Object.entries(cardFiles)
   .sort((a, b) => allCats.findIndex(k => k.id === a.category) - allCats.findIndex(k => k.id === b.category) || byOrder(a, b));
 export const cards = allCards.filter(c => categories.some(k => k.id === c.category));
 
+// What people search for, e.g. "Handgemalte Weihnachtskarten"; the name when the CMS field is empty.
+export const catTitle = (cat, lang) => cat.title?.[lang] || cat.name[lang];
 export const cardsOf = catId => cards.filter(c => c.category === catId);
 export const cardById = id => cards.find(c => c.id === id);
 export const colorOf = (card, color) => card.colors.find(v => v.color === color) || card.colors[0];

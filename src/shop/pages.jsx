@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { categories, soon, cards, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
+import { categories, soon, cards, catTitle, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
 import { cart, useCart, countOf } from './cart.js';
 import { Signup } from './signup.jsx';
 import { PRICE, chf } from './price.js';
@@ -139,7 +139,7 @@ export function Catalog({ cat }) {
           </div>
           <div className="head-text">
             {cat.season && <div><span className="pill">{s.season}</span></div>}
-            <h1>{cat.name[lang]}</h1>
+            <h1>{catTitle(cat, lang)}</h1>
             <p>{cat.intro[lang]}</p>
           </div>
           <Leine items={list.flatMap(c => c.colors.map(v => hang(lang, c, v))).slice(0, 6)} className="kleine" />

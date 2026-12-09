@@ -115,6 +115,16 @@ collections:
           - { name: fr, label: Französisch, widget: string }
           - { name: it, label: Italienisch, widget: string }
           - { name: en, label: Englisch, widget: string }
+      - name: title
+        label: Titel für Google
+        widget: object
+        required: false
+        hint: 'Wonach Leute suchen, z. B. „Handgemalte Weihnachtskarten“. Steht als Überschrift auf der Kategorie-Seite und im Google-Titel jeder Karte. Leer = Name.'
+        fields:
+          - { name: de, label: Deutsch, widget: string }
+          - { name: fr, label: Französisch, widget: string }
+          - { name: it, label: Italienisch, widget: string }
+          - { name: en, label: Englisch, widget: string }
       - name: sub
         label: Untertitel (kurz)
         widget: object

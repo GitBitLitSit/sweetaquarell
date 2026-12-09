@@ -1,5 +1,5 @@
 // Title, description and preview picture of a page, for the prerender (and the dev server's tab title).
-import { texts, firstImage, imageOf, categories, url } from './catalog.js';
+import { texts, firstImage, imageOf, categories, catTitle, url } from './catalog.js';
 import { PRICE } from './price.js';
 
 const brand = s => `${s} | sweetaquarell`;
@@ -10,9 +10,9 @@ export function head(route) {
   switch (route.page) {
     case 'home': return { ...base, title: t.meta.title, description: s.metaHome };
     case 'catalog': return route.cat
-      ? { ...base, title: brand(route.cat.name[route.lang]), description: route.cat.intro[route.lang], image: null }
+      ? { ...base, title: brand(catTitle(route.cat, route.lang)), description: route.cat.intro[route.lang], image: null }
       : { ...base, title: brand(s.allCards), description: s.metaCatalog };
-    case 'card': return { ...base, title: brand(route.card.name[route.lang]), description: route.card.text[route.lang], image: firstImage(route.card, route.lang) };
+    case 'card': return { ...base, title: brand(`${route.card.name[route.lang]} · ${catTitle(categories.find(k => k.id === route.card.category), route.lang)}`), description: route.card.text[route.lang], image: firstImage(route.card, route.lang) };
     case 'cart': return { ...base, title: brand(s.cartTitle), description: s.metaHome };
     default: return { ...base, title: brand(s.orderedTitle), description: s.metaHome };
   }
