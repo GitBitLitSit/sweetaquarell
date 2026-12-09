@@ -1,0 +1,28 @@
+{
+  "category": "geburtstag",
+  "order": 3,
+  "name": {
+    "de": "Hirsch zum Dreissigsten",
+    "fr": "Cerf pour les 30 ans",
+    "it": "Cervo per i trent’anni",
+    "en": "Stag for a 30th birthday"
+  },
+  "text": {
+    "de": "Ein Hirsch vor einer Tanne, sein Geweih formt eine 30. Für alle, die gern draussen unterwegs sind.",
+    "fr": "Un cerf devant un sapin, dont les bois forment le chiffre 30. Pour celles et ceux qui aiment la nature.",
+    "it": "Un cervo davanti a un abete, con le corna che formano il numero 30. Per chi ama stare all’aria aperta.",
+    "en": "A stag in front of a fir tree, its antlers forming a 30. For anyone who loves the outdoors."
+  },
+  "colors": [
+    {
+      "color": "braun",
+      "available": true,
+      "image": {
+        "de": "/uploads/hirsch.jpg",
+        "fr": "",
+        "it": "",
+        "en": ""
+      }
+    }
+  ]
+}

@@ -9,10 +9,7 @@ npm test           # Playwright smoke tests (desktop + phone); first run: npx pl
 npm run build      # static site in dist/
 ```
 
-Live on sweetaquarell.ch via Cloudflare Pages: every push to `master` builds the coming-soon page (`npm run build:cover`, output `dist`).
+Cloudflare Worker **sweetaquarell-shop** serves sweetaquarell.ch, built from `master` on every push (build `npm run build`). `worker.js` opens Stripe Checkout. Secret `STRIPE_SECRET_KEY` is set in the Cloudflare dashboard; locally in `.dev.vars` (never committed). `npm run preview` builds and runs it at http://localhost:8787. www.sweetaquarell.ch and shop.sweetaquarell.ch redirect to sweetaquarell.ch (Cloudflare redirect rules). The old coming-soon Pages project **sweetaquarell** no longer has a domain.
 
-Coming-soon page: `npm run cover-sheet` (dev), `npm run build:cover` (build). Newsletter sign-ups go to Brevo (form URL in `src/pages/Cover.jsx`).
+Content (cards, categories, photos) lives in `content/` and `public/uploads/` and is edited in Sveltia CMS at `/admin` (sign in with a fine-grained GitHub token: this repo only, Contents read and write). Every save is a commit, Cloudflare rebuilds the shop. Orders are in the Stripe dashboard.
 
-Pages: `/` start, `/karten` (filter via `?anlass=`), `/karte/:id`, `/warenkorb`, `/ueber-mich`.
-
-Orders and wish requests open an e-mail draft (no backend yet). Cart is in memory only.

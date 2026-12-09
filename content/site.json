@@ -1,0 +1,32 @@
+{
+  "hero": [
+    {
+      "card": "weihnachtskugeln",
+      "color": "blau"
+    },
+    {
+      "card": "weihnachtskugeln",
+      "color": "rot"
+    },
+    {
+      "card": "frohe-weihnachten",
+      "color": ""
+    },
+    {
+      "card": "winterkugel",
+      "color": ""
+    },
+    {
+      "card": "weihnachtskugeln",
+      "color": "gelb"
+    }
+  ],
+  "laura": "/uploads/laura-portrait.webp",
+  "studio": [
+    "/uploads/karten-pinsel.webp",
+    "/uploads/farbkasten.webp",
+    "/uploads/palette.webp"
+  ],
+  "inside": "",
+  "envelope": ""
+}

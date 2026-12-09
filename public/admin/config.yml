@@ -1,0 +1,155 @@
+# Sveltia CMS for the shop. Sign-in: "Sign In with Token" (fine-grained token, this repo only, Contents read/write).
+# The fields mirror content/*.json; src/shop/catalog.js reads them.
+backend:
+  name: github
+  repo: GitBitLitSit/sweetaquarell
+  # The branch the shop worker deploys.
+  branch: master
+  commit_messages:
+    create: 'CMS: {{collection}} „{{slug}}“ angelegt'
+    update: 'CMS: {{collection}} „{{slug}}“ geändert'
+    delete: 'CMS: {{collection}} „{{slug}}“ gelöscht'
+    uploadMedia: 'CMS: Bild {{path}} hochgeladen'
+    deleteMedia: 'CMS: Bild {{path}} gelöscht'
+
+media_folder: public/uploads
+public_folder: /uploads
+media_libraries:
+  default:
+    config:
+      # Phone photos are several MB; the shop shows cards at most ~900 px tall.
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1400
+          height: 1400
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: cards
+    label: Karten
+    label_singular: Karte
+    folder: content/cards
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: '{{name.de}}'
+    identifier_field: name.de
+    summary: '{{name.de}}'
+    sortable_fields: [order, name.de]
+    fields:
+      - { name: category, label: Kategorie, widget: relation, collection: categories, value_field: '{{slug}}', search_fields: [name.de], display_fields: [name.de] }
+      - { name: order, label: Reihenfolge in der Kategorie, widget: number, value_type: int, default: 10, hint: 'Kleinere Zahl steht weiter vorne.' }
+      - name: name
+        label: Name
+        widget: object
+        fields:
+          - { name: de, label: Deutsch, widget: string }
+          - { name: fr, label: Französisch, widget: string }
+          - { name: it, label: Italienisch, widget: string }
+          - { name: en, label: Englisch, widget: string }
+      - name: text
+        label: Beschreibung
+        widget: object
+        fields:
+          - { name: de, label: Deutsch, widget: text }
+          - { name: fr, label: Französisch, widget: text }
+          - { name: it, label: Italienisch, widget: text }
+          - { name: en, label: Englisch, widget: text }
+      - name: colors
+        label: Farben
+        label_singular: Farbe
+        widget: list
+        min: 1
+        summary: '{{color}}'
+        fields:
+          - name: color
+            label: Farbe
+            widget: select
+            options:
+              - { label: Rot, value: rot }
+              - { label: Violett, value: violett }
+              - { label: Blau, value: blau }
+              - { label: Grün, value: gruen }
+              - { label: Gelb, value: gelb }
+              - { label: Kupfer, value: kupfer }
+              - { label: Braun, value: braun }
+              - { label: Gold, value: gold }
+          - { name: available, label: Verfügbar, widget: boolean, default: true, hint: 'Aus = wird angezeigt, kann aber nicht bestellt werden.' }
+          - name: image
+            label: Bild
+            widget: object
+            hint: 'Hochformat 2:3. Nur wenn die Schrift auf der Karte übersetzt gemalt ist, ein Bild pro Sprache; sonst wird überall das deutsche gezeigt.'
+            fields:
+              - { name: de, label: Deutsch, widget: image }
+              - { name: fr, label: Französisch, widget: image, required: false }
+              - { name: it, label: Italienisch, widget: image, required: false }
+              - { name: en, label: Englisch, widget: image, required: false }
+      - { name: photos, label: 'Fotos der Karte (optional)', label_singular: Foto, widget: list, required: false, hint: 'Zum Beispiel die aufgeklappte Karte oder mit Couvert. Hochformat 4:5, erscheinen auf der Kartenseite nach dem Bild der Karte.', field: { name: src, label: Foto, widget: image } }
+
+  - name: categories
+    label: Kategorien
+    label_singular: Kategorie
+    folder: content/categories
+    format: json
+    extension: json
+    create: true
+    slug: '{{name.de}}'
+    identifier_field: name.de
+    summary: '{{name.de}}'
+    sortable_fields: [order, name.de]
+    fields:
+      - { name: order, label: Reihenfolge, widget: number, value_type: int, default: 10 }
+      - { name: season, label: Jetzt in Saison, widget: boolean, default: false, hint: 'Zeigt das Abzeichen „Jetzt in Saison“ und hebt die Kategorie auf der Startseite hervor.' }
+      - { name: soon, label: Bald erhältlich, widget: boolean, default: false, required: false, hint: 'Ein = auf der Startseite ausgegraut mit „Bald erhältlich“. Die Karten dieser Kategorie werden nicht gezeigt und nicht verkauft.' }
+      - name: name
+        label: Name
+        widget: object
+        fields:
+          - { name: de, label: Deutsch, widget: string }
+          - { name: fr, label: Französisch, widget: string }
+          - { name: it, label: Italienisch, widget: string }
+          - { name: en, label: Englisch, widget: string }
+      - name: sub
+        label: Untertitel (kurz)
+        widget: object
+        fields:
+          - { name: de, label: Deutsch, widget: string }
+          - { name: fr, label: Französisch, widget: string }
+          - { name: it, label: Italienisch, widget: string }
+          - { name: en, label: Englisch, widget: string }
+      - name: intro
+        label: Einleitung auf der Kategorie-Seite
+        widget: object
+        fields:
+          - { name: de, label: Deutsch, widget: text }
+          - { name: fr, label: Französisch, widget: text }
+          - { name: it, label: Italienisch, widget: text }
+          - { name: en, label: Englisch, widget: text }
+
+  - name: site
+    label: Seitenbilder
+    files:
+      - name: site
+        label: Bilder auf der Startseite
+        file: content/site.json
+        format: json
+        fields:
+          - name: hero
+            label: Kartenfächer oben (bis 5 Karten)
+            label_singular: Karte
+            widget: list
+            min: 1
+            max: 5
+            fields:
+              - { name: card, label: Karte, widget: relation, collection: cards, value_field: '{{slug}}', search_fields: [name.de], display_fields: [name.de] }
+              - { name: color, label: 'Farbe (leer = erste Farbe)', widget: select, required: false, options: [rot, violett, blau, gruen, gelb, kupfer, braun, gold] }
+          - { name: laura, label: Foto von Laura, widget: image }
+          - { name: studio, label: 'Fotos „Ein Blick an meinen Maltisch“ (3 Stück)', label_singular: Foto, widget: list, min: 3, max: 3, field: { name: src, label: Foto, widget: image } }
+          - { name: inside, label: 'Karte innen (auf jeder Kartenseite, optional)', widget: image, required: false }
+          - { name: envelope, label: 'Karte mit Umschlag (auf jeder Kartenseite, optional)', widget: image, required: false }

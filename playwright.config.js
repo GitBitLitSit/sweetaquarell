@@ -1,12 +1,13 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Runs against the real Worker (wrangler dev), so /api/checkout talks to Stripe with the test key from .dev.vars.
 export default defineConfig({
   testDir: 'tests',
-  // Set BASE_PATH (e.g. /sweetaquarell/) to test the GitHub Pages build.
-  use: { baseURL: `http://localhost:4173${process.env.BASE_PATH || '/'}` },
-  webServer: { command: 'npm run build && npm run preview -- --port 4173 --strictPort', url: `http://localhost:4173${process.env.BASE_PATH || '/'}`, reuseExistingServer: !process.env.CI },
+  use: { baseURL: 'http://localhost:8787/' },
+  webServer: { command: 'npm run build && npx wrangler dev --port 8787', url: 'http://localhost:8787/', reuseExistingServer: !process.env.CI, timeout: 120000 },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'narrow', use: { ...devices['Desktop Chrome'], viewport: { width: 320, height: 640 }, hasTouch: true } },
   ],
 });

@@ -1,0 +1,28 @@
+{
+  "category": "geburtstag",
+  "order": 2,
+  "name": {
+    "de": "Alles Gute zum Sechzigsten",
+    "fr": "Joyeux 60e anniversaire",
+    "it": "Tanti auguri per i sessant’anni",
+    "en": "Happy 60th birthday"
+  },
+  "text": {
+    "de": "Eine 60 aus Blumenranken mit Mohn, Lavendel und kleinen gelben Blüten, darunter ein von Hand geschriebener Geburtstagsgruss. Für einen runden Geburtstag.",
+    "fr": "Un 60 formé de guirlandes de fleurs, avec coquelicots, lavande et petites fleurs jaunes, et en dessous un vœu d’anniversaire écrit à la main. Pour un anniversaire marquant.",
+    "it": "Un 60 fatto di tralci fioriti con papaveri, lavanda e piccoli fiori gialli, e sotto un augurio di compleanno scritto a mano. Per un compleanno importante.",
+    "en": "A 60 made of flowering vines with poppies, lavender and small yellow flowers, with a hand-lettered birthday greeting below. For a milestone birthday."
+  },
+  "colors": [
+    {
+      "color": "gruen",
+      "available": true,
+      "image": {
+        "de": "/uploads/sechzig.jpg",
+        "fr": "/uploads/sechzig-fr.jpg",
+        "it": "/uploads/sechzig-it.jpg",
+        "en": "/uploads/sechzig-en.jpg"
+      }
+    }
+  ]
+}

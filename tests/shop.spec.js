@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { existsSync, readFileSync } from 'node:fs';
+
+const hasStripeKey = existsSync('.dev.vars') && /STRIPE_SECRET_KEY=sk_test_/.test(readFileSync('.dev.vars', 'utf8'));
+const sitemap = () => readFileSync('dist/sitemap.xml', 'utf8').match(/<loc>[^<]+<\/loc>/g).map(l => new URL(l.slice(5, -6)).pathname);
 
 let errors;
 test.beforeEach(async ({ page }) => {
@@ -8,89 +12,124 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(() => expect(errors, 'browser console errors').toEqual([]));
 
-test('home renders with all images loaded', async ({ page }) => {
-  await page.goto('./');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Handgemalte Grusskarten aus meinem Atelier');
-  for (const img of await page.locator('img').all()) {
-    await img.scrollIntoViewIfNeeded();
-    await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
-  }
-});
+// Rule of the project: no text may run over its box, in any language or width.
+async function noOverflow(page) {
+  const bad = await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3, p, a, button, span, li, dt, dd, figcaption, legend, output')]
+    // Decorative pictures (aria-hidden) may stick out on purpose, e.g. the fanned cards of an occasion tile.
+    .filter(el => el.offsetParent && !el.closest('[aria-hidden="true"]') && getComputedStyle(el).overflow === 'visible' && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0)
+    .map(el => `${el.tagName} "${el.textContent.trim().slice(0, 40)}" ${el.scrollWidth}>${el.clientWidth}`));
+  expect(bad, 'text wider than its box').toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'page scrolls sideways').toBe(true);
+}
 
-test('navigation reaches every page', async ({ page, isMobile }) => {
-  await page.goto('./');
-  const go = async name => {
-    if (isMobile) await page.getByRole('button', { name: 'Menü' }).click();
-    await page.getByRole('navigation').getByRole('link', { name }).click();
-  };
-  await go('Karten');
-  await expect(page.getByRole('heading', { name: 'Meine Karten' })).toBeVisible();
-  await go('Über mich');
-  await expect(page.getByRole('heading', { name: 'Hallo, ich bin Laura.' })).toBeVisible();
-  await page.getByRole('link', { name: /Warenkorb/ }).click();
-  await expect(page.getByText('Noch ist dein Warenkorb leer')).toBeVisible();
-});
-
-test('category filter narrows the list and survives reload', async ({ page }) => {
-  await page.goto('karten');
-  await expect(page.getByTestId('result-label')).toContainText('20 Karten');
-  await page.getByRole('button', { name: 'Weihnachten' }).click();
-  await expect(page.getByTestId('result-label')).toContainText('7 Karten');
-  await page.reload();
-  await expect(page.getByRole('button', { name: 'Weihnachten' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.card-grid .tile')).toHaveCount(7);
-});
-
-test('add to cart, totals and free shipping threshold', async ({ page }) => {
-  await page.goto('karte/11');
-  await page.getByRole('button', { name: 'Mehr' }).click();
-  await page.getByRole('button', { name: 'Mehr' }).click();
-  await page.getByRole('button', { name: 'In den Warenkorb · 19,50 €' }).click();
-  await expect(page.getByTestId('cart-count')).toHaveText('3');
-
-  await page.getByRole('link', { name: 'Zum Warenkorb' }).click();
-  await expect(page.getByTestId('subtotal')).toHaveText('19,50 €');
-  await expect(page.getByTestId('shipping')).toHaveText('2,50 €');
-  await expect(page.getByTestId('total')).toHaveText('22,00 €');
-
-  await page.getByRole('button', { name: 'Mehr' }).click(); // 4 × 6,50 = 26,00 ≥ 25 → free shipping
-  await expect(page.getByTestId('shipping')).toHaveText('gratis');
-  await expect(page.getByTestId('total')).toHaveText('26,00 €');
-  await expect(page.getByRole('link', { name: 'Bestellung per E-Mail' })).toHaveAttribute('href', /Weihnachtskugeln/);
-
-  await page.getByRole('button', { name: 'Entfernen' }).click();
-  await expect(page.getByText('Noch ist dein Warenkorb leer')).toBeVisible();
-  await expect(page.getByTestId('cart-count')).toHaveCount(0);
-});
-
-test('wish form requires name, email and message', async ({ page }) => {
-  await page.goto('ueber-mich#wunsch');
-  await page.getByRole('button', { name: 'Wunsch senden' }).click();
-  await expect(page.getByLabel('Dein Name')).toHaveJSProperty('validity.valid', false);
-  await expect(page.getByRole('status')).toHaveText('Ich melde mich innerhalb von zwei Tagen bei dir.');
-});
-
-test('footer links to Datenschutz and Impressum', async ({ page }) => {
-  await page.goto('./');
-  for (const name of ['Datenschutz', 'Impressum']) {
-    await page.getByRole('navigation', { name: 'Rechtliches' }).getByRole('link', { name }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
-  }
-});
-
-test('unknown card shows a friendly message', async ({ page }) => {
-  await page.goto('karte/999');
-  await expect(page.getByRole('heading', { name: 'Karte nicht gefunden' })).toBeVisible();
-});
-
-test('no horizontal page scroll', async ({ page }) => {
-  for (const path of ['./', 'karten', 'karte/11', 'ueber-mich']) {
+test('every page in every language loads, with its images and without overflow', async ({ page }) => {
+  test.setTimeout(240000);
+  for (const path of sitemap()) {
     await page.goto(path);
-    // Mobile browsers widen the layout viewport (zoom out) when content overflows, and body clips overflow-x.
-    const width = await page.evaluate(() => {
-      document.body.style.overflowX = 'visible';
-      return Math.max(window.innerWidth, document.documentElement.scrollWidth);
-    });
-    expect(width, path).toBe(page.viewportSize().width);
+    await expect(page.locator('h1')).toBeVisible();
+    for (const img of await page.locator('main img, .hero img, .cats img, .grid img').all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth > 0), { message: path }).toBe(true);
+    }
+    await noOverflow(page);
+  }
+});
+
+test('language menu leads to the same card in French', async ({ page }) => {
+  await page.goto('/karten/weihnachten/weihnachtskugeln');
+  // Phones switch language in the menu, wide screens in the header dropdown.
+  const menu = page.getByRole('button', { name: 'Menü öffnen' });
+  if (await menu.isVisible()) await menu.click();
+  else await page.locator('.lang-switch summary').click();
+  await page.getByRole('link', { name: 'Français' }).click();
+  await expect(page).toHaveURL(/\/fr\/cartes\/noel\/boules-de-noel$/);
+  await expect(page.locator('h1')).toHaveText('Boules de Noël');
+});
+
+test('cart: add two colours, change amounts, survive a reload, remove', async ({ page }) => {
+  await page.goto('/karten/weihnachten/weihnachtskugeln');
+  await page.getByRole('radio', { name: 'Blau' }).click();
+  await expect(page.locator('legend')).toContainText('Blau');
+  await page.getByRole('button', { name: 'Eine mehr' }).click();
+  await page.getByRole('button', { name: 'In den Warenkorb' }).click();
+  await expect(page.getByRole('button', { name: 'Im Warenkorb ✓' })).toBeVisible();
+  await page.getByRole('radio', { name: 'Gelb' }).click();
+  await page.getByRole('button', { name: 'In den Warenkorb' }).click();
+  // The chosen amount (2) stays when switching colour, as in the prototype.
+  await expect(page.locator('.badge')).toHaveText('4');
+
+  await page.goto('/warenkorb');
+  await expect(page.locator('.lines li')).toHaveCount(2);
+  await expect(page.locator('.sum-total dd')).toHaveText('CHF 80.–');
+  await page.reload();
+  await expect(page.locator('.sum-total dd')).toHaveText('CHF 80.–');
+  await page.locator('.lines li').first().getByRole('button', { name: 'Eine weniger' }).click();
+  await expect(page.locator('.sum-total dd')).toHaveText('CHF 60.–');
+  await page.getByRole('button', { name: 'Weihnachtskugeln entfernen' }).first().click();
+  await expect(page.locator('.lines li')).toHaveCount(1);
+  await noOverflow(page);
+});
+
+test('cart drops cards that no longer exist', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.setItem('sweetaquarell-cart', JSON.stringify([
+    { card: 'gibtsnicht', color: 'rot', lang: 'de', qty: 1 }, { card: 'winterkugel', color: 'blau', lang: 'de', qty: 2 }])));
+  await page.goto('/warenkorb');
+  await expect(page.locator('.lines li')).toHaveCount(1);
+  await expect(page.locator('.sum-total dd')).toHaveText('CHF 40.–');
+});
+
+test('checkout opens Stripe in the language of the page', async ({ page }) => {
+  test.skip(!hasStripeKey, 'needs a Stripe test key in .dev.vars');
+  await page.goto('/it/biglietti/natale/palline-di-natale');
+  await page.getByRole('button', { name: 'Aggiungi al carrello' }).click();
+  await page.goto('/it/carrello');
+  await page.getByRole('button', { name: 'Vai alla cassa' }).click();
+  await page.waitForURL(/checkout\.stripe\.com/, { waitUntil: 'commit' });
+  errors = []; // Stripe's own page logs to the console; not ours.
+});
+
+test('thank-you page empties the cart only after a payment', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.setItem('sweetaquarell-cart', JSON.stringify([{ card: 'winterkugel', color: 'blau', lang: 'de', qty: 1 }])));
+  await page.goto('/bestellt');
+  await page.waitForLoadState('networkidle');
+  await page.goto('/warenkorb');
+  await expect(page.locator('.lines li')).toHaveCount(1);
+  await page.goto('/bestellt?session_id=cs_test_x');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('sweetaquarell-cart'))).toBe('[]');
+  await page.goto('/warenkorb');
+  await expect(page.locator('.empty')).toBeVisible();
+});
+
+test('newsletter: asks for address and consent, then posts to Brevo in the page language', async ({ page }) => {
+  const sent = [];
+  // Never reaches Brevo: the request is answered here.
+  await page.route('**/*.sibforms.com/**', route => { sent.push(route.request()); route.fulfill({ status: 200, body: '' }); });
+  await page.goto('/fr/');
+  const form = page.locator('.signup');
+  await form.getByRole('button', { name: 'M’inscrire' }).click();
+  await expect(form.getByRole('alert')).toHaveText('Veuillez saisir une adresse e-mail valide.');
+  await form.getByLabel('Adresse e-mail').fill('test@example.com');
+  await form.getByRole('button', { name: 'M’inscrire' }).click();
+  await expect(form.getByRole('alert')).toHaveText('Veuillez confirmer que vous souhaitez recevoir la newsletter.');
+  await form.getByRole('checkbox').check();
+  await page.waitForTimeout(3000); // past the bot time trap
+  await form.getByRole('button', { name: 'M’inscrire' }).click();
+  await expect(page.locator('.news-done')).toBeVisible();
+  expect(sent).toHaveLength(1);
+  expect(sent[0].url()).toContain('MUIFAJA9PH2y'); // the French form
+  expect(sent[0].postData()).toContain('test@example.com');
+  await noOverflow(page);
+});
+
+test('newsletter thank-you pages (Brevo redirects here after confirming) load in every language', async ({ page }) => {
+  for (const [path, h1, cards] of [['/danke', 'Danke, du bist dabei!', '/karten'], ['/fr/merci', 'Merci, c’est confirmé !', '/fr/cartes'],
+    ['/it/grazie', 'Grazie, sei dei nostri!', '/it/biglietti'], ['/en/thank-you', 'Thank you, you’re in!', '/en/cards']]) {
+    await page.goto(path);
+    await expect(page.locator('h1')).toHaveText(h1);
+    for (const img of await page.locator('.thanks-fan img').all()) await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
+    await expect(page.locator('.thanks-btn')).toHaveAttribute('href', cards);
+    await noOverflow(page);
   }
 });

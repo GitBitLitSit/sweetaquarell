@@ -1,0 +1,58 @@
+{
+  "category": "weihnachten",
+  "order": 1,
+  "name": {
+    "de": "Weihnachtskugeln",
+    "fr": "Boules de Noël",
+    "it": "Palline di Natale",
+    "en": "Christmas baubles"
+  },
+  "text": {
+    "de": "Zwei Christbaumkugeln, mit feinen Tuschelinien aufgehängt und ein paar Farbspritzern rundherum. Ruhig, festlich und ein bisschen verspielt.",
+    "fr": "Deux boules de Noël suspendues à de fines lignes d’encre, entourées de quelques éclaboussures de couleur. Calme, festive et un brin espiègle.",
+    "it": "Due palline di Natale appese a sottili linee d’inchiostro, con qualche schizzo di colore tutt’intorno. Tranquillo, festoso e un po’ giocoso.",
+    "en": "Two Christmas baubles hanging from fine ink lines, with a few splashes of colour around them. Calm, festive and a little playful."
+  },
+  "colors": [
+    {
+      "color": "rot",
+      "available": true,
+      "image": {
+        "de": "/uploads/weihnachtskugeln-rot.jpg",
+        "fr": "",
+        "it": "",
+        "en": ""
+      }
+    },
+    {
+      "color": "violett",
+      "available": true,
+      "image": {
+        "de": "/uploads/weihnachtskugeln-violett.jpg",
+        "fr": "",
+        "it": "",
+        "en": ""
+      }
+    },
+    {
+      "color": "blau",
+      "available": true,
+      "image": {
+        "de": "/uploads/weihnachtskugeln-blau.jpg",
+        "fr": "",
+        "it": "",
+        "en": ""
+      }
+    },
+    {
+      "color": "gelb",
+      "available": true,
+      "image": {
+        "de": "/uploads/weihnachtskugeln-gelb.jpg",
+        "fr": "",
+        "it": "",
+        "en": ""
+      }
+    }
+  ]
+}

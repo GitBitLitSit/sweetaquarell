@@ -1,0 +1,23 @@
+{
+  "order": 3,
+  "season": false,
+  "soon": true,
+  "name": {
+    "de": "Trauer",
+    "fr": "Deuil",
+    "it": "Lutto",
+    "en": "Sympathy"
+  },
+  "sub": {
+    "de": "Stille Worte, warme Farben",
+    "fr": "Mots discrets, couleurs chaudes",
+    "it": "Parole sommesse, colori caldi",
+    "en": "Quiet words, warm colours"
+  },
+  "intro": {
+    "de": "Stille Motive in warmen Tönen, um Anteilnahme zu zeigen, wenn die eigenen Worte nicht reichen.",
+    "fr": "Des motifs paisibles aux tons chauds, pour témoigner votre sympathie quand les mots vous manquent.",
+    "it": "Motivi silenziosi in toni caldi, per esprimere vicinanza quando le parole non bastano.",
+    "en": "Quiet motifs in warm tones, to show you care when your own words are not enough."
+  }
+}

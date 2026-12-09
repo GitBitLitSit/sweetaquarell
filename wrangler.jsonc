@@ -1,10 +1,17 @@
-// Cloudflare Workers static site: `npm run build:cover` writes the page to dist/, `wrangler deploy` uploads it.
+// Cloudflare Worker for sweetaquarell.ch (shop.sweetaquarell.ch redirects here): `npm run build` writes the pages to dist/, worker.js adds /api/checkout (Stripe).
+// The old coming-soon Worker (sweetaquarell, built from master) no longer serves a domain.
+// The Stripe key is a secret: locally in .dev.vars, on Cloudflare in the dashboard (Settings → Variables and Secrets).
 {
-  "name": "sweetaquarell",
+  "name": "sweetaquarell-shop",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  // Keep what was set in the dashboard when a build deploys.
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
 }
