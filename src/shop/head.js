@@ -1,5 +1,6 @@
 // Title, description and preview picture of a page, for the prerender (and the dev server's tab title).
-import { texts, firstImage } from './catalog.js';
+import { texts, firstImage, imageOf, categories, url } from './catalog.js';
+import { PRICE } from './price.js';
 
 const brand = s => `${s} | sweetaquarell`;
 export function head(route) {
@@ -14,5 +15,53 @@ export function head(route) {
     case 'card': return { ...base, title: brand(route.card.name[route.lang]), description: route.card.text[route.lang], image: firstImage(route.card, route.lang) };
     case 'cart': return { ...base, title: brand(s.cartTitle), description: s.metaHome };
     default: return { ...base, title: brand(s.orderedTitle), description: s.metaHome };
+  }
+}
+
+// Structured data (JSON-LD) for Google: shop on the home page, product with price and shipping on card pages, breadcrumbs.
+export function jsonld(route, site) {
+  const { lang } = route;
+  const s = texts[lang].shop;
+  const crumbs = [[s.allCards, url.catalog(lang)]];
+  if (route.cat || route.card) {
+    const cat = route.cat || categories.find(k => k.id === route.card.category);
+    crumbs.push([cat.name[lang], url.category(lang, cat)]);
+  }
+  if (route.card) crumbs.push([route.card.name[lang], url.card(lang, route.card)]);
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [['sweetaquarell', url.home(lang)], ...crumbs].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + path })),
+  };
+  const days = (minValue, maxValue) => ({ '@type': 'QuantitativeValue', minValue, maxValue, unitCode: 'DAY' });
+  switch (route.page) {
+    case 'home': return [
+      { '@type': 'WebSite', name: 'sweetaquarell', url: `${site}/`, inLanguage: texts[lang].meta.htmlLang },
+      { '@type': 'Organization', name: 'sweetaquarell', url: `${site}/`, logo: `${site}/logo-176.png`, email: 'info@sweetaquarell.ch', description: s.metaHome },
+    ];
+    case 'catalog': return route.cat ? [breadcrumb] : [];
+    case 'card': return [breadcrumb, {
+      '@type': 'Product',
+      name: route.card.name[lang],
+      description: route.card.text[lang],
+      image: route.card.colors.map(v => site + imageOf(v, lang)),
+      brand: { '@type': 'Brand', name: 'sweetaquarell' },
+      offers: {
+        '@type': 'Offer',
+        url: site + route.path,
+        price: PRICE.toFixed(2),
+        priceCurrency: 'CHF',
+        itemCondition: 'https://schema.org/NewCondition',
+        availability: `https://schema.org/${route.card.colors.some(v => v.available) ? 'InStock' : 'OutOfStock'}`,
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'CHF' },
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CH' },
+          // Together the 3–6 working days the shop promises.
+          deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: days(0, 2), transitTime: days(3, 4) },
+        },
+        hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'CH', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' },
+      },
+    }];
+    default: return [];
   }
 }

@@ -141,3 +141,15 @@ test('newsletter thank-you pages (Brevo redirects here after confirming) load in
     await noOverflow(page);
   }
 });
+
+test('card pages carry product data for Google, llms.txt lists the cards', async ({ request }) => {
+  const html = await (await request.get('/fr/cartes/noel/boules-de-noel')).text();
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+  const product = graph.find(d => d['@type'] === 'Product');
+  expect(product.name).toBe('Boules de Noël');
+  expect(product.offers).toMatchObject({ price: '20.00', priceCurrency: 'CHF', availability: 'https://schema.org/InStock' });
+  expect(graph.find(d => d['@type'] === 'BreadcrumbList').itemListElement).toHaveLength(4);
+  const llms = await request.get('/llms.txt');
+  expect(llms.ok()).toBe(true);
+  expect(await llms.text()).toContain('(https://sweetaquarell.ch/karten/weihnachten/weihnachtskugeln)');
+});

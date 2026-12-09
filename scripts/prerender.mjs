@@ -1,5 +1,5 @@
 // Renders every shop page to static HTML after `vite build`, one file per page and language,
-// and writes dist/catalog.json (what worker.js may sell) and dist/sitemap.xml.
+// and writes dist/catalog.json (what worker.js may sell), dist/sitemap.xml and dist/llms.txt.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { createServer } from 'vite';
@@ -13,8 +13,9 @@ try {
   const { renderToString } = await import('react-dom/server');
   const { createElement } = await import('react');
   const { default: App } = await vite.ssrLoadModule('/src/shop/App.jsx');
-  const { routes, alternates, cards, langs, texts, url } = await vite.ssrLoadModule('/src/shop/catalog.js');
-  const { head } = await vite.ssrLoadModule('/src/shop/head.js');
+  const { routes, alternates, cards, cardsOf, categories, soon, langs, texts, url } = await vite.ssrLoadModule('/src/shop/catalog.js');
+  const { head, jsonld } = await vite.ssrLoadModule('/src/shop/head.js');
+  const { PRICE } = await vite.ssrLoadModule('/src/shop/price.js');
   const template = readFileSync('dist/index.html', 'utf8');
   for (const mark of ['<!--head-->', '<div id="root"></div>', '<html lang="de-CH">', '<title>sweetaquarell</title>']) {
     if (!template.includes(mark)) throw new Error(`${mark} not found in dist/index.html`);
@@ -38,12 +39,14 @@ try {
       `<meta property="og:description" content="${esc(h.description)}">`,
       `<meta property="og:image" content="${esc(image)}">`,
       '<meta name="twitter:card" content="summary_large_image">',
-    ].join('\n  ');
+    ];
+    const data = jsonld(route, SITE);
+    if (data.length) tags.push(`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}</script>`);
     const html = renderToString(createElement(App, { route }));
     const page = template
       .replace('<html lang="de-CH">', `<html lang="${h.htmlLang}">`)
       .replace('<title>sweetaquarell</title>', () => `<title>${esc(h.title)}</title>`)
-      .replace('<!--head-->', () => tags)
+      .replace('<!--head-->', () => tags.join('\n  '))
       .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
     const file = fileOf(route.path);
     mkdirSync(dirname(file), { recursive: true });
@@ -67,6 +70,36 @@ try {
   for (const f of readdirSync('dist/uploads')) if (!used.includes(`/uploads/${f}`)) rmSync(`dist/uploads/${f}`);
 
   const urls = routes.filter(r => !r.noindex).map(r => `  <url><loc>${SITE}${r.path}</loc></url>`);
+  // For AI assistants (llmstxt.org): what the shop sells and where, in plain Markdown.
+  const de = texts.de;
+  const llms = [
+    '# sweetaquarell',
+    '',
+    `> Handgemalte Aquarellkarten. Jede Karte ist ein Original, von Hand gemalt, kein Druck. CHF ${PRICE} pro Karte inklusive Versand, nur innerhalb der Schweiz, Lieferung in 3–6 Werktagen.`,
+    '',
+    'Die Seite gibt es auf Deutsch, Französisch, Italienisch und Englisch. Bestellt und bezahlt wird online. Rücksendungen sind nicht möglich, weil jede Karte ein Original ist. Kontakt: info@sweetaquarell.ch',
+    '',
+    ...categories.flatMap(cat => [
+      `## ${cat.name.de}`,
+      '',
+      `${cat.intro.de}`,
+      '',
+      ...cardsOf(cat.id).map(c => `- [${c.name.de}](${SITE}${url.card('de', c)}): ${c.text.de}`),
+      '',
+    ]),
+    ...(soon.length ? [`## ${de.shop.soon}`, '', ...soon.map(c => `- ${c.name.de}`), ''] : []),
+    '## Andere Sprachen',
+    '',
+    ...langs.filter(l => l !== 'de').map(l => `- [${l.toUpperCase()}](${SITE}${url.home(l)})`),
+    '',
+    '## Optional',
+    '',
+    `- [${de.shop.terms}](${SITE}${url.terms('de')})`,
+    `- [${de.privacy}](${SITE}${url.privacy('de')})`,
+    `- [${de.imprint}](${SITE}${url.imprint('de')})`,
+  ];
+  writeFileSync('dist/llms.txt', `${llms.join('\n')}\n`);
+
   writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 } finally {
   await vite.close();
