@@ -1,7 +1,7 @@
 {
   "meta": {
-    "htmlLang": "de-CH",
-    "ogLocale": "de_CH",
+    "htmlLang": "de",
+    "ogLocale": "de_AT",
     "title": "Handgemalte Karten online bestellen | sweetaquarell",
     "description": "Handgemalte Aquarellkarten für Geburtstag, Weihnachten und Trauer, auf Wunsch mit eigenem Design. Der Online-Shop öffnet bald: jetzt eintragen, 10 % sichern.",
     "ogTitle": "Handgemalte Aquarellkarten aus der Schweiz | sweetaquarell",
@@ -27,8 +27,8 @@
   "privacy": "Datenschutz",
   "imprint": "Impressum",
   "shop": {
-    "metaHome": "Handgemalte Aquarellkarten, jede ein Original und kein Druck. CHF 20 pro Karte, Versand in der ganzen Schweiz inklusive.",
-    "metaCatalog": "Alle handgemalten Aquarellkarten von sweetaquarell im Überblick. CHF 20 pro Karte, Versand in der ganzen Schweiz inklusive.",
+    "metaHome": "Handgemalte Aquarellkarten, jede ein Original und kein Druck. € 12 pro Karte, Versand nach Österreich und Italien inklusive.",
+    "metaCatalog": "Alle handgemalten Aquarellkarten von sweetaquarell im Überblick. € 12 pro Karte, Versand nach Österreich und Italien inklusive.",
     "home": "Startseite",
     "cards": "Karten",
     "allCards": "Alle Karten",
@@ -89,7 +89,7 @@
       "Format 12,7 × 17,8 cm",
       "Klappkarte: zum Aufklappen, innen leer für deine eigenen Worte",
       "Von Hand mit Aquarell gemalt, keine Drucke",
-      "Versand inklusive, bei dir in 3 bis 6 Werktagen"
+      "Versand inklusive: nach Österreich in 2 bis 5, nach Italien in 5 bis 12 Werktagen"
     ],
     "related": "Passt dazu",
     "imgAlt": "{name} in {color}, Aquarell",
@@ -114,12 +114,12 @@
     "checkout": "Zur Kasse",
     "busy": "Einen Moment …",
     "continueShopping": "Weiter einkaufen",
-    "codeNote": "Einen Rabattcode kannst du im nächsten Schritt eingeben. Lieferung nur innerhalb der Schweiz.",
+    "codeNote": "Lieferung nur nach Österreich und Italien.",
     "error": "Das hat leider nicht geklappt. Bitte versuch es nochmals.",
     "orderedTitle": "Deine Bestellung ist eingegangen.",
-    "orderedText": "Die Bestätigung kommt per E-Mail. In 3 bis 6 Werktagen sind deine Karten bei dir.",
+    "orderedText": "Die Bestätigung kommt per E-Mail. Deine Karten sind in Österreich in 2 bis 5, in Italien in 5 bis 12 Werktagen bei dir.",
     "toHome": "Zur Startseite",
-    "tagline": "Handgemalte Aquarellkarten für die Schweiz.",
+    "tagline": "Handgemalte Aquarellkarten aus Wien.",
     "service": "Service",
     "shippingReturns": "Versand",
     "contact": "Kontakt",

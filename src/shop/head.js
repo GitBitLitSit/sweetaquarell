@@ -49,17 +49,24 @@ export function jsonld(route, site) {
         '@type': 'Offer',
         url: site + route.path,
         price: PRICE.toFixed(2),
-        priceCurrency: 'CHF',
+        priceCurrency: 'EUR',
         itemCondition: 'https://schema.org/NewCondition',
         availability: `https://schema.org/${route.card.colors.some(v => v.available) ? 'InStock' : 'OutOfStock'}`,
-        shippingDetails: {
+        // Together the working days the shop promises: Austria 2–5, Italy 5–12.
+        shippingDetails: [['AT', 2, 3], ['IT', 5, 10]].map(([country, min, max]) => ({
           '@type': 'OfferShippingDetails',
-          shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'CHF' },
-          shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CH' },
-          // Together the 3–6 working days the shop promises.
-          deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: days(0, 2), transitTime: days(3, 4) },
+          shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'EUR' },
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: country },
+          deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: days(0, 2), transitTime: days(min, max) },
+        })),
+        hasMerchantReturnPolicy: {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: ['AT', 'IT'],
+          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+          merchantReturnDays: 14,
+          returnMethod: 'https://schema.org/ReturnByMail',
+          returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
         },
-        hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'CH', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' },
       },
     }];
     default: return [];

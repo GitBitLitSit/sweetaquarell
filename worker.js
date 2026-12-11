@@ -28,8 +28,8 @@ async function checkout(request, env, origin) {
   const form = new URLSearchParams({
     mode: 'payment',
     locale: lang,
-    'shipping_address_collection[allowed_countries][0]': 'CH',
-    allow_promotion_codes: 'true',
+    'shipping_address_collection[allowed_countries][0]': 'AT',
+    'shipping_address_collection[allowed_countries][1]': 'IT',
     success_url: `${origin}${catalog.paths[lang].ordered}?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}${catalog.paths[lang].cart}`,
   });
@@ -44,7 +44,7 @@ async function checkout(request, env, origin) {
     const cardLang = LANGS.includes(item.lang) && variant.image[item.lang] ? item.lang : 'de';
     const p = `line_items[${i}]`;
     form.set(`${p}[quantity]`, String(qty));
-    form.set(`${p}[price_data][currency]`, 'chf');
+    form.set(`${p}[price_data][currency]`, 'eur');
     form.set(`${p}[price_data][unit_amount]`, String(PRICE * 100));
     form.set(`${p}[price_data][product_data][name]`, `${card.name[lang]} – ${catalog.colors[lang][item.color]}`);
     // German line for Laura in the Stripe dashboard: which card to pack.

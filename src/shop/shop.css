@@ -85,6 +85,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .footer-brand { display: flex; flex-direction: column; gap: 10px; max-width: 300px; }
 .footer-logo { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 21px; font-weight: 500; }
 .footer-brand .script { font-size: 20px; line-height: 1.1; }
+.footer-insta { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -9px; color: var(--paper); }
+.footer-insta:hover { color: #E9BDB6; }
 .footer nav { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
 .footer nav a { display: flex; align-items: center; min-height: 32px; color: var(--paper); }
 .footer nav a:hover { color: #E9BDB6; }

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "htmlLang": "fr-CH",
-    "ogLocale": "fr_CH",
+    "htmlLang": "fr",
+    "ogLocale": "fr_FR",
     "title": "Cartes peintes à la main, à commander en ligne | sweetaquarell",
     "description": "Cartes aquarelle peintes à la main pour anniversaires, Noël et deuil, ou selon votre propre design. La boutique en ligne ouvre bientôt : inscrivez-vous et profitez de 10 %.",
     "ogTitle": "Cartes aquarelle peintes à la main en Suisse | sweetaquarell",
@@ -27,8 +27,8 @@
   "privacy": "Confidentialité",
   "imprint": "Mentions légales",
   "shop": {
-    "metaHome": "Cartes aquarelle peintes à la main, chacune un original et jamais une impression. CHF 20 la carte, livraison comprise dans toute la Suisse.",
-    "metaCatalog": "Toutes les cartes aquarelle peintes à la main de sweetaquarell. CHF 20 la carte, livraison comprise dans toute la Suisse.",
+    "metaHome": "Cartes aquarelle peintes à la main, chacune un original et jamais une impression. 12 € la carte, livraison en Autriche et en Italie comprise.",
+    "metaCatalog": "Toutes les cartes aquarelle peintes à la main de sweetaquarell. 12 € la carte, livraison en Autriche et en Italie comprise.",
     "home": "Accueil",
     "cards": "Cartes",
     "allCards": "Toutes les cartes",
@@ -89,7 +89,7 @@
       "Format 12,7 × 17,8 cm",
       "Carte double : à ouvrir, intérieur vierge pour vos propres mots",
       "Peinte à la main à l’aquarelle, pas d’impression",
-      "Livraison comprise, chez vous en 3 à 6 jours ouvrables"
+      "Livraison comprise : en Autriche en 2 à 5, en Italie en 5 à 12 jours ouvrables"
     ],
     "related": "Vous aimerez aussi",
     "imgAlt": "{name} en {color}, aquarelle",
@@ -114,12 +114,12 @@
     "checkout": "Passer à la caisse",
     "busy": "Un instant …",
     "continueShopping": "Continuer mes achats",
-    "codeNote": "Vous pourrez saisir un code de réduction à l’étape suivante. Livraison uniquement en Suisse.",
+    "codeNote": "Livraison uniquement en Autriche et en Italie.",
     "error": "Malheureusement, cela n’a pas fonctionné. Veuillez réessayer.",
     "orderedTitle": "Votre commande est bien arrivée.",
-    "orderedText": "La confirmation arrive par e-mail. Vos cartes seront chez vous dans 3 à 6 jours ouvrables.",
+    "orderedText": "La confirmation arrive par e-mail. Vos cartes seront chez vous dans 2 à 5 jours ouvrables en Autriche et 5 à 12 en Italie.",
     "toHome": "Retour à l’accueil",
-    "tagline": "Cartes aquarelle peintes à la main pour la Suisse.",
+    "tagline": "Cartes aquarelle peintes à la main à Vienne.",
     "service": "Service",
     "shippingReturns": "Livraison",
     "contact": "Contact",

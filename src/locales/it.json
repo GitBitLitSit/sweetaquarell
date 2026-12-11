@@ -1,7 +1,7 @@
 {
   "meta": {
-    "htmlLang": "it-CH",
-    "ogLocale": "it_CH",
+    "htmlLang": "it",
+    "ogLocale": "it_IT",
     "title": "Biglietti dipinti a mano da ordinare online | sweetaquarell",
     "description": "Biglietti ad acquerello dipinti a mano per compleanni, Natale e lutto, anche con il tuo design. Il negozio online apre presto: iscriviti e assicurati il 10 %.",
     "ogTitle": "Biglietti ad acquerello dipinti a mano in Svizzera | sweetaquarell",
@@ -27,8 +27,8 @@
   "privacy": "Privacy",
   "imprint": "Note legali",
   "shop": {
-    "metaHome": "Biglietti ad acquerello dipinti a mano, ognuno un originale e mai una stampa. CHF 20 al biglietto, spedizione inclusa in tutta la Svizzera.",
-    "metaCatalog": "Tutti i biglietti ad acquerello dipinti a mano di sweetaquarell. CHF 20 al biglietto, spedizione inclusa in tutta la Svizzera.",
+    "metaHome": "Biglietti ad acquerello dipinti a mano, ognuno un originale e mai una stampa. € 12 al biglietto, spedizione in Austria e in Italia inclusa.",
+    "metaCatalog": "Tutti i biglietti ad acquerello dipinti a mano di sweetaquarell. € 12 al biglietto, spedizione in Austria e in Italia inclusa.",
     "home": "Home",
     "cards": "Biglietti",
     "allCards": "Tutti i biglietti",
@@ -89,7 +89,7 @@
       "Formato 12,7 × 17,8 cm",
       "Biglietto pieghevole: si apre, interno bianco per le tue parole",
       "Dipinto a mano ad acquerello, nessuna stampa",
-      "Spedizione inclusa, da te in 3–6 giorni lavorativi"
+      "Spedizione inclusa: in Austria in 2–5, in Italia in 5–12 giorni lavorativi"
     ],
     "related": "Ti potrebbe piacere",
     "imgAlt": "{name} in {color}, acquerello",
@@ -114,12 +114,12 @@
     "checkout": "Vai alla cassa",
     "busy": "Un momento …",
     "continueShopping": "Continua lo shopping",
-    "codeNote": "Potrai inserire un codice sconto nel passaggio successivo. Consegna solo in Svizzera.",
+    "codeNote": "Consegna solo in Austria e in Italia.",
     "error": "Purtroppo non ha funzionato. Riprova.",
     "orderedTitle": "Il tuo ordine è arrivato.",
-    "orderedText": "La conferma arriva via e-mail. Riceverai i biglietti in 3–6 giorni lavorativi.",
+    "orderedText": "La conferma arriva via e-mail. Riceverai i biglietti in 2–5 giorni lavorativi in Austria e in 5–12 in Italia.",
     "toHome": "Alla home",
-    "tagline": "Biglietti ad acquerello dipinti a mano per la Svizzera.",
+    "tagline": "Biglietti ad acquerello dipinti a mano a Vienna.",
     "service": "Servizio",
     "shippingReturns": "Spedizione",
     "contact": "Contatto",

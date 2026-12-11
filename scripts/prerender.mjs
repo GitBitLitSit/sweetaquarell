@@ -75,9 +75,9 @@ try {
   const llms = [
     '# sweetaquarell',
     '',
-    `> Handgemalte Aquarellkarten. Jede Karte ist ein Original, von Hand gemalt, kein Druck. CHF ${PRICE} pro Karte inklusive Versand, nur innerhalb der Schweiz, Lieferung in 3–6 Werktagen.`,
+    `> Handgemalte Aquarellkarten. Jede Karte ist ein Original, von Hand gemalt, kein Druck. € ${PRICE} pro Karte inklusive Versand, nur nach Österreich und Italien. Lieferung nach Österreich in 2–5, nach Italien in 5–12 Werktagen.`,
     '',
-    'Die Seite gibt es auf Deutsch, Französisch, Italienisch und Englisch. Bestellt und bezahlt wird online. Rücksendungen sind nicht möglich, weil jede Karte ein Original ist. Kontakt: info@sweetaquarell.ch',
+    'Die Seite gibt es auf Deutsch, Französisch, Italienisch und Englisch. Bestellt und bezahlt wird online. Es gilt ein 14-tägiges Widerrufsrecht. Kontakt: info@sweetaquarell.ch',
     '',
     ...categories.flatMap(cat => [
       `## ${cat.name.de}`,
@@ -114,12 +114,13 @@ try {
       `<g:image_link>${SITE}${esc(v.image.de)}</g:image_link>`,
       ...photos,
       `<g:availability>${v.available ? 'in_stock' : 'out_of_stock'}</g:availability>`,
-      `<g:price>${PRICE.toFixed(2)} CHF</g:price>`,
+      `<g:price>${PRICE.toFixed(2)} EUR</g:price>`,
       '<g:condition>new</g:condition>',
       '<g:brand>sweetaquarell</g:brand>',
       '<g:identifier_exists>no</g:identifier_exists>',
       `<g:color>${esc(color)}</g:color>`,
-      '<g:shipping><g:country>CH</g:country><g:price>0.00 CHF</g:price></g:shipping>',
+      '<g:shipping><g:country>AT</g:country><g:price>0.00 EUR</g:price></g:shipping>',
+      '<g:shipping><g:country>IT</g:country><g:price>0.00 EUR</g:price></g:shipping>',
       '</item>',
     ].join('');
   }));

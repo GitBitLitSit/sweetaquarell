@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { categories, soon, cards, catTitle, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
 import { cart, useCart, countOf } from './cart.js';
 import { Signup } from './signup.jsx';
-import { PRICE, chf } from './price.js';
+import { PRICE, eur } from './price.js';
 import { usePage, fill, countLabel, Header, Footer, Wash, Grid, Divider, Dot, Arrow, Chevron, Bag, Close, Leine } from './ui.jsx';
 
 const POSE = { 1: [[0, 3]], 2: [[-12, -6], [10, 5]], 3: [[-17, -9], [17, 8], [0, 1]] };
@@ -228,7 +228,7 @@ export function CardPage({ card }) {
 
         <div className="buy">
           <h1>{name}</h1>
-          <div className="price">{chf(PRICE)}</div>
+          <div className="price">{eur(PRICE)}</div>
           <p className="desc">{card.text[lang]}</p>
           {card.colors.length > 1 && (
             <fieldset className="colors">
@@ -376,14 +376,14 @@ export function CartPage() {
                           <span className="del-text">{s.removeTitle}</span>
                         </button>
                       </div>
-                      <div className="line-meta"><Dot color={i.color} size={10} />{s.colors[i.color]}{i.lang !== lang && ` · ${i.lang.toUpperCase()}`}<span>· {fill(s.perCard, { price: chf(PRICE) })}</span></div>
+                      <div className="line-meta"><Dot color={i.color} size={10} />{s.colors[i.color]}{i.lang !== lang && ` · ${i.lang.toUpperCase()}`}<span>· {fill(s.perCard, { price: eur(PRICE) })}</span></div>
                       <div className="line-bottom">
                         <div className="qty small" role="group" aria-label={s.qty}>
                           <button type="button" aria-label={s.less} onClick={() => cart.setQty(i, i.qty - 1)}>−</button>
                           <output>{i.qty}</output>
                           <button type="button" aria-label={s.more} onClick={() => cart.setQty(i, Math.min(20, i.qty + 1))} disabled={i.qty >= 20}>+</button>
                         </div>
-                        <div className="line-total">{chf(i.qty * PRICE)}</div>
+                        <div className="line-total">{eur(i.qty * PRICE)}</div>
                       </div>
                     </div>
                   </li>
@@ -392,9 +392,9 @@ export function CartPage() {
             </ul>
             <div className="cart-side">
               <dl className="box sum">
-                <div><dt>{s.subtotal}</dt><dd>{chf(n * PRICE)}</dd></div>
+                <div><dt>{s.subtotal}</dt><dd>{eur(n * PRICE)}</dd></div>
                 <div><dt>{s.shipping}</dt><dd>{s.included}</dd></div>
-                <div className="sum-total"><dt>{s.total}</dt><dd>{chf(n * PRICE)}</dd></div>
+                <div className="sum-total"><dt>{s.total}</dt><dd>{eur(n * PRICE)}</dd></div>
               </dl>
               <button type="button" className="btn cta wide" onClick={checkout} disabled={state === 'busy'}>
                 {state === 'busy' ? s.busy : <>{s.checkout} <Arrow /></>}
