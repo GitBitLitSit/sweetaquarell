@@ -30,6 +30,7 @@ async function checkout(request, env, origin) {
     locale: lang,
     'shipping_address_collection[allowed_countries][0]': 'AT',
     'shipping_address_collection[allowed_countries][1]': 'IT',
+    allow_promotion_codes: 'true',
     success_url: `${origin}${catalog.paths[lang].ordered}?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}${catalog.paths[lang].cart}`,
   });
