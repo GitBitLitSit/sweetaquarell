@@ -248,6 +248,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .buy { display: flex; flex-direction: column; }
 .buy h1 { margin: 0; font-size: 36px; line-height: 1.05; }
 .price { margin-top: 10px; font-size: 21px; font-weight: 600; letter-spacing: .01em; font-variant-numeric: lining-nums; }
+.ship-note { margin-top: 2px; font-size: 14px; color: var(--muted); }
+.price-next { font-size: 15px; font-weight: 400; color: var(--muted); }
 .desc { margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: var(--ink-2); }
 .colors { border: 0; padding: 0; margin: 20px 0 0; }
 .colors legend { padding: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
@@ -436,12 +438,12 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
   .header-start { display: none; }
   .header .logo img { width: 44px; height: 39px; }
   .desk-nav { display: flex; justify-content: center; gap: 4px; }
-  .desk-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; transition: color .2s, background .2s; }
+  .desk-nav a { display: flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px; color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; transition: color .2s, background .2s; }
   .desk-nav a:hover { color: var(--wine); }
   .desk-nav a[aria-current] { color: var(--wine); background: rgba(142, 42, 59, .08); }
   .header-end { align-items: center; gap: 10px; }
   .lang-switch { display: block; }
-  .cart-link { width: auto; min-width: 44px; gap: 8px; padding: 0 14px; border-radius: 999px; background: var(--wine); color: var(--paper); box-shadow: 0 6px 16px rgba(94, 26, 39, .2); transition: background .2s; }
+  .cart-link { width: auto; height: 34px; min-width: 44px; gap: 8px; padding: 0 14px; border-radius: 999px; background: var(--wine); color: var(--paper); box-shadow: 0 6px 16px rgba(94, 26, 39, .2); transition: background .2s; }
   .cart-link:hover { background: var(--wine-dark); color: var(--paper); }
   .cart-link .badge { position: static; min-width: 22px; height: 22px; font-size: 12px; background: var(--paper); color: var(--wine); }
 }

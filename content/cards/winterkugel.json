@@ -8,9 +8,9 @@
     "en": "Winter bauble"
   },
   "text": {
-    "de": "Eine grosse Kugel als kleine Winterwelt mit Sternenhimmel, verschneiten Hügeln und dunklen Tannen, rundherum drei kleine blaue Kugeln. Von Hand geschrieben: «happy Christmas».",
-    "fr": "Une grande boule qui renferme un petit monde d’hiver, avec ciel étoilé, collines enneigées et sapins sombres, entourée de trois petites boules bleues. Écrit à la main : « happy Christmas ».",
-    "it": "Una grande pallina che racchiude un piccolo mondo invernale, con cielo stellato, colline innevate e abeti scuri, circondata da tre palline blu più piccole. Scritto a mano: «happy Christmas».",
+    "de": "Eine grosse Kugel als kleine Winterwelt mit Sternenhimmel, verschneiten Hügeln und dunklen Tannen, rundherum drei kleine blaue Kugeln. Von Hand geschrieben: «frohe Weihnachten».",
+    "fr": "Une grande boule qui renferme un petit monde d’hiver, avec ciel étoilé, collines enneigées et sapins sombres, entourée de trois petites boules bleues. Écrit à la main : « joyeux Noël ».",
+    "it": "Una grande pallina che racchiude un piccolo mondo invernale, con cielo stellato, colline innevate e abeti scuri, circondata da tre palline blu più piccole. Scritto a mano: «buon Natale».",
     "en": "A large bauble holding a small winter world with a starry sky, snowy hills and dark fir trees, with three small blue baubles around it. Lettered by hand: “happy Christmas”."
   },
   "colors": [
@@ -18,10 +18,10 @@
       "color": "blau",
       "available": true,
       "image": {
-        "de": "/uploads/winterkugel.jpg",
-        "fr": "",
-        "it": "",
-        "en": ""
+        "de": "/uploads/winterkugel-de.jpg",
+        "fr": "/uploads/winterkugel-fr.jpg",
+        "it": "/uploads/winterkugel-it.jpg",
+        "en": "/uploads/winterkugel.jpg"
       }
     }
   ],

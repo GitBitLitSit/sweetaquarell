@@ -75,7 +75,7 @@ try {
   const llms = [
     '# sweetaquarell',
     '',
-    `> Handgemalte Aquarellkarten. Jede Karte ist ein Original, von Hand gemalt, kein Druck. € ${PRICE} pro Karte inklusive Versand, nur nach Österreich und Italien. Lieferung nach Österreich in 2–5, nach Italien in 5–12 Werktagen.`,
+    `> Handgemalte Aquarellkarten. Jede Karte ist ein Original, von Hand gemalt, kein Druck. € ${PRICE} pro Karte, jede weitere € 8, inklusive Versand, nur nach Österreich und Italien. Lieferung nach Österreich in 2–5, nach Italien in 5–12 Werktagen.`,
     '',
     'Die Seite gibt es auf Deutsch, Französisch, Italienisch und Englisch. Bestellt und bezahlt wird online. Es gilt ein 14-tägiges Widerrufsrecht. Kontakt: info@sweetaquarell.ch',
     '',

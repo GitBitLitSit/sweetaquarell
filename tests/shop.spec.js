@@ -68,11 +68,11 @@ test('cart: add two colours, change amounts, survive a reload, remove', async ({
 
   await page.goto('/warenkorb');
   await expect(page.locator('.lines li')).toHaveCount(2);
-  await expect(page.locator('.sum-total dd')).toHaveText('€ 48');
+  await expect(page.locator('.sum-total dd')).toHaveText('€ 34');
   await page.reload();
-  await expect(page.locator('.sum-total dd')).toHaveText('€ 48');
+  await expect(page.locator('.sum-total dd')).toHaveText('€ 34');
   await page.locator('.lines li').first().getByRole('button', { name: 'Eine weniger' }).click();
-  await expect(page.locator('.sum-total dd')).toHaveText('€ 36');
+  await expect(page.locator('.sum-total dd')).toHaveText('€ 26');
   await page.getByRole('button', { name: 'Weihnachtskugeln entfernen' }).first().click();
   await expect(page.locator('.lines li')).toHaveCount(1);
   await noOverflow(page);
@@ -84,7 +84,7 @@ test('cart drops cards that no longer exist', async ({ page }) => {
     { card: 'gibtsnicht', color: 'rot', lang: 'de', qty: 1 }, { card: 'winterkugel', color: 'blau', lang: 'de', qty: 2 }])));
   await page.goto('/warenkorb');
   await expect(page.locator('.lines li')).toHaveCount(1);
-  await expect(page.locator('.sum-total dd')).toHaveText('€ 24');
+  await expect(page.locator('.sum-total dd')).toHaveText('€ 18');
 });
 
 test('checkout opens Stripe in the language of the page', async ({ page }) => {
@@ -147,7 +147,7 @@ test('card pages carry product data for Google, llms.txt lists the cards', async
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
   const product = graph.find(d => d['@type'] === 'Product');
   expect(product.name).toBe('Boules de Noël');
-  expect(product.offers).toMatchObject({ price: '12.00', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' });
+  expect(product.offers).toMatchObject({ price: '10.00', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' });
   expect(graph.find(d => d['@type'] === 'BreadcrumbList').itemListElement).toHaveLength(4);
   const llms = await request.get('/llms.txt');
   expect(llms.ok()).toBe(true);
@@ -158,5 +158,5 @@ test('product feed for Google Merchant Center has one item per card and colour',
   const xml = await (await request.get('/products.xml')).text();
   expect(xml).toContain('<g:id>weihnachtskugeln-blau</g:id>');
   expect(xml).toContain('<g:link>https://sweetaquarell.ch/karten/weihnachten/weihnachtskugeln?color=blau</g:link>');
-  expect(xml.match(/<item>/g).length).toBe(xml.match(/<g:price>12\.00 EUR<\/g:price>/g).length);
+  expect(xml.match(/<item>/g).length).toBe(xml.match(/<g:price>10\.00 EUR<\/g:price>/g).length);
 });

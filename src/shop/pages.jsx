@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { categories, soon, cards, catTitle, cardsOf, cardById, colorOf, cardLang, imageOf, firstImage, site, url, langs } from './catalog.js';
 import { cart, useCart, countOf } from './cart.js';
 import { Signup } from './signup.jsx';
-import { PRICE, eur } from './price.js';
+import { PRICE, NEXT, total, eur } from './price.js';
 import { usePage, fill, countLabel, Header, Footer, Wash, Grid, Divider, Dot, Arrow, Chevron, Bag, Close, Leine } from './ui.jsx';
 
 const POSE = { 1: [[0, 3]], 2: [[-12, -6], [10, 5]], 3: [[-17, -9], [17, 8], [0, 1]] };
@@ -228,7 +228,8 @@ export function CardPage({ card }) {
 
         <div className="buy">
           <h1>{name}</h1>
-          <div className="price">{eur(PRICE)}</div>
+          <div className="price">{eur(PRICE)} <span className="price-next">· {fill(s.nextCard, { price: eur(NEXT) })}</span></div>
+          <div className="ship-note">{s.shipIncluded}</div>
           <p className="desc">{card.text[lang]}</p>
           {card.colors.length > 1 && (
             <fieldset className="colors">
@@ -393,8 +394,9 @@ export function CartPage() {
             <div className="cart-side">
               <dl className="box sum">
                 <div><dt>{s.subtotal}</dt><dd>{eur(n * PRICE)}</dd></div>
+                {n > 1 && <div><dt>{s.bundle}</dt><dd>− {eur(n * PRICE - total(n))}</dd></div>}
                 <div><dt>{s.shipping}</dt><dd>{s.included}</dd></div>
-                <div className="sum-total"><dt>{s.total}</dt><dd>{eur(n * PRICE)}</dd></div>
+                <div className="sum-total"><dt>{s.total}</dt><dd>{eur(total(n))}</dd></div>
               </dl>
               <button type="button" className="btn cta wide" onClick={checkout} disabled={state === 'busy'}>
                 {state === 'busy' ? s.busy : <>{s.checkout} <Arrow /></>}
