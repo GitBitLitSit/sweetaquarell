@@ -36,6 +36,8 @@ export function Home() {
   // The clothesline: every card's first colour, then the second colours and so on, nine at most.
   const most = Math.max(...cards.map(c => c.colors.length));
   const line = Array.from({ length: most }, (_, k) => cards.filter(c => c.colors[k]).map(c => hang(lang, c, c.colors[k]))).flat().slice(0, 9);
+  const studio = (site.studio || []).slice(0, 3).map((src, i) => ({ src, alt: s.studio[i].alt }));
+  const [viewer, setViewer] = useState(-1);
   // only the hero blot: the others would sit under the coloured bands and get cut off
   return (
     <Shell n={1} blots={1}>
@@ -108,9 +110,9 @@ export function Home() {
           <div>
             <h3>{s.studioTitle}</h3>
             <div className="studio">
-              {(site.studio || []).slice(0, 3).map((src, i) => (
+              {studio.map(({ src, alt }, i) => (
                 <figure key={i} className={i === 0 ? 'studio-wide' : ''}>
-                  <img src={src} alt={s.studio[i].alt} loading="lazy" />
+                  <button type="button" aria-label={fill(s.slideLabel, { i: i + 1, n: studio.length })} onClick={() => setViewer(i)}><img src={src} alt={alt} loading="lazy" /></button>
                   <figcaption>{s.studio[i].caption}</figcaption>
                 </figure>
               ))}
@@ -118,6 +120,7 @@ export function Home() {
           </div>
         </div>
       </section>
+      {viewer >= 0 && <Viewer slides={studio} start={viewer} onClose={() => setViewer(-1)} />}
     </Shell>
   );
 }
@@ -207,6 +210,7 @@ export function CardPage({ card }) {
     site.inside && { src: site.inside, alt: s.insideAlt },
     site.envelope && { src: site.envelope, alt: s.envelopeAlt },
   ].filter(Boolean);
+  const go = d => gal.current?.scrollTo({ left: (slide + d) * gal.current.clientWidth, behavior: 'smooth' });
   const pickColor = j => { setI(j); setAdded(false); setSlide(0); gal.current?.scrollTo({ left: 0 }); };
   const add = () => { cart.add({ card: card.id, color: v.color, lang: cardLang(v, lang) }, qty); setAdded(true); };
   const related = cardsOf(card.category).filter(c => c.id !== card.id).slice(0, 4);
@@ -222,7 +226,10 @@ export function CardPage({ card }) {
               </button>
             ))}
           </div>
-          <span className="zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></span>
+          {slides.length > 1 && <>
+            <button type="button" className="gal-arrow prev" aria-label={s.prev} onClick={() => go(-1)} disabled={slide === 0}><Chevron dir="left" size={20} /></button>
+            <button type="button" className="gal-arrow next" aria-label={s.next} onClick={() => go(1)} disabled={slide === slides.length - 1}><Chevron size={20} /></button>
+          </>}
           {slides.length > 1 && <div className="slide-dots" aria-hidden="true">{slides.map((_, k) => <span key={k} className={k === slide ? 'on' : ''} />)}</div>}
         </div>
 

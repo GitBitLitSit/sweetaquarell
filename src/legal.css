@@ -1,32 +1,26 @@
 /* Legal pages (Impressum, Datenschutz): plain reading layout in the brand fonts and colours. */
 @import './fonts.css';
-:root { --paper: #FAF6F0; --ink: #4A3F3A; --ink-2: #5E524B; --muted: #7A6B63; --line: #D8CFC4; --wine: #8E2A3B; }
+:root { --paper: #FAF6F0; --ink: #4A3F3A; --ink-2: #5E524B; --muted: #7A6B63; --line: #D8CFC4; --wine: #5E1A27; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink-2); font: 16px/1.65 'Source Sans 3', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; }
 .legal { max-width: 720px; margin: 0 auto; padding: 22px 22px 64px; }
-/* Wraps on narrow phones: the back link moves under the logo instead of running off-screen. */
-.legal-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 40px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
-.brand img { width: 44px; height: auto; }
-.brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.1; display: block; }
-.brand-sub { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); display: block; }
-.back { color: var(--wine); text-decoration: none; font-size: 15px; white-space: nowrap; }
-.back:hover { text-decoration: underline; }
+/* The header comes from the shop (src/shop/chrome.jsx), the back link uses the shop's .back style. */
+.legal .back { padding: 0; margin: 0 0 28px -2px; }
 /* Long single words ("Datenschutzerklärung") are hyphenated on narrow phones instead of overflowing. */
 h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(36px, 6vw, 48px); line-height: 1.1; color: var(--ink); margin: 0 0 8px; hyphens: auto; overflow-wrap: break-word; }
 h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px; line-height: 1.2; color: var(--ink); margin: 40px 0 8px; }
 h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 22px 0 4px; }
-p, ul { margin: 0 0 12px; }
-ul { padding-left: 20px; }
-li { margin-bottom: 4px; }
-a { color: var(--wine); }
+main p, main ul { margin: 0 0 12px; }
+main ul { padding-left: 20px; }
+main li { margin-bottom: 4px; }
+main a { color: var(--wine); }
+.legal :is(p, li, address) a { text-decoration: underline; text-underline-offset: 2px; }
 address { font-style: normal; }
 .stand { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
 .box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin: 18px 0; }
 
 /* Centred message page with a small card fan (404.html) */
 .thanks { max-width: 560px; margin: 0 auto; padding: 22px 22px 64px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.thanks .brand { margin-bottom: 28px; }
 .thanks-fan { position: relative; width: 240px; height: 190px; margin: 6px auto 18px; }
 .thanks-fan img { position: absolute; left: 50%; bottom: 0; width: 112px; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px;
   box-shadow: 0 14px 28px rgba(74,63,58,.2), 0 2px 6px rgba(74,63,58,.12);

@@ -13,7 +13,8 @@ try {
   const { renderToString } = await import('react-dom/server');
   const { createElement } = await import('react');
   const { default: App } = await vite.ssrLoadModule('/src/shop/App.jsx');
-  const { routes, alternates, cards, cardsOf, categories, catTitle, soon, langs, texts, url } = await vite.ssrLoadModule('/src/shop/catalog.js');
+  const { routes, alternates, cards, cardsOf, categories, catTitle, soon, langs, texts, url, staticAlt } = await vite.ssrLoadModule('/src/shop/catalog.js');
+  const { Page, Header } = await vite.ssrLoadModule('/src/shop/ui.jsx');
   const { head, jsonld } = await vite.ssrLoadModule('/src/shop/head.js');
   const { PRICE } = await vite.ssrLoadModule('/src/shop/price.js');
   const template = readFileSync('dist/index.html', 'utf8');
@@ -53,6 +54,16 @@ try {
     writeFileSync(file, page);
   }
   console.log(`prerendered ${routes.length} pages`);
+
+  // Pages outside the shop app (legal texts, thank-you, 404) get the shop header; src/shop/chrome.jsx hydrates it.
+  for (const f of readdirSync('dist', { recursive: true }).filter(f => f.endsWith('.html'))) {
+    const html = readFileSync(`dist/${f}`, 'utf8');
+    if (!html.includes('<div id="shop-header"></div>')) continue;
+    const lang = html.match(/<html lang="(\w\w)/)[1];
+    const value = { lang, t: texts[lang], active: '', alt: staticAlt(`/${f.replace(/\.html$/, '')}`) };
+    const header = renderToString(createElement(Page.Provider, { value }, createElement(Header)));
+    writeFileSync(`dist/${f}`, html.replace('<div id="shop-header"></div>', () => `<div id="shop-header">${header}</div>`));
+  }
 
   // Only what the checkout needs: names for the Stripe receipt, which colours are on sale, their pictures.
   const catalog = {

@@ -85,7 +85,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .footer-brand { display: flex; flex-direction: column; gap: 10px; max-width: 300px; }
 .footer-logo { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 21px; font-weight: 500; }
 .footer-brand .script { font-size: 20px; line-height: 1.1; }
-.footer-insta { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -9px; color: var(--paper); }
+.footer-insta { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -6px 0 -6px 4px; color: var(--paper); }
 .footer-insta:hover { color: #E9BDB6; }
 .footer nav { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
 .footer nav a { display: flex; align-items: center; min-height: 32px; color: var(--paper); }
@@ -197,6 +197,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .laura h3 { margin: 0 0 14px; font-size: 24px; line-height: 1.1; }
 .studio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .studio figure { margin: 0; }
+.studio button { display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; background: none; cursor: zoom-in; }
 .studio img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 18px; box-shadow: 0 10px 24px rgba(74, 63, 58, .14); }
 .studio figcaption { margin-top: 6px; font-family: Caveat, cursive; font-size: 18px; color: var(--ink-2); }
 .studio-wide { grid-column: 1 / -1; position: relative; }
@@ -241,7 +242,12 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .gal .photo img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; box-shadow: none; }
 .gal button { flex: 0 0 100%; aspect-ratio: 4/5; padding: 22px; border: 0; background: none; cursor: zoom-in; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; }
 .gal img { display: block; max-width: 100%; max-height: 100%; width: auto; height: 100%; aspect-ratio: 2/3; object-fit: contain; border-radius: 4px; box-shadow: 0 16px 32px rgba(74, 63, 58, .22), 0 3px 8px rgba(74, 63, 58, .12); }
-.zoom { position: absolute; right: 14px; top: 14px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(250, 246, 240, .92); color: var(--ink); pointer-events: none; }
+.gal-arrow { position: absolute; top: calc(50% - 10px); translate: 0 -50%; display: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(250, 246, 240, .94); color: var(--ink); box-shadow: 0 4px 14px rgba(74, 63, 58, .18); cursor: pointer; opacity: 0; transition: opacity .2s, background .2s; }
+.gal-arrow:hover { background: #fff; color: var(--wine); }
+.gal-arrow.prev { left: 12px; }
+.gal-arrow.next { right: 12px; }
+.gal-arrow:disabled { visibility: hidden; }
+@media (hover: hover) { .gal-arrow { display: flex; } .gallery:hover .gal-arrow, .gal-arrow:focus-visible { opacity: 1; } }
 .slide-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
 .slide-dots span { display: block; width: 7px; height: 7px; border-radius: 999px; background: #D9A5A0; transition: width .3s; }
 .slide-dots .on { width: 20px; background: var(--wine); }
@@ -314,6 +320,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .del { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; margin-top: -4px; padding: 0 14px 0 12px; border: 1px solid #E3C9C9; border-radius: 999px; background: #FBF3F2; font-size: 14px; font-weight: 600; color: var(--wine); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
 .del:hover { background: var(--wine); border-color: var(--wine); color: var(--paper); }
 @media (max-width: 559px) {
+  .footer-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  .footer-brand { grid-column: 1 / -1; max-width: none; }
+  .footer-insta { margin-left: auto; margin-right: -9px; }
+  .footer-legal { justify-content: flex-start; }
   .lines { padding: 0 14px; }
   .line { gap: 14px; }
   .line-img { padding: 6px; border-radius: 9px; }
@@ -520,12 +530,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
   .menu-body > ul > li:nth-child(n+4) { animation-delay: .15s; }
   .blot:nth-child(n+2) { animation: drift 22s ease-in-out infinite; }
   .blot:nth-child(2n) { animation-duration: 27s; animation-direction: reverse; }
-  /* Scroll-linked, where the browser can: the hero drifts away, the lines move in the wind, the photos pan. */
+  /* Scroll-linked, where the browser can: the hero drifts away, the photos pan. */
   @supports (animation-timeline: scroll()) {
     .fan { animation: hero-fan linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
     .hero-text { animation: hero-text linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
     .kleine { animation: float-up linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
-    .leine { animation: wind linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
     .studio img { animation: pan linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
     .laura-blot { animation: float-down linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   }
@@ -535,7 +544,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 @keyframes fan-spread { from { transform: translateX(-50%) translateY(14px) rotate(0); opacity: 0; } }
 @keyframes reveal { from { opacity: 0; translate: 0 28px; } }
 @keyframes float-down { from { translate: 0 -60px; } to { translate: 0 80px; } }
-@keyframes wind { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
 @keyframes photo-in { from { opacity: 0; transform: scale(.96); filter: blur(8px); } 60% { filter: blur(0); } }
 @keyframes pan { from { object-position: 50% 22%; } to { object-position: 50% 78%; } }
 @keyframes sway { 0%, 100% { transform: rotate(var(--r)); } 50% { transform: rotate(calc(var(--r) + 1.8deg)); } }

@@ -69,3 +69,13 @@ export const match = pathname => {
   const p = pathname.length > 1 ? pathname.replace(/\/$/, '').replace(/\.html$/, '') : pathname;
   return routes.find(r => r.path === p || r.path === `${p}/`);
 };
+
+// The language menu on pages outside the shop app (see chrome.jsx): legal pages and the newsletter thank-you
+// have a translation, everything else (404) offers the home pages.
+const THANKS = { de: '/danke', fr: '/fr/merci', it: '/it/grazie', en: '/en/thank-you' };
+export const staticAlt = path => {
+  const key = ['terms', 'privacy', 'imprint'].find(k => langs.some(l => url[k](l) === path));
+  if (key) return Object.fromEntries(langs.map(l => [l, url[key](l)]));
+  if (Object.values(THANKS).includes(path)) return THANKS;
+  return Object.fromEntries(langs.map(l => [l, url.home(l)]));
+};
