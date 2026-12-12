@@ -31,6 +31,9 @@ try {
       `<meta name="robots" content="${route.noindex ? 'noindex' : 'index, follow'}">`,
       `<link rel="canonical" href="${SITE}${route.path}">`,
       ...Object.entries(alt).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${p}">`),
+      // The shop only delivers to Austria and Italy: the regional codes point Google there (the .ch domain says Switzerland).
+      `<link rel="alternate" hreflang="de-AT" href="${SITE}${alt.de}">`,
+      `<link rel="alternate" hreflang="it-IT" href="${SITE}${alt.it}">`,
       `<link rel="alternate" hreflang="x-default" href="${SITE}${alt.de}">`,
       '<meta property="og:type" content="website">',
       '<meta property="og:site_name" content="sweetaquarell">',

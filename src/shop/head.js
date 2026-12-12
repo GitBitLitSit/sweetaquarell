@@ -18,6 +18,16 @@ export function head(route) {
   }
 }
 
+// The withdrawal right from the terms (AGB, section on Widerruf): 14 days, sent back by post at the customer's cost.
+const RETURNS = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: ['AT', 'IT'],
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 14,
+  returnMethod: 'https://schema.org/ReturnByMail',
+  returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+};
+
 // Structured data (JSON-LD) for Google: shop on the home page, product with price and shipping on card pages, breadcrumbs.
 export function jsonld(route, site) {
   const { lang } = route;
@@ -36,7 +46,12 @@ export function jsonld(route, site) {
   switch (route.page) {
     case 'home': return [
       { '@type': 'WebSite', name: 'sweetaquarell', url: `${site}/`, inLanguage: texts[lang].meta.htmlLang },
-      { '@type': 'Organization', name: 'sweetaquarell', url: `${site}/`, logo: `${site}/logo-176.png`, email: 'info@sweetaquarell.ch', description: s.metaHome },
+      {
+        '@type': 'Organization', name: 'sweetaquarell', url: `${site}/`, logo: `${site}/logo-176.png`, email: 'info@sweetaquarell.ch', description: s.metaHome,
+        address: { '@type': 'PostalAddress', streetAddress: 'Schwarzhorngasse 2/17', postalCode: '1050', addressLocality: 'Wien', addressCountry: 'AT' },
+        sameAs: ['https://www.instagram.com/sweetaquarell/'],
+        hasMerchantReturnPolicy: RETURNS,
+      },
     ];
     case 'catalog': return route.cat ? [breadcrumb] : [];
     case 'card': return [breadcrumb, {
@@ -59,14 +74,7 @@ export function jsonld(route, site) {
           shippingDestination: { '@type': 'DefinedRegion', addressCountry: country },
           deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: days(0, 2), transitTime: days(min, max) },
         })),
-        hasMerchantReturnPolicy: {
-          '@type': 'MerchantReturnPolicy',
-          applicableCountry: ['AT', 'IT'],
-          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-          merchantReturnDays: 14,
-          returnMethod: 'https://schema.org/ReturnByMail',
-          returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-        },
+        hasMerchantReturnPolicy: RETURNS,
       },
     }];
     default: return [];
