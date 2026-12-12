@@ -26,7 +26,11 @@ const Shell = ({ n, blots, children }) => (
 );
 
 // A card on the clothesline or in the hero fan: its picture, linking to its page with that colour picked.
-const hang = (lang, c, v) => ({ src: imageOf(v, lang), href: `${url.card(lang, c)}?color=${v.color}` });
+// The colour the card page shows anyway gets the plain address, so Google sees a direct link to every card.
+const hang = (lang, c, v) => {
+  const shown = c.colors[Math.max(0, c.colors.findIndex(x => x.available))];
+  return { src: imageOf(v, lang), href: url.card(lang, c) + (v === shown ? '' : `?color=${v.color}`) };
+};
 
 export function Home() {
   const { lang, t } = usePage();
