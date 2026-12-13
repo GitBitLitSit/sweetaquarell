@@ -42,6 +42,10 @@ export function Home() {
   const line = Array.from({ length: most }, (_, k) => cards.filter(c => c.colors[k]).map(c => hang(lang, c, c.colors[k]))).flat().slice(0, 9);
   const studio = (site.studio || []).slice(0, 3).map((src, i) => ({ src, alt: s.studio[i].alt }));
   const [viewer, setViewer] = useState(-1);
+  const photos = [].concat(site.laura || []).slice(0, 3);
+  const [slide, setSlide] = useState(0);
+  const gal = useRef(null);
+  const go = d => gal.current?.scrollTo({ left: (slide + d) * gal.current.clientWidth, behavior: 'smooth' });
   // only the hero blot: the others would sit under the coloured bands and get cut off
   return (
     <Shell n={1} blots={1}>
@@ -104,7 +108,16 @@ export function Home() {
         <div className="laura-blot" aria-hidden="true" />
         <div className="wrap laura">
           <div className="laura-intro">
-            <img src={site.laura} alt={s.lauraAlt} className="laura-photo" loading="lazy" />
+            <div className="gallery laura-photo">
+              <div className="gal" ref={gal} onScroll={e => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
+                {photos.map((src, k) => <img key={k} src={src} alt={s.lauraAlt[k]} width="960" height="1200" loading="lazy" />)}
+              </div>
+              {photos.length > 1 && <>
+                <button type="button" className="gal-arrow prev" aria-label={s.prev} onClick={() => go(-1)} disabled={slide === 0}><Chevron dir="left" size={20} /></button>
+                <button type="button" className="gal-arrow next" aria-label={s.next} onClick={() => go(1)} disabled={slide === photos.length - 1}><Chevron size={20} /></button>
+                <div className="slide-dots" aria-hidden="true">{photos.map((_, k) => <span key={k} className={k === slide ? 'on' : ''} />)}</div>
+              </>}
+            </div>
             <div>
               <div className="script rose">{s.lauraScript}<svg className="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 20.4C9 17.9 3.4 14.3 3.7 9.2 3.9 5.7 8 4.5 10.3 6.7c.9.9 1.5 1.9 1.7 2.7.5-1.8 2-4.2 4.9-4.4 3.4-.2 4.5 3.4 3.3 6.4-1.4 3.5-5.6 6.8-8.8 9.9" /></svg></div>
               <h2 id="laura-title">{s.lauraTitle}</h2>

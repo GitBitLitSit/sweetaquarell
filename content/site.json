@@ -21,7 +21,11 @@
       "color": "gelb"
     }
   ],
-  "laura": "/uploads/laura-portrait.webp",
+  "laura": [
+    "/uploads/laura-kaffeehaus.webp",
+    "/uploads/laura-kusshand.webp",
+    "/uploads/laura-malt.webp"
+  ],
   "studio": [
     "/uploads/karten-pinsel.webp",
     "/uploads/farbkasten.webp",

@@ -48,7 +48,7 @@
     "lauraScript": "j’adore peindre",
     "lauraTitle": "Bonjour, je suis Laura.",
     "lauraText": "Chaque carte commence par quelque chose que je découvre dehors : une fleur au bord du chemin, la lumière d’une forêt en hiver, une couleur croisée au quotidien. Puis je pense à la personne qui la recevra et je la peins pour elle, une à une, à la main. C’est pourquoi aucune ne ressemble à une autre.",
-    "lauraAlt": "Laura en noir et blanc, allongée sur le ventre, le menton dans la main",
+    "lauraAlt": ["Laura dans un café, un pinceau à la main, devant sa boîte d’aquarelle et des cartes fraîchement peintes", "Laura tient un éventail de ses cartes de Noël et envoie un baiser", "Laura peint une boule de Noël bordeaux"],
     "studioTitle": "Un regard sur ma table de travail",
     "studio": [
       {

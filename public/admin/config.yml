@@ -159,7 +159,7 @@ collections:
             fields:
               - { name: card, label: Karte, widget: relation, collection: cards, value_field: '{{slug}}', search_fields: [name.de], display_fields: [name.de] }
               - { name: color, label: 'Farbe (leer = erste Farbe)', widget: select, required: false, options: [rot, violett, blau, gruen, gelb, kupfer, braun, gold] }
-          - { name: laura, label: Foto von Laura, widget: image }
+          - { name: laura, label: 'Fotos von Laura (das erste ist das Hauptbild)', label_singular: Foto, widget: list, min: 1, max: 3, field: { name: src, label: Foto, widget: image } }
           - { name: studio, label: 'Fotos „Ein Blick an meinen Maltisch“ (3 Stück)', label_singular: Foto, widget: list, min: 3, max: 3, field: { name: src, label: Foto, widget: image } }
           - { name: inside, label: 'Karte innen (auf jeder Kartenseite, optional)', widget: image, required: false }
           - { name: envelope, label: 'Karte mit Umschlag (auf jeder Kartenseite, optional)', widget: image, required: false }

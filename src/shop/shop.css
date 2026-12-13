@@ -188,7 +188,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); ove
 .laura-blot { position: absolute; right: calc(max(0px, (100% - 1120px) / 2) + var(--blot-in) - 208px); top: 10px; width: 460px; height: 400px; pointer-events: none; background: radial-gradient(closest-side, rgba(217, 165, 160, .7) 0%, rgba(217, 165, 160, .48) 35%, rgba(217, 165, 160, .18) 70%, rgba(217, 165, 160, 0) 100%); filter: blur(14px); z-index: -1; }
 .laura { padding-top: 96px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 34px; }
 .laura-intro { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.laura-photo { display: block; width: min(100%, 300px); aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: 18px; box-shadow: 0 14px 34px rgba(74, 63, 58, .18); }
+.laura-photo { width: min(100%, 300px); }
+.laura-photo .gal { border-radius: 18px; box-shadow: 0 14px 34px rgba(74, 63, 58, .18); }
+.laura-photo .gal img { flex: 0 0 100%; width: 100%; height: auto; max-height: none; aspect-ratio: 4/5; object-fit: cover; scroll-snap-align: center; border-radius: 0; box-shadow: none; }
 .laura-intro .script { margin-top: 30px; }
 /* Hand-drawn look to match the Caveat script: open stroke that overshoots, slightly tilted. */
 .script .heart { width: 1.3em; height: 1.3em; margin-left: .2em; vertical-align: -.3em; transform: rotate(-12deg); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
