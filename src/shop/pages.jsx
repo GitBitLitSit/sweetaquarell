@@ -14,6 +14,7 @@ const Fan = ({ imgs }) => (
     })}
   </span>
 );
+const Heart = () => <svg className="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 20.4C9 17.9 3.4 14.3 3.7 9.2 3.9 5.7 8 4.5 10.3 6.7c.9.9 1.5 1.9 1.7 2.7.5-1.8 2-4.2 4.9-4.4 3.4-.2 4.5 3.4 3.3 6.4-1.4 3.5-5.6 6.8-8.8 9.9" /></svg>;
 const TINTS = ['232,176,128', '196,178,160', '217,165,160'];
 
 const Shell = ({ n, blots, children }) => (
@@ -45,6 +46,8 @@ export function Home() {
   const photos = [].concat(site.laura || []).slice(0, 3);
   const [slide, setSlide] = useState(0);
   const gal = useRef(null);
+  const [more, setMore] = useState(false);
+  const [lead, ...letter] = s.lauraText;
   const go = d => gal.current?.scrollTo({ left: (slide + d) * gal.current.clientWidth, behavior: 'smooth' });
   // only the hero blot: the others would sit under the coloured bands and get cut off
   return (
@@ -105,9 +108,13 @@ export function Home() {
       <Signup />
 
       <section id="laura" aria-labelledby="laura-title" className="laura-band">
-        <div className="laura-blot" aria-hidden="true" />
         <div className="wrap laura">
           <div className="laura-intro">
+            <div className="laura-head">
+              <div className="script rose">{s.lauraScript}<Heart /></div>
+              <h2 id="laura-title">{s.lauraTitle}</h2>
+              <p className="laura-lead">{lead}</p>
+            </div>
             <div className="gallery laura-photo">
               <div className="gal" ref={gal} onScroll={e => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
                 {photos.map((src, k) => <img key={k} src={src} alt={s.lauraAlt[k]} width="960" height="1200" loading="lazy" />)}
@@ -118,11 +125,18 @@ export function Home() {
                 <div className="slide-dots" aria-hidden="true">{photos.map((_, k) => <span key={k} className={k === slide ? 'on' : ''} />)}</div>
               </>}
             </div>
-            <div>
-              <div className="script rose">{s.lauraScript}<svg className="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 20.4C9 17.9 3.4 14.3 3.7 9.2 3.9 5.7 8 4.5 10.3 6.7c.9.9 1.5 1.9 1.7 2.7.5-1.8 2-4.2 4.9-4.4 3.4-.2 4.5 3.4 3.3 6.4-1.4 3.5-5.6 6.8-8.8 9.9" /></svg></div>
-              <h2 id="laura-title">{s.lauraTitle}</h2>
-              <p>{s.lauraText}</p>
-            </div>
+              {/* Laura's text as a letter on paper. Phones: it fades out behind "read more"; from 900px it is always open. */}
+              <div className="laura-letter">
+                <div id="laura-letter" className={more ? 'letter-body open' : 'letter-body'}>
+                  {letter.map((x, k) => x.startsWith('> ')
+                    ? <p key={k} className="laura-quote">{x.slice(2)}</p>
+                    : <p key={k}>{x}{k === letter.length - 1 && <span className="rose">{'\u00a0'}<Heart /></span>}</p>)}
+                  <div className="script laura-sign">Laura</div>
+                </div>
+                <button type="button" className="laura-toggle" aria-expanded={more} aria-controls="laura-letter" onClick={() => setMore(!more)}>
+                  {more ? s.readLess : s.readMore} <Chevron dir={more ? 'up' : 'down'} size={16} />
+                </button>
+              </div>
           </div>
           <div>
             <h3>{s.studioTitle}</h3>

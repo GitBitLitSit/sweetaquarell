@@ -47,7 +47,18 @@
     "viewCards": "View cards",
     "lauraScript": "i love to paint",
     "lauraTitle": "Hi, I’m Laura.",
-    "lauraText": "Every card starts with something I discover outdoors: a flower by the path, the light in a winter forest, a colour I come across in everyday life. Then I think of the person who will receive it and paint it for them, one by one, by hand. That’s why no two are alike.",
+    "lauraText": [
+      "I love bringing feelings onto paper with colour.",
+      "Painting is so much more than a hobby for me. It is my passion and a place where I can be completely myself. When I work with water and watercolours, I can leave everyday life behind and lose myself for hours in colour gradients, patterns and the little surprises that appear as I paint.",
+      "My watercolour cards grow out of this joy. Made by hand and with lots of love, for life’s little and big moments.",
+      "> I believe a card can sometimes say more than a thousand words.",
+      "It can share joy, offer comfort, express gratitude or simply say: I’m thinking of you. Especially when words fail or feelings are too big, a lovingly made card can express something truly special.",
+      "In our fast-paced, digital world, something handmade that you can hold in your hands has a value all of its own for me. A hand-painted card gives what is often in short supply: time, attention and a piece of personality. It is chosen, filled with personal words, given and perhaps even kept for many years.",
+      "That is exactly the feeling I want to pass on with my cards: small hand-painted works of art that come from the heart and are given from the heart. For special occasions and all the little gestures in between that make life a little more beautiful.",
+      "How lovely that you’re here."
+    ],
+    "readMore": "Read more",
+    "readLess": "Show less",
     "lauraAlt": ["Laura in a coffee house holding a brush, her paint box and freshly painted cards in front of her", "Laura painting a wine-red Christmas bauble", "Laura holding a fan of her Christmas cards and blowing a kiss"],
     "studioTitle": "A look at my painting table",
     "studio": [

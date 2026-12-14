@@ -47,7 +47,18 @@
     "viewCards": "Voir les cartes",
     "lauraScript": "j’adore peindre",
     "lauraTitle": "Bonjour, je suis Laura.",
-    "lauraText": "Chaque carte commence par quelque chose que je découvre dehors : une fleur au bord du chemin, la lumière d’une forêt en hiver, une couleur croisée au quotidien. Puis je pense à la personne qui la recevra et je la peins pour elle, une à une, à la main. C’est pourquoi aucune ne ressemble à une autre.",
+    "lauraText": [
+      "J’aime mettre des émotions sur le papier avec des couleurs.",
+      "Pour moi, peindre est bien plus qu’un loisir. C’est ma passion et un endroit où je peux être pleinement moi-même. Quand je travaille avec l’eau et l’aquarelle, je laisse le quotidien derrière moi et je me perds pendant des heures dans les dégradés, les motifs et les petites surprises qui naissent en peignant.",
+      "C’est de cette joie que naissent mes cartes à l’aquarelle. Peintes à la main et avec beaucoup d’amour, pour les petits et les grands moments de la vie.",
+      "> Je crois qu’une carte peut parfois dire plus que mille mots.",
+      "Elle peut partager une joie, apporter du réconfort, exprimer de la gratitude ou simplement dire : je pense à toi. Surtout quand les mots manquent ou que les émotions sont trop grandes, une carte faite avec amour peut exprimer quelque chose de vraiment particulier.",
+      "Dans notre monde rapide et numérique, ce qui est fait main et que l’on peut tenir entre ses mains a pour moi une valeur toute particulière. Une carte peinte à la main offre ce qui manque souvent : du temps, de l’attention et une part de personnalité. On la choisit, on y écrit quelques mots personnels, on l’offre, et peut-être la garde-t-on pendant de longues années.",
+      "C’est exactement ce sentiment que je veux transmettre avec mes cartes : de petites œuvres peintes à la main, qui viennent du cœur et s’offrent de tout cœur. Pour les grandes occasions et tous les petits gestes du quotidien qui rendent la vie un peu plus belle.",
+      "Quel plaisir que vous soyez ici."
+    ],
+    "readMore": "Lire la suite",
+    "readLess": "Réduire",
     "lauraAlt": ["Laura dans un café, un pinceau à la main, devant sa boîte d’aquarelle et des cartes fraîchement peintes", "Laura peint une boule de Noël bordeaux", "Laura tient un éventail de ses cartes de Noël et envoie un baiser"],
     "studioTitle": "Un regard sur ma table de travail",
     "studio": [

@@ -18,7 +18,7 @@ export const Arrow = ({ dir = 'right', size = 16 }) => (
 );
 const Chevron = ({ dir = 'right', size = 22, color = 'currentColor', style }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={style}>
-    <path d={{ right: 'm9 5 7 7-7 7', left: 'M15 5l-7 7 7 7', down: 'm6 9 6 6 6-6' }[dir]} />
+    <path d={{ right: 'm9 5 7 7-7 7', left: 'M15 5l-7 7 7 7', down: 'm6 9 6 6 6-6', up: 'm6 15 6-6 6 6' }[dir]} />
   </svg>
 );
 export const Bag = ({ size = 24, width = 1.4 }) => (

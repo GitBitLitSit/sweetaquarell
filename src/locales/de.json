@@ -47,7 +47,18 @@
     "viewCards": "Karten ansehen",
     "lauraScript": "ich liebe es zu malen",
     "lauraTitle": "Hallo, ich bin Laura.",
-    "lauraText": "Jede Karte beginnt bei mir mit etwas, das ich draussen entdecke: einer Blüte am Wegrand, dem Licht im Winterwald, einer Farbe, die mir im Alltag begegnet. Dann denke ich an den Menschen, der sie bekommt, und male sie für ihn, einzeln von Hand. Darum gleicht keine der anderen.",
+    "lauraText": [
+      "Ich liebe es, mit Farben Gefühle aufs Papier zu bringen.",
+      "Malen ist für mich viel mehr als ein Hobby. Es ist meine Leidenschaft und ein Ort, an dem ich ganz bei mir sein kann. Wenn ich mit Wasser und Aquarellfarben arbeite, kann ich meinen Alltag hinter mir lassen und mich stundenlang in Farbverläufen, Mustern und kleinen Überraschungen verlieren, die beim Malen entstehen.",
+      "Aus dieser Freude entstehen meine Aquarellkarten. Von Hand und mit viel Liebe gestaltet, für die kleinen und grossen Momente des Lebens.",
+      "> Ich glaube, eine Karte kann manchmal mehr sagen als tausend Worte.",
+      "Sie kann Freude teilen, Trost schenken, Dankbarkeit ausdrücken oder einfach zeigen: Ich denke an dich. Gerade wenn Worte fehlen oder Gefühle zu gross sind, kann eine liebevoll gestaltete Karte etwas ganz Besonderes ausdrücken.",
+      "In unserer schnelllebigen, digitalen Welt hat etwas Handgemachtes und Greifbares für mich einen ganz eigenen Wert. Eine handgemalte Karte schenkt etwas, das oft zu kurz kommt: Zeit, Aufmerksamkeit und ein Stück Persönlichkeit. Sie wird ausgesucht, mit persönlichen Worten versehen, verschenkt und vielleicht sogar über viele Jahre aufgehoben.",
+      "Genau dieses Gefühl möchte ich mit meinen Karten weitergeben: Kleine, von Hand gemalte Kunstwerke, die von Herzen kommen und von Herzen verschenkt werden. Für besondere Anlässe und all die kleinen Gesten zwischendurch, die das Leben ein bisschen schöner machen.",
+      "Wie schön, dass du hier bist."
+    ],
+    "readMore": "Weiterlesen",
+    "readLess": "Weniger anzeigen",
     "lauraAlt": ["Laura im Kaffeehaus mit einem Pinsel in der Hand, vor ihr Farbkasten und frisch gemalte Karten", "Laura malt eine weinrote Weihnachtskugel", "Laura hält einen Fächer ihrer Weihnachtskarten und wirft eine Kusshand"],
     "studioTitle": "Ein Blick an meinen Maltisch",
     "studio": [

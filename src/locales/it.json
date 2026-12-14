@@ -47,7 +47,18 @@
     "viewCards": "Vedi i biglietti",
     "lauraScript": "amo dipingere",
     "lauraTitle": "Ciao, sono Laura.",
-    "lauraText": "Ogni biglietto nasce da qualcosa che scopro all’aperto: un fiore sul ciglio della strada, la luce di un bosco d’inverno, un colore che incontro nella vita di tutti i giorni. Poi penso alla persona che lo riceverà e lo dipingo per lei, uno per uno, a mano. Per questo nessuno è uguale a un altro.",
+    "lauraText": [
+      "Amo portare le emozioni sulla carta con i colori.",
+      "Per me dipingere è molto più di un hobby. È la mia passione e un luogo in cui posso essere completamente me stessa. Quando lavoro con l’acqua e gli acquerelli, lascio alle spalle la quotidianità e mi perdo per ore tra sfumature, motivi e le piccole sorprese che nascono dipingendo.",
+      "Da questa gioia nascono i miei biglietti ad acquerello. Dipinti a mano e con tanto amore, per i piccoli e i grandi momenti della vita.",
+      "> Credo che a volte un biglietto possa dire più di mille parole.",
+      "Può condividere la gioia, donare conforto, esprimere gratitudine o semplicemente dire: ti penso. Soprattutto quando mancano le parole o le emozioni sono troppo grandi, un biglietto fatto con amore può esprimere qualcosa di davvero speciale.",
+      "Nel nostro mondo frenetico e digitale, qualcosa di fatto a mano e da tenere tra le mani ha per me un valore tutto suo. Un biglietto dipinto a mano regala ciò che spesso manca: tempo, attenzione e un pezzo di personalità. Viene scelto, arricchito con parole personali, regalato e magari conservato per molti anni.",
+      "È proprio questa sensazione che voglio trasmettere con i miei biglietti: piccole opere d’arte dipinte a mano, che vengono dal cuore e si regalano con il cuore. Per le occasioni speciali e per tutti i piccoli gesti di ogni giorno che rendono la vita un po’ più bella.",
+      "Che bello che tu sia qui."
+    ],
+    "readMore": "Continua a leggere",
+    "readLess": "Mostra meno",
     "lauraAlt": ["Laura in un caffè con un pennello in mano, davanti a lei la scatola di acquerelli e biglietti appena dipinti", "Laura dipinge una pallina di Natale color vinaccia", "Laura tiene a ventaglio i suoi biglietti di Natale e manda un bacio"],
     "studioTitle": "Uno sguardo al mio tavolo da pittura",
     "studio": [
